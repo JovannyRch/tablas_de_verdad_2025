@@ -325,6 +325,26 @@ class Operators {
     enName: "Disjunction",
     esName: "Disyunción",
   );
+
+  // ── Boolean-algebra notation ────────────────────────────────────────────
+  // These never reach the parser: `normalizeBooleanNotation` rewrites them
+  // into ∨ / ∧ / ¬ before parsing. They exist so the keypad can label and
+  // explain the keys.
+  static final Operator OR3 = Operator(
+    value: "+",
+    enName: "Disjunction",
+    esName: "Disyunción",
+  );
+  static final Operator AND3 = Operator(
+    value: "·",
+    enName: "Conjunction",
+    esName: "Conjunción",
+  );
+  static final Operator NOT4 = Operator(
+    value: "'",
+    enName: "Negation",
+    esName: "Negación",
+  );
   static final Operator BICODICIONAL = Operator(
     value: "⇔",
     enName: "Material Equivalence",

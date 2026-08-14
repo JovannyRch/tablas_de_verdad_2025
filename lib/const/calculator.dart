@@ -37,6 +37,11 @@ const kOperatorsAdvanced = [
   '!',
   '|',
   '&',
+  // Álgebra booleana: se reescriben a ∨ / ∧ / ¬ antes de parsear
+  // (`normalizeBooleanNotation`). Gratis: son alias de operadores gratis.
+  '+',
+  '·',
+  "'",
   '⇏',
   '⊻',
   '￩',

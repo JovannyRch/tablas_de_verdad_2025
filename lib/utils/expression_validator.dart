@@ -1,3 +1,5 @@
+import 'package:tablas_de_verdad_2025/utils/boolean_notation.dart';
+
 /// Lightweight real-time expression validator for the calculator input.
 ///
 /// Validates syntax without computing a full truth table. Returns a
@@ -70,12 +72,17 @@ class ExpressionValidator {
       return const ValidationResult(ValidationStatus.empty);
     }
 
-    // Normalize: replace [ ] { } with ( )
-    final normalized = expression
-        .replaceAll('[', '(')
-        .replaceAll(']', ')')
-        .replaceAll('{', '(')
-        .replaceAll('}', ')');
+    // Normalize: replace [ ] { } with ( ), then rewrite boolean-algebra
+    // notation (`A·B+C'`) into the canonical operators checked below. Sharing
+    // the rewrite with TruthTable keeps "validates green" and "evaluates"
+    // from accepting different things.
+    final normalized = normalizeBooleanNotation(
+      expression
+          .replaceAll('[', '(')
+          .replaceAll(']', ')')
+          .replaceAll('{', '(')
+          .replaceAll('}', ')'),
+    );
 
     // ─── 1. Check for invalid characters ───
     for (int i = 0; i < normalized.length; i++) {

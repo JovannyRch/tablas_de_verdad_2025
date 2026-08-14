@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:tablas_de_verdad_2025/class/operator.dart';
 import 'package:tablas_de_verdad_2025/class/row_table.dart';
 import 'package:tablas_de_verdad_2025/class/step_proccess.dart';
+import 'package:tablas_de_verdad_2025/utils/boolean_notation.dart';
 
 // ── Parser error messages (all 10 supported locales) ─────────────────────────
 
@@ -186,6 +187,9 @@ class TruthTable {
     infix = infix.replaceAll(']', ')');
     infix = infix.replaceAll('{', '(');
     infix = infix.replaceAll('}', ')');
+    // Boolean-algebra notation (`A·B+C'`) → propositional (`A∧B∨¬C`). Runs
+    // after bracket normalization so `[A+B]'` complements the whole group.
+    infix = normalizeBooleanNotation(infix);
   }
 
   /// Returns false (with [errorMessage] set) when parsing fails, so [makeAll]
