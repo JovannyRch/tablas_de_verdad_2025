@@ -406,9 +406,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
   }
 
   bool _containsPremiumOperators(String expression) {
-    // Importar kPremiumOperators desde calculator.dart
-    const premiumOps = ['⇏', '⊻', '￩', '⇎', '⊕', '⊼', '⇍', '↓', '┹', '┲'];
-    return premiumOps.any((op) => expression.contains(op));
+    return kPremiumOperators.any((op) => expression.contains(op));
   }
 
   Future<bool> _showPremiumOperatorDialog() async {
