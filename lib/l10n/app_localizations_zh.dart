@@ -723,4 +723,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get proNormalFormsBenefit => '范式（DNF/CNF）即时生成';
+
+  @override
+  String get tableToExpression => '从真值表到表达式';
+
+  @override
+  String get tableToExpressionInstruction => '标记函数值为 1 的行，即可得到最简表达式。';
+
+  @override
+  String get mintermListHint => '例如：0, 1, 4, 5';
+
+  @override
+  String get openInCalculator => '在计算器中打开';
+
+  @override
+  String get variableCount => '变量';
 }

@@ -729,4 +729,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get proNormalFormsBenefit => '標準形（DNF/CNF）を即座に';
+
+  @override
+  String get tableToExpression => '真理値表から論理式へ';
+
+  @override
+  String get tableToExpressionInstruction => '関数が 1 になる行を選ぶと、最簡形の論理式が得られます。';
+
+  @override
+  String get mintermListHint => '例: 0, 1, 4, 5';
+
+  @override
+  String get openInCalculator => '計算機で開く';
+
+  @override
+  String get variableCount => '変数';
 }

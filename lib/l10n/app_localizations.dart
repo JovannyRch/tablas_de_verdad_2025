@@ -1499,6 +1499,36 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Formas normales (FND/FNC) sin esperas'**
   String get proNormalFormsBenefit;
+
+  /// No description provided for @tableToExpression.
+  ///
+  /// In es, this message translates to:
+  /// **'De tabla a expresión'**
+  String get tableToExpression;
+
+  /// No description provided for @tableToExpressionInstruction.
+  ///
+  /// In es, this message translates to:
+  /// **'Marca en qué filas la función vale 1 y obtén su expresión mínima.'**
+  String get tableToExpressionInstruction;
+
+  /// No description provided for @mintermListHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej: 0, 1, 4, 5'**
+  String get mintermListHint;
+
+  /// No description provided for @openInCalculator.
+  ///
+  /// In es, this message translates to:
+  /// **'Abrir en la calculadora'**
+  String get openInCalculator;
+
+  /// No description provided for @variableCount.
+  ///
+  /// In es, this message translates to:
+  /// **'Variables'**
+  String get variableCount;
 }
 
 class _AppLocalizationsDelegate

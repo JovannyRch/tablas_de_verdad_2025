@@ -295,5 +295,10 @@
   },
   "proKarnaughBenefit": "Mapas de Karnaugh sin anuncios",
   "proSimplificationBenefit": "Simplificación paso a paso al instante",
-  "proNormalFormsBenefit": "Formas normales (FND/FNC) sin esperas"
+  "proNormalFormsBenefit": "Formas normales (FND/FNC) sin esperas",
+  "tableToExpression": "De tabla a expresión",
+  "tableToExpressionInstruction": "Marca en qué filas la función vale 1 y obtén su expresión mínima.",
+  "mintermListHint": "Ej: 0, 1, 4, 5",
+  "openInCalculator": "Abrir en la calculadora",
+  "variableCount": "Variables"
 }

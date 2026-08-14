@@ -754,4 +754,20 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get proNormalFormsBenefit => 'Forme normali (FND/FNC) istantanee';
+
+  @override
+  String get tableToExpression => 'Dalla tabella all\'espressione';
+
+  @override
+  String get tableToExpressionInstruction =>
+      'Segna le righe in cui la funzione vale 1 e ottieni la sua espressione minima.';
+
+  @override
+  String get mintermListHint => 'Es: 0, 1, 4, 5';
+
+  @override
+  String get openInCalculator => 'Apri nella calcolatrice';
+
+  @override
+  String get variableCount => 'Variabili';
 }

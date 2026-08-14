@@ -106,6 +106,15 @@ class AppDrawer extends StatelessWidget {
                   },
                 ),
                 _DrawerTile(
+                  icon: Icons.grid_on_rounded,
+                  title: t.tableToExpression,
+                  iconColor: const Color(0xFF00897B),
+                  onTap: () {
+                    Navigator.pop(context);
+                    Navigator.pushNamed(context, Routes.tableToExpression);
+                  },
+                ),
+                _DrawerTile(
                   icon: Icons.account_tree_rounded,
                   title: t.argumentValidator,
                   iconColor: const Color(0xFF9C27B0),

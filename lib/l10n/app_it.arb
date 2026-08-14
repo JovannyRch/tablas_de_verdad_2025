@@ -237,5 +237,10 @@
   "cellsCorrectOfTotal": "{correct}/{total} celle corrette",
   "proKarnaughBenefit": "Mappe di Karnaugh senza pubblicità",
   "proSimplificationBenefit": "Semplificazione passo passo istantanea",
-  "proNormalFormsBenefit": "Forme normali (FND/FNC) istantanee"
+  "proNormalFormsBenefit": "Forme normali (FND/FNC) istantanee",
+  "tableToExpression": "Dalla tabella all'espressione",
+  "tableToExpressionInstruction": "Segna le righe in cui la funzione vale 1 e ottieni la sua espressione minima.",
+  "mintermListHint": "Es: 0, 1, 4, 5",
+  "openInCalculator": "Apri nella calcolatrice",
+  "variableCount": "Variabili"
 }

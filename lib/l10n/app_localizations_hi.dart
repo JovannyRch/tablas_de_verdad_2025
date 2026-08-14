@@ -753,4 +753,20 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get proNormalFormsBenefit => 'सामान्य रूप (DNF/CNF) तुरंत';
+
+  @override
+  String get tableToExpression => 'तालिका से व्यंजक';
+
+  @override
+  String get tableToExpressionInstruction =>
+      'उन पंक्तियों को चुनें जहाँ फलन 1 है और उसका न्यूनतम व्यंजक प्राप्त करें।';
+
+  @override
+  String get mintermListHint => 'उदा. 0, 1, 4, 5';
+
+  @override
+  String get openInCalculator => 'कैलकुलेटर में खोलें';
+
+  @override
+  String get variableCount => 'चर';
 }

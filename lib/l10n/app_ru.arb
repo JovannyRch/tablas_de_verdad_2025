@@ -237,5 +237,10 @@
   "cellsCorrectOfTotal": "{correct}/{total} ячеек верно",
   "proKarnaughBenefit": "Карты Карно без рекламы",
   "proSimplificationBenefit": "Пошаговое упрощение мгновенно",
-  "proNormalFormsBenefit": "Нормальные формы (ДНФ/КНФ) мгновенно"
+  "proNormalFormsBenefit": "Нормальные формы (ДНФ/КНФ) мгновенно",
+  "tableToExpression": "Из таблицы в выражение",
+  "tableToExpressionInstruction": "Отметьте строки, где функция равна 1, и получите её минимальное выражение.",
+  "mintermListHint": "Напр.: 0, 1, 4, 5",
+  "openInCalculator": "Открыть в калькуляторе",
+  "variableCount": "Переменные"
 }

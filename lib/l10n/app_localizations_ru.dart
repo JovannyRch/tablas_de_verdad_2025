@@ -754,4 +754,20 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get proNormalFormsBenefit => 'Нормальные формы (ДНФ/КНФ) мгновенно';
+
+  @override
+  String get tableToExpression => 'Из таблицы в выражение';
+
+  @override
+  String get tableToExpressionInstruction =>
+      'Отметьте строки, где функция равна 1, и получите её минимальное выражение.';
+
+  @override
+  String get mintermListHint => 'Напр.: 0, 1, 4, 5';
+
+  @override
+  String get openInCalculator => 'Открыть в калькуляторе';
+
+  @override
+  String get variableCount => 'Переменные';
 }

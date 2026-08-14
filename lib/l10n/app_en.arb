@@ -257,5 +257,10 @@
   "cellsCorrectOfTotal": "{correct}/{total} cells correct",
   "proKarnaughBenefit": "Karnaugh maps without ads",
   "proSimplificationBenefit": "Step-by-step simplification, instantly",
-  "proNormalFormsBenefit": "Normal forms (DNF/CNF) instantly"
+  "proNormalFormsBenefit": "Normal forms (DNF/CNF) instantly",
+  "tableToExpression": "Table to expression",
+  "tableToExpressionInstruction": "Mark the rows where the function is 1 and get its minimal expression.",
+  "mintermListHint": "e.g. 0, 1, 4, 5",
+  "openInCalculator": "Open in calculator",
+  "variableCount": "Variables"
 }

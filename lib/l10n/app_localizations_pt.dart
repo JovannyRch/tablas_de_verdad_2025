@@ -751,4 +751,20 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get proNormalFormsBenefit => 'Formas normais (FND/FNC) na hora';
+
+  @override
+  String get tableToExpression => 'De tabela para expressão';
+
+  @override
+  String get tableToExpressionInstruction =>
+      'Marque as linhas em que a função vale 1 e obtenha sua expressão mínima.';
+
+  @override
+  String get mintermListHint => 'Ex: 0, 1, 4, 5';
+
+  @override
+  String get openInCalculator => 'Abrir na calculadora';
+
+  @override
+  String get variableCount => 'Variáveis';
 }

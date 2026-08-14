@@ -756,4 +756,20 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get proNormalFormsBenefit => 'Normalformen (DNF/KNF) sofort';
+
+  @override
+  String get tableToExpression => 'Von Tabelle zu Ausdruck';
+
+  @override
+  String get tableToExpressionInstruction =>
+      'Markiere die Zeilen, in denen die Funktion 1 ist, und erhalte den minimalen Ausdruck.';
+
+  @override
+  String get mintermListHint => 'z. B. 0, 1, 4, 5';
+
+  @override
+  String get openInCalculator => 'Im Rechner öffnen';
+
+  @override
+  String get variableCount => 'Variablen';
 }

@@ -237,5 +237,10 @@
   "cellsCorrectOfTotal": "{correct}/{total} セル正解",
   "proKarnaughBenefit": "広告なしのカルノー図",
   "proSimplificationBenefit": "ステップごとの簡略化を即座に",
-  "proNormalFormsBenefit": "標準形（DNF/CNF）を即座に"
+  "proNormalFormsBenefit": "標準形（DNF/CNF）を即座に",
+  "tableToExpression": "真理値表から論理式へ",
+  "tableToExpressionInstruction": "関数が 1 になる行を選ぶと、最簡形の論理式が得られます。",
+  "mintermListHint": "例: 0, 1, 4, 5",
+  "openInCalculator": "計算機で開く",
+  "variableCount": "変数"
 }
