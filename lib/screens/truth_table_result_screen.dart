@@ -146,7 +146,7 @@ class _TruthTableResultScreenState extends State<TruthTableResultScreen>
               final expression = expr;
               final encoded = Uri.encodeComponent(expression);
               final link =
-                  'https://www.tablasdeverdad.app/calculadora?expression=$encoded';
+                  'https://tablasdeverdad.app/calculadora?expression=$encoded';
               SharePlus.instance.share(ShareParams(text: link));
               Analytics.instance.logEvent('expression_shared');
             },

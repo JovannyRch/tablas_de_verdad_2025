@@ -32,6 +32,11 @@
         <action android:name="android.intent.action.VIEW" />
         <category android:name="android.intent.category.DEFAULT" />
         <category android:name="android.intent.category.BROWSABLE" />
+        <!-- Dominio canónico: www redirige (308) al apex, y Android no sigue
+             redirecciones al verificar assetlinks.json. -->
+        <data android:scheme="https"
+              android:host="tablasdeverdad.app"
+              android:pathPrefix="/calculadora" />
         <data android:scheme="https"
               android:host="www.tablasdeverdad.app"
               android:pathPrefix="/calculadora" />

@@ -297,7 +297,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
 
     final encoded = Uri.encodeComponent(expression);
     final link =
-        'https://www.tablasdeverdad.app/calculadora?expression=$encoded';
+        'https://tablasdeverdad.app/calculadora?expression=$encoded';
 
     SharePlus.instance.share(ShareParams(text: link));
 
