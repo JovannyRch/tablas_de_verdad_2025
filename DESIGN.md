@@ -2,7 +2,7 @@
 name: Tablas de Verdad
 description: A compact guided instrument for learning and verifying propositional logic.
 colors:
-  primary: "#111111"
+  primary: "#FF942B"
   canvas: "#FFFFFF"
   surface-soft: "#F8F9FA"
   surface: "#F5F5F5"
@@ -123,7 +123,7 @@ The interface makes formal notation approachable by showing the anatomy of the t
 
 ## Colors
 
-The palette is neutral and role-driven. The default primary is near-black, but `primary` is a runtime role: the user may choose a preset or enter a custom six-digit color, and the app derives light and dark Material schemes from that choice.
+The palette is neutral and role-driven. The default primary is the brand orange `#FF942B` (the accent the app used before the redesign, kept so the change isn't jarring; its foreground resolves to black), with near-black as the first alternative preset, but `primary` is a runtime role: the user may choose a preset or enter a custom six-digit color, and the app derives light and dark Material schemes from that choice.
 
 ### Primary
 

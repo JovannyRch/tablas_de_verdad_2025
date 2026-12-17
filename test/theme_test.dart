@@ -23,6 +23,17 @@ void main() {
     expect(dark.scaffoldBackgroundColor, const Color(0xFF101010));
   });
 
+  test('default accent is the brand orange with a readable foreground', () {
+    expect(kSeedColor, const Color(0xFFFF942B));
+    expect(kAccentColorPresets.first, kSeedColor);
+    expect(kAccentColorPresets, contains(const Color(0xFF111111)));
+
+    final scheme = buildLightTheme(kSeedColor).colorScheme;
+    expect(scheme.primary, kSeedColor);
+    // White on this orange is ~2.2:1; the theme must pick black instead.
+    expect(scheme.onPrimary, Colors.black);
+  });
+
   testWidgets('navigation switches to a rail at tablet width', (tester) async {
     late bool usesRail;
     await tester.pumpWidget(

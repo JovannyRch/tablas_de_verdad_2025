@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
-const kSeedColor = Color(0xFF111111);
+// Default accent: the brand orange the app has always used, so the redesign
+// keeps its identity. The near-black of the design system stays available as
+// a preset in Settings.
+const kSeedColor = Color(0xFFFF942B);
 const kMainColorLight = Color(0xFFF5F5F5);
 const kSecondaryColor = Color(0xFFE5E7EB);
 const kDisableColor = Color(0xFFF3F4F6);
@@ -8,6 +11,7 @@ const kLabelColor = Color(0xFF374151);
 const kLabelColorDark = Color(0xFFA1A1AA);
 
 const kAccentColorPresets = <Color>[
+  kSeedColor,
   Color(0xFF111111),
   Color(0xFF2563EB),
   Color(0xFF0F766E),
