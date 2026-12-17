@@ -189,3 +189,10 @@ Color _contrastingForeground(Color background) {
 
 final lightTheme = buildLightTheme(kSeedColor);
 final darkTheme = buildDarkTheme(kSeedColor);
+
+/// Semantic success green (DESIGN.md "Validation Green"): valid states,
+/// tautologies, true cells. Pair it with an icon or text — never color alone.
+Color successColor(ColorScheme scheme) =>
+    scheme.brightness == Brightness.dark
+        ? const Color(0xFF4ADE80)
+        : const Color(0xFF15803D);

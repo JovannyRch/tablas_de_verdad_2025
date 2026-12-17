@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tablas_de_verdad_2025/const/colors.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tablas_de_verdad_2025/class/truth_table.dart';
@@ -170,9 +171,9 @@ class _QuizScreenState extends State<QuizScreen>
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.local_fire_department_rounded,
-                    color: Color(0xFFE53935),
+                    color: Theme.of(context).colorScheme.error,
                     size: 20,
                   ),
                   const SizedBox(width: 4),
@@ -193,7 +194,8 @@ class _QuizScreenState extends State<QuizScreen>
           // Progress bar
           LinearProgressIndicator(
             value: (_currentIndex + 1) / _questions.length,
-            backgroundColor: isDark ? Colors.white10 : Colors.grey[200],
+            backgroundColor:
+                Theme.of(context).colorScheme.surfaceContainerHighest,
             valueColor: AlwaysStoppedAnimation<Color>(
               Theme.of(context).colorScheme.primary,
             ),
@@ -214,7 +216,7 @@ class _QuizScreenState extends State<QuizScreen>
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
-                        color: isDark ? Colors.white54 : Colors.black45,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -225,7 +227,9 @@ class _QuizScreenState extends State<QuizScreen>
                         Icon(
                           Icons.check_circle_rounded,
                           size: 16,
-                          color: const Color(0xFF4CAF50).withValues(alpha: 0.7),
+                          color: successColor(
+                            Theme.of(context).colorScheme,
+                          ).withValues(alpha: 0.7),
                         ),
                         const SizedBox(width: 4),
                         Text(
@@ -233,7 +237,8 @@ class _QuizScreenState extends State<QuizScreen>
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
-                            color: isDark ? Colors.white38 : Colors.black38,
+                            color:
+                                Theme.of(context).colorScheme.onSurfaceVariant,
                           ),
                         ),
                       ],
@@ -246,7 +251,7 @@ class _QuizScreenState extends State<QuizScreen>
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
-                        color: isDark ? Colors.white : Colors.black87,
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
                     const SizedBox(height: 16),
@@ -260,13 +265,10 @@ class _QuizScreenState extends State<QuizScreen>
                       ),
                       decoration: BoxDecoration(
                         color:
-                            isDark ? const Color(0xFF1E293B) : Colors.grey[50],
+                            Theme.of(context).colorScheme.surfaceContainerLow,
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
-                          color:
-                              isDark
-                                  ? Colors.white12
-                                  : Colors.black.withValues(alpha: 0.06),
+                          color: Theme.of(context).colorScheme.outlineVariant,
                         ),
                       ),
                       child: Text(
@@ -276,7 +278,7 @@ class _QuizScreenState extends State<QuizScreen>
                           fontSize: 22,
                           fontWeight: FontWeight.w700,
                           fontFamily: 'Courier',
-                          color: isDark ? Colors.white : Colors.black87,
+                          color: Theme.of(context).colorScheme.onSurface,
                           letterSpacing: 1,
                         ),
                       ),
@@ -334,7 +336,8 @@ class _QuizScreenState extends State<QuizScreen>
                           style: ElevatedButton.styleFrom(
                             backgroundColor:
                                 Theme.of(context).colorScheme.primary,
-                            foregroundColor: Colors.white,
+                            foregroundColor:
+                                Theme.of(context).colorScheme.onPrimary,
                             elevation: 0,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(14),
@@ -393,25 +396,25 @@ class _AnswerButton extends StatelessWidget {
     Color textColor;
 
     if (!answered) {
-      bgColor =
-          isDark ? Colors.white.withValues(alpha: 0.05) : Colors.grey[50]!;
-      borderColor =
-          isDark ? Colors.white12 : Colors.black.withValues(alpha: 0.08);
-      textColor = isDark ? Colors.white : Colors.black87;
+      bgColor = Theme.of(context).colorScheme.surfaceContainerLow;
+      borderColor = Theme.of(context).colorScheme.outlineVariant;
+      textColor = Theme.of(context).colorScheme.onSurface;
     } else if (index == correctAnswer) {
-      bgColor = const Color(0xFF4CAF50).withValues(alpha: 0.12);
-      borderColor = const Color(0xFF4CAF50).withValues(alpha: 0.4);
-      textColor = const Color(0xFF2E7D32);
+      bgColor = successColor(
+        Theme.of(context).colorScheme,
+      ).withValues(alpha: 0.12);
+      borderColor = successColor(
+        Theme.of(context).colorScheme,
+      ).withValues(alpha: 0.4);
+      textColor = successColor(Theme.of(context).colorScheme);
     } else if (index == selectedAnswer) {
-      bgColor = const Color(0xFFE53935).withValues(alpha: 0.12);
-      borderColor = const Color(0xFFE53935).withValues(alpha: 0.4);
-      textColor = const Color(0xFFC62828);
+      bgColor = Theme.of(context).colorScheme.error.withValues(alpha: 0.12);
+      borderColor = Theme.of(context).colorScheme.error.withValues(alpha: 0.4);
+      textColor = Theme.of(context).colorScheme.error;
     } else {
-      bgColor =
-          isDark ? Colors.white.withValues(alpha: 0.03) : Colors.grey[100]!;
-      borderColor =
-          isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.04);
-      textColor = isDark ? Colors.white38 : Colors.black26;
+      bgColor = Theme.of(context).colorScheme.surfaceContainerLow;
+      borderColor = Theme.of(context).colorScheme.outlineVariant;
+      textColor = Theme.of(context).colorScheme.onSurfaceVariant;
     }
 
     return Material(
@@ -442,15 +445,15 @@ class _AnswerButton extends StatelessWidget {
                 ),
               ),
               if (answered && index == correctAnswer)
-                const Icon(
+                Icon(
                   Icons.check_rounded,
-                  color: Color(0xFF4CAF50),
+                  color: successColor(Theme.of(context).colorScheme),
                   size: 22,
                 ),
               if (answered && index == selectedAnswer && index != correctAnswer)
-                const Icon(
+                Icon(
                   Icons.close_rounded,
-                  color: Color(0xFFE53935),
+                  color: Theme.of(context).colorScheme.error,
                   size: 22,
                 ),
             ],
@@ -476,7 +479,10 @@ class _FeedbackBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = isCorrect ? const Color(0xFF4CAF50) : const Color(0xFFE53935);
+    final color =
+        isCorrect
+            ? successColor(Theme.of(context).colorScheme)
+            : Theme.of(context).colorScheme.error;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
@@ -563,7 +569,7 @@ class _ResultsView extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 48,
                   fontWeight: FontWeight.w900,
-                  color: isDark ? Colors.white : Colors.black87,
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
               const SizedBox(height: 8),
@@ -572,7 +578,7 @@ class _ResultsView extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
-                  color: isDark ? Colors.white54 : Colors.black45,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
               ),
               const SizedBox(height: 12),
@@ -580,9 +586,9 @@ class _ResultsView extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.local_fire_department_rounded,
-                      color: Color(0xFFE53935),
+                      color: Theme.of(context).colorScheme.error,
                       size: 20,
                     ),
                     const SizedBox(width: 4),
@@ -591,7 +597,7 @@ class _ResultsView extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
-                        color: isDark ? Colors.white54 : Colors.black45,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ],
@@ -623,7 +629,7 @@ class _ResultsView extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
-                          color: isDark ? Colors.white70 : Colors.black54,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
                       ),
                       const SizedBox(height: 10),
@@ -666,7 +672,7 @@ class _ResultsView extends StatelessWidget {
                   ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Theme.of(context).colorScheme.primary,
-                    foregroundColor: Colors.white,
+                    foregroundColor: Theme.of(context).colorScheme.onPrimary,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
@@ -681,9 +687,10 @@ class _ResultsView extends StatelessWidget {
                 child: OutlinedButton(
                   onPressed: onExit,
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: isDark ? Colors.white70 : Colors.black54,
+                    foregroundColor:
+                        Theme.of(context).colorScheme.onSurfaceVariant,
                     side: BorderSide(
-                      color: isDark ? Colors.white24 : Colors.black12,
+                      color: Theme.of(context).colorScheme.outline,
                     ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),

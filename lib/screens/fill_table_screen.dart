@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tablas_de_verdad_2025/const/colors.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -185,7 +186,8 @@ class _FillTableScreenState extends State<FillTableScreen> {
         children: [
           LinearProgressIndicator(
             value: (_index + 1) / _puzzles.length,
-            backgroundColor: isDark ? Colors.white10 : Colors.grey[200],
+            backgroundColor:
+                Theme.of(context).colorScheme.surfaceContainerHighest,
             valueColor: AlwaysStoppedAnimation<Color>(
               Theme.of(context).colorScheme.primary,
             ),
@@ -202,7 +204,7 @@ class _FillTableScreenState extends State<FillTableScreen> {
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
-                      color: isDark ? Colors.white54 : Colors.black45,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -214,13 +216,10 @@ class _FillTableScreenState extends State<FillTableScreen> {
                       vertical: 24,
                     ),
                     decoration: BoxDecoration(
-                      color: isDark ? const Color(0xFF1E293B) : Colors.grey[50],
+                      color: Theme.of(context).colorScheme.surfaceContainerLow,
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                        color:
-                            isDark
-                                ? Colors.white12
-                                : Colors.black.withValues(alpha: 0.06),
+                        color: Theme.of(context).colorScheme.outlineVariant,
                       ),
                     ),
                     child: Text(
@@ -230,7 +229,7 @@ class _FillTableScreenState extends State<FillTableScreen> {
                         fontSize: 22,
                         fontWeight: FontWeight.w700,
                         fontFamily: 'Courier',
-                        color: isDark ? Colors.white : Colors.black87,
+                        color: Theme.of(context).colorScheme.onSurface,
                         letterSpacing: 1,
                       ),
                     ),
@@ -240,7 +239,7 @@ class _FillTableScreenState extends State<FillTableScreen> {
                     t.fillTableInstruction,
                     style: TextStyle(
                       fontSize: 13,
-                      color: isDark ? Colors.white54 : Colors.black54,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -276,9 +275,12 @@ class _FillTableScreenState extends State<FillTableScreen> {
                           _checked ? _next : (_allFilled ? _check : null),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Theme.of(context).colorScheme.primary,
-                        foregroundColor: Colors.white,
+                        foregroundColor:
+                            Theme.of(context).colorScheme.onPrimary,
                         disabledBackgroundColor:
-                            isDark ? Colors.white10 : Colors.grey[300],
+                            Theme.of(
+                              context,
+                            ).colorScheme.surfaceContainerHighest,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(14),
@@ -337,12 +339,8 @@ class _PuzzleTable extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final borderColor =
-        isDark ? Colors.white12 : Colors.black.withValues(alpha: 0.08);
-    final headerBg =
-        isDark
-            ? Colors.white.withValues(alpha: 0.05)
-            : Colors.black.withValues(alpha: 0.03);
+    final borderColor = Theme.of(context).colorScheme.outlineVariant;
+    final headerBg = Theme.of(context).colorScheme.surfaceContainerLow;
 
     return Container(
       decoration: BoxDecoration(
@@ -359,8 +357,14 @@ class _PuzzleTable extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                for (final v in puzzle.variables) _headerCell(v, _varWidth),
-                _headerCell(puzzle.finalHeader, _finalWidth, highlight: true),
+                for (final v in puzzle.variables)
+                  _headerCell(context, v, _varWidth),
+                _headerCell(
+                  context,
+                  puzzle.finalHeader,
+                  _finalWidth,
+                  highlight: true,
+                ),
               ],
             ),
           ),
@@ -375,10 +379,11 @@ class _PuzzleTable extends StatelessWidget {
                 children: [
                   for (final input in puzzle.rows[r].inputs)
                     _valueCell(
+                      context,
                       getCellValue(localeName, format, input),
                       _varWidth,
                     ),
-                  _editableCell(r),
+                  _editableCell(context, r),
                 ],
               ),
             ),
@@ -387,7 +392,12 @@ class _PuzzleTable extends StatelessWidget {
     );
   }
 
-  Widget _headerCell(String text, double width, {bool highlight = false}) {
+  Widget _headerCell(
+    BuildContext context,
+    String text,
+    double width, {
+    bool highlight = false,
+  }) {
     return Container(
       width: width,
       height: 40,
@@ -404,14 +414,14 @@ class _PuzzleTable extends StatelessWidget {
             color:
                 highlight
                     ? primaryColor
-                    : (isDark ? Colors.white70 : Colors.black87),
+                    : (Theme.of(context).colorScheme.onSurface),
           ),
         ),
       ),
     );
   }
 
-  Widget _valueCell(String text, double width) {
+  Widget _valueCell(BuildContext context, String text, double width) {
     final isTrue = text != getCellValue(localeName, format, '0');
     return Container(
       width: width,
@@ -422,13 +432,16 @@ class _PuzzleTable extends StatelessWidget {
         style: TextStyle(
           fontSize: 14,
           fontWeight: FontWeight.w500,
-          color: isTrue ? Colors.green[400] : Colors.red[400],
+          color:
+              isTrue
+                  ? successColor(Theme.of(context).colorScheme)
+                  : Theme.of(context).colorScheme.error,
         ),
       ),
     );
   }
 
-  Widget _editableCell(int row) {
+  Widget _editableCell(BuildContext context, int row) {
     final trueLabel = getCellValue(localeName, format, '1');
     final falseLabel = getCellValue(localeName, format, '0');
     final selected = answers[row];
@@ -436,8 +449,8 @@ class _PuzzleTable extends StatelessWidget {
     Color? rowTint;
     if (checked && correctness != null) {
       rowTint = (correctness![row]
-              ? const Color(0xFF4CAF50)
-              : const Color(0xFFE53935))
+              ? successColor(Theme.of(context).colorScheme)
+              : Theme.of(context).colorScheme.error)
           .withValues(alpha: 0.12);
     }
 
@@ -448,15 +461,21 @@ class _PuzzleTable extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 5),
       child: Row(
         children: [
-          _option(row, '1', trueLabel, selected == '1'),
+          _option(context, row, '1', trueLabel, selected == '1'),
           const SizedBox(width: 6),
-          _option(row, '0', falseLabel, selected == '0'),
+          _option(context, row, '0', falseLabel, selected == '0'),
         ],
       ),
     );
   }
 
-  Widget _option(int row, String value, String label, bool isSelected) {
+  Widget _option(
+    BuildContext context,
+    int row,
+    String value,
+    String label,
+    bool isSelected,
+  ) {
     final correctAnswer = puzzle.rows[row].answer;
     Color bg;
     Color fg;
@@ -464,23 +483,25 @@ class _PuzzleTable extends StatelessWidget {
 
     if (checked) {
       if (value == correctAnswer) {
-        bg = const Color(0xFF4CAF50).withValues(alpha: 0.25);
-        fg = const Color(0xFF1B5E20);
-        border = Border.all(color: const Color(0xFF4CAF50));
+        bg = successColor(
+          Theme.of(context).colorScheme,
+        ).withValues(alpha: 0.25);
+        fg = successColor(Theme.of(context).colorScheme);
+        border = Border.all(color: successColor(Theme.of(context).colorScheme));
       } else if (isSelected) {
-        bg = const Color(0xFFE53935).withValues(alpha: 0.2);
-        fg = const Color(0xFFB71C1C);
-        border = Border.all(color: const Color(0xFFE53935));
+        bg = Theme.of(context).colorScheme.error.withValues(alpha: 0.2);
+        fg = Theme.of(context).colorScheme.error;
+        border = Border.all(color: Theme.of(context).colorScheme.error);
       } else {
-        bg = isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.04);
-        fg = isDark ? Colors.white38 : Colors.black38;
+        bg = Theme.of(context).colorScheme.surfaceContainer;
+        fg = Theme.of(context).colorScheme.onSurfaceVariant;
       }
     } else if (isSelected) {
       bg = primaryColor;
-      fg = Colors.white;
+      fg = Theme.of(context).colorScheme.onPrimary;
     } else {
-      bg = isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.05);
-      fg = isDark ? Colors.white70 : Colors.black87;
+      bg = Theme.of(context).colorScheme.surfaceContainer;
+      fg = Theme.of(context).colorScheme.onSurface;
     }
 
     return Expanded(
@@ -526,7 +547,9 @@ class _FeedbackBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final allCorrect = correct == total;
     final color =
-        allCorrect ? const Color(0xFF4CAF50) : const Color(0xFFE53935);
+        allCorrect
+            ? successColor(Theme.of(context).colorScheme)
+            : Theme.of(context).colorScheme.error;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
@@ -611,7 +634,7 @@ class _ResultsView extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 48,
                   fontWeight: FontWeight.w900,
-                  color: isDark ? Colors.white : Colors.black87,
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
               const SizedBox(height: 8),
@@ -620,7 +643,7 @@ class _ResultsView extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
-                  color: isDark ? Colors.white54 : Colors.black45,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
               ),
               const SizedBox(height: 40),
@@ -639,7 +662,7 @@ class _ResultsView extends StatelessWidget {
                   ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Theme.of(context).colorScheme.primary,
-                    foregroundColor: Colors.white,
+                    foregroundColor: Theme.of(context).colorScheme.onPrimary,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
@@ -654,9 +677,10 @@ class _ResultsView extends StatelessWidget {
                 child: OutlinedButton(
                   onPressed: onExit,
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: isDark ? Colors.white70 : Colors.black54,
+                    foregroundColor:
+                        Theme.of(context).colorScheme.onSurfaceVariant,
                     side: BorderSide(
-                      color: isDark ? Colors.white24 : Colors.black12,
+                      color: Theme.of(context).colorScheme.outline,
                     ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tablas_de_verdad_2025/const/colors.dart';
 import 'package:provider/provider.dart';
 import 'package:tablas_de_verdad_2025/class/truth_table.dart';
 import 'package:tablas_de_verdad_2025/l10n/app_localizations.dart';
@@ -321,7 +322,7 @@ class _ArgumentValidatorScreenState extends State<ArgumentValidatorScreen> {
                     ),
                   ),
 
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.symmetric(vertical: 8),
                     child: Row(
                       children: [
@@ -331,7 +332,8 @@ class _ArgumentValidatorScreenState extends State<ArgumentValidatorScreen> {
                           child: Icon(
                             Icons.arrow_downward_rounded,
                             size: 18,
-                            color: Colors.grey,
+                            color:
+                                Theme.of(context).colorScheme.onSurfaceVariant,
                           ),
                         ),
                         Expanded(child: Divider()),
@@ -364,12 +366,12 @@ class _ArgumentValidatorScreenState extends State<ArgumentValidatorScreen> {
                     onPressed: _canValidate ? _runValidation : null,
                     icon:
                         _isComputing
-                            ? const SizedBox(
+                            ? SizedBox(
                               width: 18,
                               height: 18,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                color: Colors.white,
+                                color: Theme.of(context).colorScheme.onPrimary,
                               ),
                             )
                             : const Icon(Icons.rule_rounded),
@@ -464,8 +466,8 @@ class _ExpressionField extends StatelessWidget {
   Color _borderColor(BuildContext context) {
     if (!isActive) return Colors.transparent;
     return switch (validation.status) {
-      ValidationStatus.valid => Colors.green,
-      ValidationStatus.error => Colors.red,
+      ValidationStatus.valid => successColor(Theme.of(context).colorScheme),
+      ValidationStatus.error => Theme.of(context).colorScheme.error,
       _ => Theme.of(context).colorScheme.primary,
     };
   }
@@ -477,7 +479,7 @@ class _ExpressionField extends StatelessWidget {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         decoration: BoxDecoration(
-          color: isDark ? Colors.grey[900] : Colors.grey[100],
+          color: Theme.of(context).colorScheme.surfaceContainer,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: _borderColor(context), width: 2),
         ),
@@ -492,7 +494,7 @@ class _ExpressionField extends StatelessWidget {
                     Icon(
                       Icons.arrow_downward_rounded,
                       size: 14,
-                      color: isDark ? Colors.white54 : Colors.black45,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   if (isConclusion) const SizedBox(width: 4),
                   Text(
@@ -503,7 +505,9 @@ class _ExpressionField extends StatelessWidget {
                       color:
                           isConclusion
                               ? Theme.of(context).colorScheme.primary
-                              : (isDark ? Colors.white54 : Colors.black45),
+                              : (Theme.of(
+                                context,
+                              ).colorScheme.onSurfaceVariant),
                       letterSpacing: 0.5,
                     ),
                   ),
@@ -512,7 +516,7 @@ class _ExpressionField extends StatelessWidget {
                     TextButton(
                       onPressed: onRemove,
                       style: TextButton.styleFrom(
-                        foregroundColor: Colors.redAccent,
+                        foregroundColor: Theme.of(context).colorScheme.error,
                         padding: const EdgeInsets.symmetric(
                           horizontal: 8,
                           vertical: 4,
@@ -539,7 +543,7 @@ class _ExpressionField extends StatelessWidget {
               style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.w600,
-                color: isDark ? Colors.white : Colors.black87,
+                color: Theme.of(context).colorScheme.onSurface,
                 fontFamily: 'Courier',
               ),
               decoration: InputDecoration(
@@ -547,7 +551,7 @@ class _ExpressionField extends StatelessWidget {
                 border: InputBorder.none,
                 hintText: '...',
                 hintStyle: TextStyle(
-                  color: isDark ? Colors.white24 : Colors.black26,
+                  color: Theme.of(context).colorScheme.outline,
                   fontSize: 22,
                 ),
               ),
@@ -561,9 +565,12 @@ class _ExpressionField extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 11,
                     color: switch (validation.status) {
-                      ValidationStatus.valid => Colors.green,
-                      ValidationStatus.error => Colors.redAccent,
-                      _ => isDark ? Colors.white38 : Colors.black38,
+                      ValidationStatus.valid => successColor(
+                        Theme.of(context).colorScheme,
+                      ),
+                      ValidationStatus.error =>
+                        Theme.of(context).colorScheme.error,
+                      _ => Theme.of(context).colorScheme.onSurfaceVariant,
                     },
                   ),
                 ),
@@ -587,7 +594,10 @@ class _ResultCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
     final isValid = result.isValid;
-    final color = isValid ? Colors.green : Colors.redAccent;
+    final color =
+        isValid
+            ? successColor(Theme.of(context).colorScheme)
+            : Theme.of(context).colorScheme.error;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -623,7 +633,7 @@ class _ResultCard extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 13,
                   height: 1.5,
-                  color: isDark ? Colors.white60 : Colors.black54,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -639,19 +649,16 @@ class _ResultCard extends StatelessWidget {
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w700,
-              color: isDark ? Colors.white70 : Colors.black87,
+              color: Theme.of(context).colorScheme.onSurface,
             ),
           ),
           const SizedBox(height: 8),
           Container(
             decoration: BoxDecoration(
-              color:
-                  isDark
-                      ? Colors.white.withValues(alpha: 0.04)
-                      : Colors.grey[50],
+              color: Theme.of(context).colorScheme.surfaceContainerLow,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: isDark ? Colors.white12 : Colors.black12,
+                color: Theme.of(context).colorScheme.outlineVariant,
               ),
             ),
             child: SingleChildScrollView(
@@ -664,13 +671,13 @@ class _ResultCard extends StatelessWidget {
                 headingTextStyle: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
-                  color: isDark ? Colors.white70 : Colors.black87,
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
                 dataTextStyle: TextStyle(
                   fontSize: 14,
                   fontFamily: 'Courier',
                   fontWeight: FontWeight.w600,
-                  color: Colors.redAccent,
+                  color: Theme.of(context).colorScheme.error,
                 ),
                 columns:
                     result.variables

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tablas_de_verdad_2025/const/colors.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:share_plus/share_plus.dart';
@@ -136,7 +137,7 @@ class _TruthTableResultScreenState extends State<TruthTableResultScreen>
               _isFavorite
                   ? Icons.favorite_rounded
                   : Icons.favorite_border_rounded,
-              color: _isFavorite ? Colors.redAccent : null,
+              color: _isFavorite ? Theme.of(context).colorScheme.primary : null,
             ),
             tooltip: _localization.favorites,
           ),
@@ -204,7 +205,8 @@ class _TruthTableResultScreenState extends State<TruthTableResultScreen>
           TabBar(
             controller: _tabController,
             labelColor: scheme.primary,
-            unselectedLabelColor: isDark ? Colors.white54 : Colors.black54,
+            unselectedLabelColor:
+                Theme.of(context).colorScheme.onSurfaceVariant,
             indicatorColor: scheme.primary,
             isScrollable: true,
             tabAlignment: TabAlignment.center,
@@ -302,15 +304,15 @@ class _TruthTableResultScreenState extends State<TruthTableResultScreen>
     IconData icon;
     switch (type) {
       case TruthTableType.tautology:
-        baseColor = Colors.green;
+        baseColor = successColor(Theme.of(context).colorScheme);
         icon = Icons.check_circle_rounded;
         break;
       case TruthTableType.contradiction:
-        baseColor = Colors.red;
+        baseColor = Theme.of(context).colorScheme.error;
         icon = Icons.cancel_rounded;
         break;
       case TruthTableType.contingency:
-        baseColor = Colors.amber;
+        baseColor = Theme.of(context).colorScheme.onSurfaceVariant;
         icon = Icons.help_rounded;
         break;
     }
@@ -384,7 +386,7 @@ class _TruthTableResultScreenState extends State<TruthTableResultScreen>
                     style: TextStyle(
                       fontSize: 14,
                       height: 1.6,
-                      color: isDark ? Colors.white60 : Colors.black54,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -395,10 +397,7 @@ class _TruthTableResultScreenState extends State<TruthTableResultScreen>
                       vertical: 12,
                     ),
                     decoration: BoxDecoration(
-                      color:
-                          isDark
-                              ? Colors.white.withValues(alpha: 0.05)
-                              : Colors.grey[50],
+                      color: Theme.of(context).colorScheme.surfaceContainerLow,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Row(
@@ -446,7 +445,7 @@ class _TruthTableResultScreenState extends State<TruthTableResultScreen>
           style: TextStyle(
             fontSize: 10,
             fontWeight: FontWeight.w600,
-            color: isDark ? Colors.white38 : Colors.black38,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),
         ),
       ],
@@ -458,11 +457,9 @@ class _TruthTableResultScreenState extends State<TruthTableResultScreen>
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
       decoration: BoxDecoration(
-        color: isDark ? Colors.grey[900] : Colors.grey[100],
+        color: Theme.of(context).colorScheme.surfaceContainer,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.05),
-        ),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -472,7 +469,7 @@ class _TruthTableResultScreenState extends State<TruthTableResultScreen>
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w800,
-              color: isDark ? Colors.white54 : Colors.black54,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
               letterSpacing: 1.2,
             ),
           ),
@@ -482,7 +479,7 @@ class _TruthTableResultScreenState extends State<TruthTableResultScreen>
             style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.w600,
-              color: isDark ? Colors.white : Colors.black87,
+              color: Theme.of(context).colorScheme.onSurface,
               fontFamily: 'Courier',
             ),
           ),
@@ -501,16 +498,13 @@ class _StepTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     AppLocalizations localization = AppLocalizations.of(context)!;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: isDark ? Colors.grey[850]?.withValues(alpha: 0.5) : Colors.white,
+        color: Theme.of(context).colorScheme.surfaceContainerLow,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.05),
-        ),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
       ),
       child: ExpansionTile(
         tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -588,12 +582,18 @@ class _StepTile extends StatelessWidget {
             ),
             Text(
               " $v1",
-              style: const TextStyle(fontSize: 14, color: Colors.grey),
+              style: TextStyle(
+                fontSize: 14,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
           ] else ...[
             Text(
               "$v1 ",
-              style: const TextStyle(fontSize: 14, color: Colors.grey),
+              style: TextStyle(
+                fontSize: 14,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
             Text(
               op,
@@ -605,7 +605,10 @@ class _StepTile extends StatelessWidget {
             ),
             Text(
               " $v2",
-              style: const TextStyle(fontSize: 14, color: Colors.grey),
+              style: TextStyle(
+                fontSize: 14,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
           ],
         ],
@@ -630,7 +633,6 @@ class _TruthTableDataTable extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final settings = context.watch<Settings>();
     final localization = AppLocalizations.of(context)!;
     final lastCol = headers.length - 1;
@@ -647,12 +649,10 @@ class _TruthTableDataTable extends StatelessWidget {
         horizontalMargin: 12,
         columnSpacing: 24,
         headingRowColor: WidgetStateProperty.all(
-          isDark
-              ? Colors.white.withValues(alpha: 0.05)
-              : Colors.black.withValues(alpha: 0.02),
+          Theme.of(context).colorScheme.surfaceContainerLow,
         ),
         border: TableBorder.all(
-          color: isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.05),
+          color: Theme.of(context).colorScheme.outlineVariant,
           width: 1,
           borderRadius: BorderRadius.circular(8),
         ),
@@ -695,7 +695,10 @@ class _TruthTableDataTable extends StatelessWidget {
                               (highlightLastColumn && i == lastCol)
                                   ? FontWeight.w700
                                   : FontWeight.w500,
-                          color: _getCellColor(row[i], isDark),
+                          color: _getCellColor(
+                            row[i],
+                            Theme.of(context).colorScheme,
+                          ),
                         ),
                       ),
                     ),
@@ -707,12 +710,12 @@ class _TruthTableDataTable extends StatelessWidget {
     );
   }
 
-  static Color? _getCellColor(String cell, bool isDark) {
+  static Color? _getCellColor(String cell, ColorScheme scheme) {
     if (cell.toUpperCase() == 'V' || cell == '1') {
-      return Colors.green[400];
+      return successColor(scheme);
     }
     if (cell.toUpperCase() == 'F' || cell == '0') {
-      return Colors.red[400];
+      return scheme.error;
     }
     return null;
   }
@@ -739,15 +742,15 @@ class _FinalResultBanner extends StatelessWidget {
 
     switch (type) {
       case TruthTableType.tautology:
-        baseColor = Colors.green;
+        baseColor = successColor(Theme.of(context).colorScheme);
         icon = Icons.check_circle_outline;
         break;
       case TruthTableType.contradiction:
-        baseColor = Colors.red;
+        baseColor = Theme.of(context).colorScheme.error;
         icon = Icons.error_outline;
         break;
       case TruthTableType.contingency:
-        baseColor = Colors.amber;
+        baseColor = Theme.of(context).colorScheme.onSurfaceVariant;
         icon = Icons.help_outline;
         break;
     }
@@ -799,13 +802,17 @@ class _FinalResultBanner extends StatelessWidget {
                             localization.more_info,
                             style: TextStyle(
                               fontSize: 12,
-                              color: isDark ? Colors.white38 : Colors.black38,
+                              color:
+                                  Theme.of(
+                                    context,
+                                  ).colorScheme.onSurfaceVariant,
                             ),
                           ),
-                          const Icon(
+                          Icon(
                             Icons.arrow_forward_ios,
                             size: 10,
-                            color: Colors.grey,
+                            color:
+                                Theme.of(context).colorScheme.onSurfaceVariant,
                           ),
                         ],
                       ),
@@ -838,7 +845,6 @@ class _RowCountCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final vars = truthTable.variables.length;
     final rows = truthTable.totalRows;
 
@@ -869,7 +875,7 @@ class _RowCountCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: isDark ? Colors.white : Colors.black87,
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -878,7 +884,7 @@ class _RowCountCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 12,
                     height: 1.5,
-                    color: isDark ? Colors.white54 : Colors.black45,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -889,10 +895,7 @@ class _RowCountCard extends StatelessWidget {
                     vertical: 6,
                   ),
                   decoration: BoxDecoration(
-                    color:
-                        isDark
-                            ? Colors.white.withValues(alpha: 0.06)
-                            : Colors.white,
+                    color: Theme.of(context).colorScheme.surface,
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
                       color: Theme.of(
@@ -936,11 +939,9 @@ class _FinalTableWidget extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: isDark ? Colors.grey[850]?.withValues(alpha: 0.5) : Colors.white,
+        color: Theme.of(context).colorScheme.surfaceContainerLow,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.08),
-        ),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
         boxShadow:
             isDark
                 ? []
@@ -1007,7 +1008,7 @@ class _NormalFormsTabState extends State<_NormalFormsTab> {
     if (result.tooManyVariables) {
       return _NormalFormInfoCard(
         icon: Icons.warning_amber_rounded,
-        color: Colors.amber,
+        color: Theme.of(context).colorScheme.onSurfaceVariant,
         title: t.normalFormsTooManyVars(kMaxNormalFormVariables.toString()),
         subtitle: t.normalFormsTooManyVarsDesc,
         isDark: isDark,
@@ -1101,7 +1102,7 @@ class _NormalFormsTabState extends State<_NormalFormsTab> {
                     t.normalFormsProHint,
                     style: TextStyle(
                       fontSize: 12,
-                      color: isDark ? Colors.white70 : Colors.black54,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
                 ),
@@ -1141,16 +1142,15 @@ class _NormalFormExpressionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color accentColor =
-        acronym == 'FND' ? const Color(0xFF4CAF50) : const Color(0xFF2196F3);
+    // One accent per screen (DESIGN.md): FND and FNC are told apart by their
+    // label, not by two extra brand colors.
+    final Color accentColor = cs.primary;
 
     return Container(
       decoration: BoxDecoration(
-        color: isDark ? Colors.grey[900] : Colors.white,
+        color: Theme.of(context).colorScheme.surfaceContainerLow,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.06),
-        ),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1201,10 +1201,7 @@ class _NormalFormExpressionCard extends StatelessWidget {
                     vertical: 2,
                   ),
                   decoration: BoxDecoration(
-                    color:
-                        isDark
-                            ? Colors.white.withValues(alpha: 0.08)
-                            : Colors.grey[100],
+                    color: Theme.of(context).colorScheme.surfaceContainer,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
@@ -1212,7 +1209,7 @@ class _NormalFormExpressionCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
-                      color: isDark ? Colors.white54 : Colors.black45,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
                 ),
@@ -1227,7 +1224,7 @@ class _NormalFormExpressionCard extends StatelessWidget {
               style: TextStyle(
                 fontSize: 12,
                 height: 1.5,
-                color: isDark ? Colors.white54 : Colors.black45,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
           ),
@@ -1241,9 +1238,7 @@ class _NormalFormExpressionCard extends StatelessWidget {
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
                         color:
-                            isDark
-                                ? Colors.white.withValues(alpha: 0.04)
-                                : Colors.grey[50],
+                            Theme.of(context).colorScheme.surfaceContainerLow,
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
                           color: accentColor.withValues(alpha: 0.2),
@@ -1259,7 +1254,7 @@ class _NormalFormExpressionCard extends StatelessWidget {
                               fontWeight: FontWeight.w600,
                               fontFamily: 'Courier',
                               height: 1.6,
-                              color: isDark ? Colors.white : Colors.black87,
+                              color: Theme.of(context).colorScheme.onSurface,
                             ),
                           ),
                           const SizedBox(height: 8),
@@ -1268,7 +1263,10 @@ class _NormalFormExpressionCard extends StatelessWidget {
                             '$termLabel: ${termIndices.join(", ")}',
                             style: TextStyle(
                               fontSize: 11,
-                              color: isDark ? Colors.white38 : Colors.black38,
+                              color:
+                                  Theme.of(
+                                    context,
+                                  ).colorScheme.onSurfaceVariant,
                             ),
                           ),
                         ],
@@ -1278,15 +1276,16 @@ class _NormalFormExpressionCard extends StatelessWidget {
                       width: double.infinity,
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        color: Colors.amber.withValues(alpha: 0.08),
+                        color: Theme.of(context).colorScheme.surfaceContainer,
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Row(
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.info_outline_rounded,
                             size: 18,
-                            color: Colors.amber,
+                            color:
+                                Theme.of(context).colorScheme.onSurfaceVariant,
                           ),
                           const SizedBox(width: 8),
                           Expanded(
@@ -1294,7 +1293,10 @@ class _NormalFormExpressionCard extends StatelessWidget {
                               fallbackMessage ?? '—',
                               style: TextStyle(
                                 fontSize: 13,
-                                color: isDark ? Colors.white60 : Colors.black54,
+                                color:
+                                    Theme.of(
+                                      context,
+                                    ).colorScheme.onSurfaceVariant,
                               ),
                             ),
                           ),
@@ -1347,7 +1349,7 @@ class _NormalFormInfoCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: isDark ? Colors.white : Colors.black87,
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -1356,7 +1358,7 @@ class _NormalFormInfoCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 12,
                     height: 1.5,
-                    color: isDark ? Colors.white54 : Colors.black45,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ),
               ],
@@ -1436,7 +1438,6 @@ class _InterstitialAdGateState extends State<_InterstitialAdGate> {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Center(
       child: Padding(
@@ -1464,7 +1465,7 @@ class _InterstitialAdGateState extends State<_InterstitialAdGate> {
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w800,
-                color: isDark ? Colors.white : Colors.black87,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
             ),
             const SizedBox(height: 8),
@@ -1476,7 +1477,7 @@ class _InterstitialAdGateState extends State<_InterstitialAdGate> {
                 style: TextStyle(
                   fontSize: 14,
                   height: 1.5,
-                  color: isDark ? Colors.white54 : Colors.black45,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
               ),
             ),
@@ -1485,12 +1486,12 @@ class _InterstitialAdGateState extends State<_InterstitialAdGate> {
               onPressed: _loading ? null : _watchAdAndUnlock,
               icon:
                   _loading
-                      ? const SizedBox(
+                      ? SizedBox(
                         width: 18,
                         height: 18,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: Colors.white,
+                          color: Theme.of(context).colorScheme.onPrimary,
                         ),
                       )
                       : const Icon(Icons.play_circle_outline_rounded),
@@ -1593,7 +1594,7 @@ class _KarnaughTabState extends State<_KarnaughTab> {
     if (!_supported) {
       return _NormalFormInfoCard(
         icon: Icons.warning_amber_rounded,
-        color: Colors.amber,
+        color: Theme.of(context).colorScheme.onSurfaceVariant,
         title: t.karnaughUnsupportedVars,
         subtitle: t.karnaughUnsupportedVarsDesc,
         isDark: isDark,
@@ -1650,7 +1651,7 @@ class _KarnaughTabState extends State<_KarnaughTab> {
                 : t.karnaughPosDescription,
             style: TextStyle(
               fontSize: 12,
-              color: isDark ? Colors.white54 : Colors.black45,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
         ),
@@ -1660,13 +1661,10 @@ class _KarnaughTabState extends State<_KarnaughTab> {
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: isDark ? Colors.grey[900] : Colors.white,
+            color: Theme.of(context).colorScheme.surfaceContainerLow,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color:
-                  isDark
-                      ? Colors.white10
-                      : Colors.black.withValues(alpha: 0.06),
+              color: Theme.of(context).colorScheme.outlineVariant,
             ),
           ),
           child: KarnaughMapView(result: result, isDark: isDark),
@@ -1678,8 +1676,7 @@ class _KarnaughTabState extends State<_KarnaughTab> {
           width: double.infinity,
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color:
-                isDark ? Colors.white.withValues(alpha: 0.04) : Colors.grey[50],
+            color: Theme.of(context).colorScheme.surfaceContainerLow,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: Theme.of(
@@ -1695,7 +1692,7 @@ class _KarnaughTabState extends State<_KarnaughTab> {
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
-                  color: isDark ? Colors.white38 : Colors.black38,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
               ),
               const SizedBox(height: 6),
@@ -1712,7 +1709,7 @@ class _KarnaughTabState extends State<_KarnaughTab> {
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
-              color: isDark ? Colors.white70 : Colors.black54,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
           const SizedBox(height: 8),
@@ -1740,7 +1737,7 @@ class _KarnaughTabState extends State<_KarnaughTab> {
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                         fontFamily: 'Courier',
-                        color: isDark ? Colors.white : Colors.black87,
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
                   ),
@@ -1748,7 +1745,7 @@ class _KarnaughTabState extends State<_KarnaughTab> {
                     t.karnaughGroupCells(group.cells.length),
                     style: TextStyle(
                       fontSize: 11,
-                      color: isDark ? Colors.white38 : Colors.black38,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
                 ],
@@ -1761,7 +1758,7 @@ class _KarnaughTabState extends State<_KarnaughTab> {
             t.karnaughConstant,
             style: TextStyle(
               fontSize: 12,
-              color: isDark ? Colors.white54 : Colors.black45,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
         ],
@@ -1796,7 +1793,7 @@ class _KarnaughTabState extends State<_KarnaughTab> {
                     t.normalFormsProHint,
                     style: TextStyle(
                       fontSize: 12,
-                      color: isDark ? Colors.white70 : Colors.black54,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
                 ),
@@ -1814,7 +1811,7 @@ class _KarnaughTabState extends State<_KarnaughTab> {
       fontWeight: FontWeight.w600,
       fontFamily: 'Courier',
       height: 1.6,
-      color: isDark ? Colors.white : Colors.black87,
+      color: Theme.of(context).colorScheme.onSurface,
     );
 
     if (result.groups.isEmpty) {
@@ -1928,7 +1925,7 @@ class _SimplificationTabState extends State<_SimplificationTab> {
     if (result == null) {
       return _NormalFormInfoCard(
         icon: Icons.warning_amber_rounded,
-        color: Colors.amber,
+        color: Theme.of(context).colorScheme.onSurfaceVariant,
         title: t.simplificationTitle,
         subtitle: t.equivalenceError,
         isDark: isDark,
@@ -1955,7 +1952,7 @@ class _SimplificationTabState extends State<_SimplificationTab> {
       fontWeight: FontWeight.w600,
       fontFamily: 'Courier',
       height: 1.5,
-      color: isDark ? Colors.white : Colors.black87,
+      color: Theme.of(context).colorScheme.onSurface,
     );
 
     return Column(
@@ -1976,14 +1973,10 @@ class _SimplificationTabState extends State<_SimplificationTab> {
           width: double.infinity,
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color:
-                isDark ? Colors.white.withValues(alpha: 0.04) : Colors.grey[50],
+            color: Theme.of(context).colorScheme.surfaceContainerLow,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color:
-                  isDark
-                      ? Colors.white10
-                      : Colors.black.withValues(alpha: 0.08),
+              color: Theme.of(context).colorScheme.outlineVariant,
             ),
           ),
           child: Column(
@@ -1997,7 +1990,7 @@ class _SimplificationTabState extends State<_SimplificationTab> {
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
-                        color: isDark ? Colors.white38 : Colors.black38,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ),
@@ -2006,7 +1999,7 @@ class _SimplificationTabState extends State<_SimplificationTab> {
                       t.simplificationStepCount(result.steps.length),
                       style: TextStyle(
                         fontSize: 11,
-                        color: isDark ? Colors.white38 : Colors.black38,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                     ),
                 ],
@@ -2022,7 +2015,7 @@ class _SimplificationTabState extends State<_SimplificationTab> {
           const SizedBox(height: 16),
           _NormalFormInfoCard(
             icon: Icons.check_circle_outline_rounded,
-            color: const Color(0xFF4CAF50),
+            color: successColor(Theme.of(context).colorScheme),
             title: t.simplificationResult,
             subtitle: t.simplificationAlreadySimple,
             isDark: isDark,
@@ -2039,13 +2032,10 @@ class _SimplificationTabState extends State<_SimplificationTab> {
               width: double.infinity,
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: isDark ? Colors.grey[900] : Colors.white,
+                color: Theme.of(context).colorScheme.surfaceContainerLow,
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color:
-                      isDark
-                          ? Colors.white10
-                          : Colors.black.withValues(alpha: 0.06),
+                  color: Theme.of(context).colorScheme.outlineVariant,
                 ),
               ),
               child: Column(
@@ -2079,7 +2069,7 @@ class _SimplificationTabState extends State<_SimplificationTab> {
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
-                            color: isDark ? Colors.white : Colors.black87,
+                            color: Theme.of(context).colorScheme.onSurface,
                           ),
                         ),
                       ),
@@ -2092,7 +2082,7 @@ class _SimplificationTabState extends State<_SimplificationTab> {
                     style: TextStyle(
                       fontSize: 12,
                       fontFamily: 'Courier',
-                      color: isDark ? Colors.white54 : Colors.black45,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -2110,10 +2100,14 @@ class _SimplificationTabState extends State<_SimplificationTab> {
             width: double.infinity,
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: const Color(0xFF4CAF50).withValues(alpha: 0.08),
+              color: successColor(
+                Theme.of(context).colorScheme,
+              ).withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: const Color(0xFF4CAF50).withValues(alpha: 0.3),
+                color: successColor(
+                  Theme.of(context).colorScheme,
+                ).withValues(alpha: 0.3),
               ),
             ),
             child: Column(
@@ -2121,10 +2115,10 @@ class _SimplificationTabState extends State<_SimplificationTab> {
               children: [
                 Text(
                   t.simplificationResult,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF4CAF50),
+                    color: successColor(Theme.of(context).colorScheme),
                   ),
                 ),
                 const SizedBox(height: 6),
@@ -2167,7 +2161,7 @@ class _SimplificationTabState extends State<_SimplificationTab> {
                     t.normalFormsProHint,
                     style: TextStyle(
                       fontSize: 12,
-                      color: isDark ? Colors.white70 : Colors.black54,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
                 ),

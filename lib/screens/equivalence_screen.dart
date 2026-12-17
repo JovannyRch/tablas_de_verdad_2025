@@ -240,12 +240,12 @@ class _EquivalenceScreenState extends State<EquivalenceScreen> {
                     onPressed: _canCheck ? _runCheck : null,
                     icon:
                         _isComputing
-                            ? const SizedBox(
+                            ? SizedBox(
                               width: 18,
                               height: 18,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                color: Colors.white,
+                                color: Theme.of(context).colorScheme.onPrimary,
                               ),
                             )
                             : const Icon(Icons.compare_arrows_rounded),
