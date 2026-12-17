@@ -21,22 +21,25 @@ class _FavoritesDialogState extends State<FavoritesDialog> {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return AlertDialog(
-      backgroundColor: isDark ? const Color(0xFF0F172A) : Colors.white,
+      backgroundColor: Theme.of(context).colorScheme.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
       titlePadding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
       title: Row(
         children: [
-          Icon(Icons.favorite_rounded, color: Colors.redAccent, size: 24),
+          Icon(
+            Icons.favorite_rounded,
+            color: Theme.of(context).colorScheme.primary,
+            size: 24,
+          ),
           const SizedBox(width: 12),
           Text(
             t.favorites,
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w800,
-              color: isDark ? Colors.white : Colors.black87,
+              color: Theme.of(context).colorScheme.onSurface,
               letterSpacing: -0.5,
             ),
           ),
@@ -62,10 +65,7 @@ class _FavoritesDialogState extends State<FavoritesDialog> {
                     Icon(
                       Icons.favorite_border_rounded,
                       size: 64,
-                      color:
-                          isDark
-                              ? Colors.white10
-                              : Colors.black.withValues(alpha: 0.05),
+                      color: Theme.of(context).colorScheme.outlineVariant,
                     ),
                     const SizedBox(height: 16),
                     Text(
@@ -73,7 +73,7 @@ class _FavoritesDialogState extends State<FavoritesDialog> {
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w500,
-                        color: isDark ? Colors.white38 : Colors.black38,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ],
@@ -95,12 +95,14 @@ class _FavoritesDialogState extends State<FavoritesDialog> {
                       alignment: Alignment.centerRight,
                       padding: const EdgeInsets.symmetric(horizontal: 20),
                       decoration: BoxDecoration(
-                        color: Colors.redAccent.withValues(alpha: 0.9),
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.error.withValues(alpha: 0.9),
                         borderRadius: BorderRadius.circular(16),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.delete_outline,
-                        color: Colors.white,
+                        color: Theme.of(context).colorScheme.onError,
                       ),
                     ),
                     onDismissed: (_) async {
@@ -115,15 +117,13 @@ class _FavoritesDialogState extends State<FavoritesDialog> {
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
                             color:
-                                isDark
-                                    ? Colors.white.withValues(alpha: 0.05)
-                                    : Colors.grey[100],
+                                Theme.of(
+                                  context,
+                                ).colorScheme.surfaceContainerLow,
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(
                               color:
-                                  isDark
-                                      ? Colors.white10
-                                      : Colors.black.withValues(alpha: 0.05),
+                                  Theme.of(context).colorScheme.outlineVariant,
                             ),
                           ),
                           child: Row(
@@ -131,7 +131,7 @@ class _FavoritesDialogState extends State<FavoritesDialog> {
                               Icon(
                                 Icons.favorite_rounded,
                                 size: 16,
-                                color: Colors.redAccent.withValues(alpha: 0.6),
+                                color: Theme.of(context).colorScheme.primary,
                               ),
                               const SizedBox(width: 12),
                               Expanded(
@@ -142,14 +142,14 @@ class _FavoritesDialogState extends State<FavoritesDialog> {
                                     fontWeight: FontWeight.w600,
                                     fontFamily: 'Courier',
                                     color:
-                                        isDark ? Colors.white : Colors.black87,
+                                        Theme.of(context).colorScheme.onSurface,
                                   ),
                                 ),
                               ),
                               Icon(
                                 Icons.chevron_right,
                                 size: 18,
-                                color: isDark ? Colors.white24 : Colors.black26,
+                                color: Theme.of(context).colorScheme.outline,
                               ),
                             ],
                           ),
@@ -170,14 +170,17 @@ class _FavoritesDialogState extends State<FavoritesDialog> {
             await clearFavorites();
             setState(() => _future = getFavorites());
           },
-          style: TextButton.styleFrom(foregroundColor: Colors.redAccent),
+          style: TextButton.styleFrom(
+            foregroundColor: Theme.of(context).colorScheme.error,
+          ),
           child: Text(t.clear_all),
         ),
         ElevatedButton(
           onPressed: () => Navigator.pop(context),
           style: ElevatedButton.styleFrom(
-            backgroundColor: isDark ? Colors.white10 : Colors.grey[200],
-            foregroundColor: isDark ? Colors.white : Colors.black87,
+            backgroundColor:
+                Theme.of(context).colorScheme.surfaceContainerHighest,
+            foregroundColor: Theme.of(context).colorScheme.onSurface,
             elevation: 0,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),

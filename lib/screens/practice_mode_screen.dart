@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tablas_de_verdad_2025/const/colors.dart';
 import 'package:tablas_de_verdad_2025/widget/app_navigation_bar.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tablas_de_verdad_2025/l10n/app_localizations.dart';
@@ -90,7 +91,7 @@ class _PracticeModeScreenState extends State<PracticeModeScreen> {
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w700,
-                      color: isDark ? Colors.white : Colors.black87,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -122,7 +123,7 @@ class _PracticeModeScreenState extends State<PracticeModeScreen> {
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w700,
-                      color: isDark ? Colors.white : Colors.black87,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -131,7 +132,7 @@ class _PracticeModeScreenState extends State<PracticeModeScreen> {
                     title: t.easy,
                     subtitle: t.easyDesc,
                     icon: Icons.sentiment_satisfied_rounded,
-                    color: const Color(0xFF4CAF50),
+                    color: successColor(Theme.of(context).colorScheme),
                     isDark: isDark,
                     onTap: () => _start(QuizDifficulty.easy),
                   ),
@@ -149,7 +150,7 @@ class _PracticeModeScreenState extends State<PracticeModeScreen> {
                     title: t.hard,
                     subtitle: t.hardDesc,
                     icon: Icons.local_fire_department_rounded,
-                    color: const Color(0xFFE53935),
+                    color: Theme.of(context).colorScheme.error,
                     isDark: isDark,
                     onTap: () => _start(QuizDifficulty.hard),
                   ),
@@ -175,13 +176,13 @@ class _PracticeModeScreenState extends State<PracticeModeScreen> {
           icon: Icons.local_fire_department_rounded,
           value: '$_bestStreak',
           label: t.bestStreak,
-          color: const Color(0xFFE53935),
+          color: Theme.of(context).colorScheme.error,
         ),
         _StatData(
           icon: Icons.check_circle_rounded,
           value: '$_totalCorrect',
           label: t.correctAnswers,
-          color: const Color(0xFF4CAF50),
+          color: successColor(Theme.of(context).colorScheme),
         ),
       ];
     }
@@ -198,13 +199,13 @@ class _PracticeModeScreenState extends State<PracticeModeScreen> {
         icon: Icons.percent_rounded,
         value: '$accuracy%',
         label: t.accuracy,
-        color: const Color(0xFF4CAF50),
+        color: successColor(Theme.of(context).colorScheme),
       ),
       _StatData(
         icon: Icons.check_circle_rounded,
         value: '$_fillCorrect',
         label: t.correctAnswers,
-        color: const Color(0xFF2196F3),
+        color: successColor(Theme.of(context).colorScheme),
       ),
     ];
   }
@@ -305,7 +306,7 @@ class _StatItem extends StatelessWidget {
             style: TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w800,
-              color: isDark ? Colors.white : Colors.black87,
+              color: Theme.of(context).colorScheme.onSurface,
             ),
           ),
           const SizedBox(height: 4),
@@ -315,7 +316,7 @@ class _StatItem extends StatelessWidget {
             style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w500,
-              color: isDark ? Colors.white38 : Colors.black38,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
         ],
@@ -383,7 +384,7 @@ class _DifficultyCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
-                        color: isDark ? Colors.white : Colors.black87,
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -392,7 +393,7 @@ class _DifficultyCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w400,
-                        color: isDark ? Colors.white54 : Colors.black45,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ],
@@ -401,7 +402,7 @@ class _DifficultyCard extends StatelessWidget {
               Icon(
                 Icons.arrow_forward_ios_rounded,
                 size: 16,
-                color: isDark ? Colors.white24 : Colors.black26,
+                color: Theme.of(context).colorScheme.outline,
               ),
             ],
           ),

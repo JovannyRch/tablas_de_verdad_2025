@@ -39,17 +39,16 @@ class _HistoryDialogState extends State<HistoryDialog> {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return AlertDialog(
-      backgroundColor: isDark ? const Color(0xFF0F172A) : Colors.white,
+      backgroundColor: Theme.of(context).colorScheme.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
       titlePadding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
       title: Row(
         children: [
           Icon(
             Icons.history_rounded,
-            color: isDark ? Colors.white70 : Colors.black54,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
             size: 24,
           ),
           const SizedBox(width: 12),
@@ -58,7 +57,7 @@ class _HistoryDialogState extends State<HistoryDialog> {
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w800,
-              color: isDark ? Colors.white : Colors.black87,
+              color: Theme.of(context).colorScheme.onSurface,
               letterSpacing: -0.5,
             ),
           ),
@@ -84,10 +83,7 @@ class _HistoryDialogState extends State<HistoryDialog> {
                     Icon(
                       Icons.history_toggle_off_rounded,
                       size: 64,
-                      color:
-                          isDark
-                              ? Colors.white10
-                              : Colors.black.withValues(alpha: 0.05),
+                      color: Theme.of(context).colorScheme.outlineVariant,
                     ),
                     const SizedBox(height: 16),
                     Text(
@@ -95,7 +91,7 @@ class _HistoryDialogState extends State<HistoryDialog> {
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w500,
-                        color: isDark ? Colors.white38 : Colors.black38,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ],
@@ -115,13 +111,13 @@ class _HistoryDialogState extends State<HistoryDialog> {
                     decoration: InputDecoration(
                       hintText: t.searchHistory,
                       hintStyle: TextStyle(
-                        color: isDark ? Colors.white38 : Colors.black38,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                         fontSize: 14,
                       ),
                       prefixIcon: Icon(
                         Icons.search_rounded,
                         size: 20,
-                        color: isDark ? Colors.white38 : Colors.black38,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                       suffixIcon:
                           _searchQuery.isNotEmpty
@@ -130,16 +126,16 @@ class _HistoryDialogState extends State<HistoryDialog> {
                                   Icons.close_rounded,
                                   size: 18,
                                   color:
-                                      isDark ? Colors.white38 : Colors.black38,
+                                      Theme.of(
+                                        context,
+                                      ).colorScheme.onSurfaceVariant,
                                 ),
                                 onPressed: () => _searchController.clear(),
                               )
                               : null,
                       filled: true,
                       fillColor:
-                          isDark
-                              ? Colors.white.withValues(alpha: 0.05)
-                              : Colors.grey[100],
+                          Theme.of(context).colorScheme.surfaceContainerLow,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(14),
                         borderSide: BorderSide.none,
@@ -152,7 +148,7 @@ class _HistoryDialogState extends State<HistoryDialog> {
                     ),
                     style: TextStyle(
                       fontSize: 14,
-                      color: isDark ? Colors.white : Colors.black87,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
                   ),
                 ),
@@ -165,7 +161,10 @@ class _HistoryDialogState extends State<HistoryDialog> {
                               t.no_history,
                               style: TextStyle(
                                 fontSize: 14,
-                                color: isDark ? Colors.white38 : Colors.black38,
+                                color:
+                                    Theme.of(
+                                      context,
+                                    ).colorScheme.onSurfaceVariant,
                               ),
                             ),
                           )
@@ -184,14 +183,15 @@ class _HistoryDialogState extends State<HistoryDialog> {
                                     horizontal: 20,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: Colors.redAccent.withValues(
-                                      alpha: 0.9,
-                                    ),
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.error.withValues(alpha: 0.9),
                                     borderRadius: BorderRadius.circular(16),
                                   ),
-                                  child: const Icon(
+                                  child: Icon(
                                     Icons.delete_outline,
-                                    color: Colors.white,
+                                    color:
+                                        Theme.of(context).colorScheme.onError,
                                   ),
                                 ),
                                 onDismissed: (_) async {
@@ -208,19 +208,15 @@ class _HistoryDialogState extends State<HistoryDialog> {
                                       padding: const EdgeInsets.all(16),
                                       decoration: BoxDecoration(
                                         color:
-                                            isDark
-                                                ? Colors.white.withValues(
-                                                  alpha: 0.05,
-                                                )
-                                                : Colors.grey[100],
+                                            Theme.of(
+                                              context,
+                                            ).colorScheme.surfaceContainerLow,
                                         borderRadius: BorderRadius.circular(16),
                                         border: Border.all(
                                           color:
-                                              isDark
-                                                  ? Colors.white10
-                                                  : Colors.black.withValues(
-                                                    alpha: 0.05,
-                                                  ),
+                                              Theme.of(
+                                                context,
+                                              ).colorScheme.outlineVariant,
                                         ),
                                       ),
                                       child: Row(
@@ -233,9 +229,9 @@ class _HistoryDialogState extends State<HistoryDialog> {
                                                 fontWeight: FontWeight.w600,
                                                 fontFamily: 'Courier',
                                                 color:
-                                                    isDark
-                                                        ? Colors.white
-                                                        : Colors.black87,
+                                                    Theme.of(
+                                                      context,
+                                                    ).colorScheme.onSurface,
                                               ),
                                             ),
                                           ),
@@ -243,9 +239,9 @@ class _HistoryDialogState extends State<HistoryDialog> {
                                             Icons.chevron_right,
                                             size: 18,
                                             color:
-                                                isDark
-                                                    ? Colors.white24
-                                                    : Colors.black26,
+                                                Theme.of(
+                                                  context,
+                                                ).colorScheme.outline,
                                           ),
                                         ],
                                       ),
@@ -271,14 +267,17 @@ class _HistoryDialogState extends State<HistoryDialog> {
               _future = getHistory();
             });
           },
-          style: TextButton.styleFrom(foregroundColor: Colors.redAccent),
+          style: TextButton.styleFrom(
+            foregroundColor: Theme.of(context).colorScheme.error,
+          ),
           child: Text(t.clear_all),
         ),
         ElevatedButton(
           onPressed: () => Navigator.pop(context),
           style: ElevatedButton.styleFrom(
-            backgroundColor: isDark ? Colors.white10 : Colors.grey[200],
-            foregroundColor: isDark ? Colors.white : Colors.black87,
+            backgroundColor:
+                Theme.of(context).colorScheme.surfaceContainerHighest,
+            foregroundColor: Theme.of(context).colorScheme.onSurface,
             elevation: 0,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),

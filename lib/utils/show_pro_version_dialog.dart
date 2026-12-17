@@ -147,7 +147,7 @@ class _ProPaywallSheetState extends State<_ProPaywallSheet> {
       builder:
           (_, scrollController) => Container(
             decoration: BoxDecoration(
-              color: isDark ? const Color(0xFF1E1E2E) : Colors.white,
+              color: Theme.of(context).colorScheme.surface,
               borderRadius: const BorderRadius.vertical(
                 top: Radius.circular(28),
               ),
@@ -198,7 +198,7 @@ class _ProPaywallSheetState extends State<_ProPaywallSheet> {
                         height: 4,
                         margin: const EdgeInsets.only(bottom: 24),
                         decoration: BoxDecoration(
-                          color: isDark ? Colors.white24 : Colors.black12,
+                          color: Theme.of(context).colorScheme.outline,
                           borderRadius: BorderRadius.circular(2),
                         ),
                       ),
@@ -218,9 +218,9 @@ class _ProPaywallSheetState extends State<_ProPaywallSheet> {
                             ),
                           ],
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.diamond_rounded,
-                          color: Colors.white,
+                          color: scheme.onPrimary,
                           size: 44,
                         ),
                       ),
@@ -233,7 +233,7 @@ class _ProPaywallSheetState extends State<_ProPaywallSheet> {
                           fontSize: 26,
                           fontWeight: FontWeight.w900,
                           letterSpacing: -0.5,
-                          color: isDark ? Colors.white : Colors.black87,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                         textAlign: TextAlign.center,
                       ),
@@ -245,7 +245,7 @@ class _ProPaywallSheetState extends State<_ProPaywallSheet> {
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
-                          color: isDark ? Colors.white54 : Colors.black45,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
                         textAlign: TextAlign.center,
                       ),
@@ -256,15 +256,10 @@ class _ProPaywallSheetState extends State<_ProPaywallSheet> {
                         padding: const EdgeInsets.all(20),
                         decoration: BoxDecoration(
                           color:
-                              isDark
-                                  ? Colors.white.withValues(alpha: 0.05)
-                                  : const Color(0xFFF8F9FA),
+                              Theme.of(context).colorScheme.surfaceContainerLow,
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
-                            color:
-                                isDark
-                                    ? Colors.white.withValues(alpha: 0.1)
-                                    : Colors.black12,
+                            color: Theme.of(context).colorScheme.outlineVariant,
                           ),
                         ),
                         child: Column(
@@ -314,19 +309,15 @@ class _ProPaywallSheetState extends State<_ProPaywallSheet> {
                           vertical: 12,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFFC107).withValues(alpha: 0.1),
+                          color: scheme.surfaceContainerLow,
                           borderRadius: BorderRadius.circular(14),
-                          border: Border.all(
-                            color: const Color(
-                              0xFFFFC107,
-                            ).withValues(alpha: 0.2),
-                          ),
+                          border: Border.all(color: scheme.outlineVariant),
                         ),
                         child: Row(
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.star_rounded,
-                              color: Color(0xFFFFC107),
+                              color: scheme.primary,
                               size: 20,
                             ),
                             const SizedBox(width: 8),
@@ -337,7 +328,9 @@ class _ProPaywallSheetState extends State<_ProPaywallSheet> {
                                   fontSize: 13,
                                   fontWeight: FontWeight.w500,
                                   color:
-                                      isDark ? Colors.white70 : Colors.black54,
+                                      Theme.of(
+                                        context,
+                                      ).colorScheme.onSurfaceVariant,
                                 ),
                               ),
                             ),
@@ -353,17 +346,21 @@ class _ProPaywallSheetState extends State<_ProPaywallSheet> {
                           padding: const EdgeInsets.all(12),
                           margin: const EdgeInsets.only(bottom: 16),
                           decoration: BoxDecoration(
-                            color: Colors.redAccent.withValues(alpha: 0.1),
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.error.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
-                              color: Colors.redAccent.withValues(alpha: 0.2),
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.error.withValues(alpha: 0.2),
                             ),
                           ),
                           child: Text(
                             _error!,
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              color: Colors.redAccent,
+                            style: TextStyle(
+                              color: scheme.error,
                               fontSize: 13,
                               fontWeight: FontWeight.w500,
                             ),
@@ -391,21 +388,22 @@ class _ProPaywallSheetState extends State<_ProPaywallSheet> {
                             onPressed: _isLoading ? null : _buy,
                             style: ElevatedButton.styleFrom(
                               backgroundColor: Colors.transparent,
-                              foregroundColor: Colors.white,
+                              foregroundColor: scheme.onPrimary,
                               shadowColor: Colors.transparent,
                               disabledBackgroundColor: Colors.transparent,
-                              disabledForegroundColor: Colors.white60,
+                              disabledForegroundColor: scheme.onPrimary
+                                  .withValues(alpha: 0.6),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(16),
                               ),
                             ),
                             child:
                                 _isLoading
-                                    ? const SizedBox(
+                                    ? SizedBox(
                                       width: 24,
                                       height: 24,
                                       child: CircularProgressIndicator(
-                                        color: Colors.white,
+                                        color: scheme.onPrimary,
                                         strokeWidth: 2.5,
                                       ),
                                     )
@@ -431,7 +429,7 @@ class _ProPaywallSheetState extends State<_ProPaywallSheet> {
                           onPressed: _isRestoring ? null : _restore,
                           style: TextButton.styleFrom(
                             foregroundColor:
-                                isDark ? Colors.white60 : Colors.black54,
+                                Theme.of(context).colorScheme.onSurfaceVariant,
                           ),
                           child:
                               _isRestoring
@@ -441,9 +439,9 @@ class _ProPaywallSheetState extends State<_ProPaywallSheet> {
                                     child: CircularProgressIndicator(
                                       strokeWidth: 2,
                                       color:
-                                          isDark
-                                              ? Colors.white38
-                                              : Colors.black26,
+                                          Theme.of(
+                                            context,
+                                          ).colorScheme.onSurfaceVariant,
                                     ),
                                   )
                                   : Text(
@@ -464,7 +462,7 @@ class _ProPaywallSheetState extends State<_ProPaywallSheet> {
                         },
                         style: TextButton.styleFrom(
                           foregroundColor:
-                              isDark ? Colors.white38 : Colors.black26,
+                              Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
                         child: Text(
                           t.later,
