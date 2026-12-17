@@ -1762,6 +1762,126 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Desplazamiento demasiado grande.'**
   String get nbErrorShiftTooLarge;
+
+  /// No description provided for @circuitTab.
+  ///
+  /// In es, this message translates to:
+  /// **'Circuito'**
+  String get circuitTab;
+
+  /// No description provided for @circuitTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Circuito lógico'**
+  String get circuitTitle;
+
+  /// No description provided for @circuitCommon.
+  ///
+  /// In es, this message translates to:
+  /// **'Común'**
+  String get circuitCommon;
+
+  /// No description provided for @circuitNandOnly.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo NAND'**
+  String get circuitNandOnly;
+
+  /// No description provided for @circuitNorOnly.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo NOR'**
+  String get circuitNorOnly;
+
+  /// No description provided for @circuitSimplified.
+  ///
+  /// In es, this message translates to:
+  /// **'Simplificado'**
+  String get circuitSimplified;
+
+  /// No description provided for @circuitOriginal.
+  ///
+  /// In es, this message translates to:
+  /// **'Original'**
+  String get circuitOriginal;
+
+  /// No description provided for @circuitCommonSimplifiedDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Suma de productos mínima con AND, OR y NOT.'**
+  String get circuitCommonSimplifiedDesc;
+
+  /// No description provided for @circuitCommonOriginalDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Sigue la estructura de la expresión tal como la escribiste.'**
+  String get circuitCommonOriginalDesc;
+
+  /// No description provided for @circuitNandDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Forma NAND–NAND: la suma de productos mínima con una sola clase de compuerta.'**
+  String get circuitNandDesc;
+
+  /// No description provided for @circuitNorDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Forma NOR–NOR: el producto de sumas mínimo con una sola clase de compuerta.'**
+  String get circuitNorDesc;
+
+  /// No description provided for @circuitNandOriginalDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'La expresión original construida solo con compuertas NAND.'**
+  String get circuitNandOriginalDesc;
+
+  /// No description provided for @circuitNorOriginalDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'La expresión original construida solo con compuertas NOR.'**
+  String get circuitNorOriginalDesc;
+
+  /// No description provided for @circuitNoMinimal.
+  ///
+  /// In es, this message translates to:
+  /// **'La versión simplificada está disponible con 2 a 4 variables.'**
+  String get circuitNoMinimal;
+
+  /// No description provided for @circuitZoomHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Pellizca para hacer zoom. Toca una entrada para cambiar su valor.'**
+  String get circuitZoomHint;
+
+  /// No description provided for @circuitGates.
+  ///
+  /// In es, this message translates to:
+  /// **'Compuertas'**
+  String get circuitGates;
+
+  /// No description provided for @circuitGateInputs.
+  ///
+  /// In es, this message translates to:
+  /// **'Entradas de compuertas'**
+  String get circuitGateInputs;
+
+  /// No description provided for @circuitOutput.
+  ///
+  /// In es, this message translates to:
+  /// **'Salida'**
+  String get circuitOutput;
+
+  /// No description provided for @circuitSwitches.
+  ///
+  /// In es, this message translates to:
+  /// **'Interruptores'**
+  String get circuitSwitches;
+
+  /// No description provided for @circuitAdGate.
+  ///
+  /// In es, this message translates to:
+  /// **'Mira un breve video para desbloquear el circuito lógico de esta expresión.'**
+  String get circuitAdGate;
 }
 
 class _AppLocalizationsDelegate

@@ -889,4 +889,64 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get nbErrorShiftTooLarge => 'シフト量が大きすぎます。';
+
+  @override
+  String get circuitTab => '回路';
+
+  @override
+  String get circuitTitle => '論理回路';
+
+  @override
+  String get circuitCommon => '標準';
+
+  @override
+  String get circuitNandOnly => 'NAND のみ';
+
+  @override
+  String get circuitNorOnly => 'NOR のみ';
+
+  @override
+  String get circuitSimplified => '簡略化';
+
+  @override
+  String get circuitOriginal => '元の式';
+
+  @override
+  String get circuitCommonSimplifiedDesc => 'AND・OR・NOT による最小積和形。';
+
+  @override
+  String get circuitCommonOriginalDesc => '入力した式の構造どおりの回路です。';
+
+  @override
+  String get circuitNandDesc => 'NAND–NAND 形：最小積和形を 1 種類のゲートだけで作ります。';
+
+  @override
+  String get circuitNorDesc => 'NOR–NOR 形：最小和積形を 1 種類のゲートだけで作ります。';
+
+  @override
+  String get circuitNandOriginalDesc => '元の式を NAND ゲートだけで組み立てた回路です。';
+
+  @override
+  String get circuitNorOriginalDesc => '元の式を NOR ゲートだけで組み立てた回路です。';
+
+  @override
+  String get circuitNoMinimal => '簡略化した回路は変数が 2〜4 個のときに使えます。';
+
+  @override
+  String get circuitZoomHint => 'ピンチで拡大・縮小。入力をタップすると値が切り替わります。';
+
+  @override
+  String get circuitGates => 'ゲート数';
+
+  @override
+  String get circuitGateInputs => 'ゲート入力数';
+
+  @override
+  String get circuitOutput => '出力';
+
+  @override
+  String get circuitSwitches => 'スイッチ';
+
+  @override
+  String get circuitAdGate => '短い動画を見ると、この式の論理回路のロックが解除されます。';
 }

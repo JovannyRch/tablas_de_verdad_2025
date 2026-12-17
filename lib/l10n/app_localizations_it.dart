@@ -916,4 +916,73 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get nbErrorShiftTooLarge => 'Scorrimento troppo grande.';
+
+  @override
+  String get circuitTab => 'Circuito';
+
+  @override
+  String get circuitTitle => 'Circuito logico';
+
+  @override
+  String get circuitCommon => 'Standard';
+
+  @override
+  String get circuitNandOnly => 'Solo NAND';
+
+  @override
+  String get circuitNorOnly => 'Solo NOR';
+
+  @override
+  String get circuitSimplified => 'Semplificato';
+
+  @override
+  String get circuitOriginal => 'Originale';
+
+  @override
+  String get circuitCommonSimplifiedDesc =>
+      'Somma di prodotti minima con AND, OR e NOT.';
+
+  @override
+  String get circuitCommonOriginalDesc =>
+      'Segue la struttura dell\'espressione come l\'hai scritta.';
+
+  @override
+  String get circuitNandDesc =>
+      'Forma NAND–NAND: la somma di prodotti minima con un solo tipo di porta.';
+
+  @override
+  String get circuitNorDesc =>
+      'Forma NOR–NOR: il prodotto di somme minimo con un solo tipo di porta.';
+
+  @override
+  String get circuitNandOriginalDesc =>
+      'L\'espressione originale costruita solo con porte NAND.';
+
+  @override
+  String get circuitNorOriginalDesc =>
+      'L\'espressione originale costruita solo con porte NOR.';
+
+  @override
+  String get circuitNoMinimal =>
+      'La versione semplificata è disponibile da 2 a 4 variabili.';
+
+  @override
+  String get circuitZoomHint =>
+      'Pizzica per lo zoom. Tocca un ingresso per cambiarne il valore.';
+
+  @override
+  String get circuitGates => 'Porte';
+
+  @override
+  String get circuitGateInputs => 'Ingressi delle porte';
+
+  @override
+  String get circuitOutput => 'Uscita';
+
+  @override
+  String get circuitSwitches => 'Interruttori';
+
+  @override
+  String get circuitAdGate =>
+      'Guarda un breve video per sbloccare il circuito logico di questa espressione.';
 }

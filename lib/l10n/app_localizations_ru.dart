@@ -916,4 +916,73 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get nbErrorShiftTooLarge => 'Слишком большой сдвиг.';
+
+  @override
+  String get circuitTab => 'Схема';
+
+  @override
+  String get circuitTitle => 'Логическая схема';
+
+  @override
+  String get circuitCommon => 'Обычная';
+
+  @override
+  String get circuitNandOnly => 'Только И-НЕ';
+
+  @override
+  String get circuitNorOnly => 'Только ИЛИ-НЕ';
+
+  @override
+  String get circuitSimplified => 'Упрощённая';
+
+  @override
+  String get circuitOriginal => 'Исходная';
+
+  @override
+  String get circuitCommonSimplifiedDesc =>
+      'Минимальная ДНФ на элементах И, ИЛИ и НЕ.';
+
+  @override
+  String get circuitCommonOriginalDesc =>
+      'Повторяет структуру выражения в том виде, как вы его ввели.';
+
+  @override
+  String get circuitNandDesc =>
+      'Форма И-НЕ–И-НЕ: минимальная ДНФ на элементах одного типа.';
+
+  @override
+  String get circuitNorDesc =>
+      'Форма ИЛИ-НЕ–ИЛИ-НЕ: минимальная КНФ на элементах одного типа.';
+
+  @override
+  String get circuitNandOriginalDesc =>
+      'Исходное выражение, собранное только из элементов И-НЕ.';
+
+  @override
+  String get circuitNorOriginalDesc =>
+      'Исходное выражение, собранное только из элементов ИЛИ-НЕ.';
+
+  @override
+  String get circuitNoMinimal =>
+      'Упрощённая схема доступна для 2–4 переменных.';
+
+  @override
+  String get circuitZoomHint =>
+      'Сведите пальцы для масштаба. Нажмите на вход, чтобы изменить его значение.';
+
+  @override
+  String get circuitGates => 'Элементы';
+
+  @override
+  String get circuitGateInputs => 'Входы элементов';
+
+  @override
+  String get circuitOutput => 'Выход';
+
+  @override
+  String get circuitSwitches => 'Переключатели';
+
+  @override
+  String get circuitAdGate =>
+      'Посмотрите короткое видео, чтобы открыть логическую схему этого выражения.';
 }

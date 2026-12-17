@@ -914,4 +914,73 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nbErrorShiftTooLarge => 'Shift is too large.';
+
+  @override
+  String get circuitTab => 'Circuit';
+
+  @override
+  String get circuitTitle => 'Logic circuit';
+
+  @override
+  String get circuitCommon => 'Standard';
+
+  @override
+  String get circuitNandOnly => 'NAND only';
+
+  @override
+  String get circuitNorOnly => 'NOR only';
+
+  @override
+  String get circuitSimplified => 'Simplified';
+
+  @override
+  String get circuitOriginal => 'Original';
+
+  @override
+  String get circuitCommonSimplifiedDesc =>
+      'Minimal sum of products with AND, OR and NOT.';
+
+  @override
+  String get circuitCommonOriginalDesc =>
+      'Follows the structure of the expression as you wrote it.';
+
+  @override
+  String get circuitNandDesc =>
+      'NAND–NAND form: the minimal sum of products with a single kind of gate.';
+
+  @override
+  String get circuitNorDesc =>
+      'NOR–NOR form: the minimal product of sums with a single kind of gate.';
+
+  @override
+  String get circuitNandOriginalDesc =>
+      'The original expression built with NAND gates only.';
+
+  @override
+  String get circuitNorOriginalDesc =>
+      'The original expression built with NOR gates only.';
+
+  @override
+  String get circuitNoMinimal =>
+      'The simplified version is available with 2 to 4 variables.';
+
+  @override
+  String get circuitZoomHint =>
+      'Pinch to zoom. Tap an input to change its value.';
+
+  @override
+  String get circuitGates => 'Gates';
+
+  @override
+  String get circuitGateInputs => 'Gate inputs';
+
+  @override
+  String get circuitOutput => 'Output';
+
+  @override
+  String get circuitSwitches => 'Switches';
+
+  @override
+  String get circuitAdGate =>
+      'Watch a short video to unlock the logic circuit for this expression.';
 }

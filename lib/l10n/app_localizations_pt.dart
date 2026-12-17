@@ -913,4 +913,73 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get nbErrorShiftTooLarge => 'Deslocamento grande demais.';
+
+  @override
+  String get circuitTab => 'Circuito';
+
+  @override
+  String get circuitTitle => 'Circuito lógico';
+
+  @override
+  String get circuitCommon => 'Comum';
+
+  @override
+  String get circuitNandOnly => 'Só NAND';
+
+  @override
+  String get circuitNorOnly => 'Só NOR';
+
+  @override
+  String get circuitSimplified => 'Simplificado';
+
+  @override
+  String get circuitOriginal => 'Original';
+
+  @override
+  String get circuitCommonSimplifiedDesc =>
+      'Soma de produtos mínima com AND, OR e NOT.';
+
+  @override
+  String get circuitCommonOriginalDesc =>
+      'Segue a estrutura da expressão como você a escreveu.';
+
+  @override
+  String get circuitNandDesc =>
+      'Forma NAND–NAND: a soma de produtos mínima com um só tipo de porta.';
+
+  @override
+  String get circuitNorDesc =>
+      'Forma NOR–NOR: o produto de somas mínimo com um só tipo de porta.';
+
+  @override
+  String get circuitNandOriginalDesc =>
+      'A expressão original construída só com portas NAND.';
+
+  @override
+  String get circuitNorOriginalDesc =>
+      'A expressão original construída só com portas NOR.';
+
+  @override
+  String get circuitNoMinimal =>
+      'A versão simplificada está disponível com 2 a 4 variáveis.';
+
+  @override
+  String get circuitZoomHint =>
+      'Faça pinça para dar zoom. Toque uma entrada para mudar seu valor.';
+
+  @override
+  String get circuitGates => 'Portas';
+
+  @override
+  String get circuitGateInputs => 'Entradas das portas';
+
+  @override
+  String get circuitOutput => 'Saída';
+
+  @override
+  String get circuitSwitches => 'Interruptores';
+
+  @override
+  String get circuitAdGate =>
+      'Assista a um vídeo curto para desbloquear o circuito lógico desta expressão.';
 }

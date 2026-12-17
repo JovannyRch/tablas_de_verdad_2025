@@ -883,4 +883,64 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get nbErrorShiftTooLarge => '移位位数过大。';
+
+  @override
+  String get circuitTab => '电路';
+
+  @override
+  String get circuitTitle => '逻辑电路';
+
+  @override
+  String get circuitCommon => '标准';
+
+  @override
+  String get circuitNandOnly => '仅与非门';
+
+  @override
+  String get circuitNorOnly => '仅或非门';
+
+  @override
+  String get circuitSimplified => '化简';
+
+  @override
+  String get circuitOriginal => '原式';
+
+  @override
+  String get circuitCommonSimplifiedDesc => '用与、或、非门实现的最简与或式。';
+
+  @override
+  String get circuitCommonOriginalDesc => '按你输入的表达式结构搭建。';
+
+  @override
+  String get circuitNandDesc => '与非–与非形式：只用一种门实现最简与或式。';
+
+  @override
+  String get circuitNorDesc => '或非–或非形式：只用一种门实现最简或与式。';
+
+  @override
+  String get circuitNandOriginalDesc => '只用与非门搭建的原表达式。';
+
+  @override
+  String get circuitNorOriginalDesc => '只用或非门搭建的原表达式。';
+
+  @override
+  String get circuitNoMinimal => '化简后的电路适用于 2 到 4 个变量。';
+
+  @override
+  String get circuitZoomHint => '双指缩放。点按输入可切换其值。';
+
+  @override
+  String get circuitGates => '门数';
+
+  @override
+  String get circuitGateInputs => '门输入数';
+
+  @override
+  String get circuitOutput => '输出';
+
+  @override
+  String get circuitSwitches => '开关';
+
+  @override
+  String get circuitAdGate => '观看一段短视频即可解锁此表达式的逻辑电路。';
 }

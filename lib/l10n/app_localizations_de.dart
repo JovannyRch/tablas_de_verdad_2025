@@ -918,4 +918,73 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get nbErrorShiftTooLarge => 'Verschiebung zu groß.';
+
+  @override
+  String get circuitTab => 'Schaltung';
+
+  @override
+  String get circuitTitle => 'Logikschaltung';
+
+  @override
+  String get circuitCommon => 'Standard';
+
+  @override
+  String get circuitNandOnly => 'Nur NAND';
+
+  @override
+  String get circuitNorOnly => 'Nur NOR';
+
+  @override
+  String get circuitSimplified => 'Vereinfacht';
+
+  @override
+  String get circuitOriginal => 'Original';
+
+  @override
+  String get circuitCommonSimplifiedDesc =>
+      'Minimale disjunktive Form mit AND, OR und NOT.';
+
+  @override
+  String get circuitCommonOriginalDesc =>
+      'Folgt der Struktur des Ausdrucks, so wie du ihn geschrieben hast.';
+
+  @override
+  String get circuitNandDesc =>
+      'NAND–NAND-Form: die minimale disjunktive Form mit nur einer Gatterart.';
+
+  @override
+  String get circuitNorDesc =>
+      'NOR–NOR-Form: die minimale konjunktive Form mit nur einer Gatterart.';
+
+  @override
+  String get circuitNandOriginalDesc =>
+      'Der ursprüngliche Ausdruck, nur aus NAND-Gattern aufgebaut.';
+
+  @override
+  String get circuitNorOriginalDesc =>
+      'Der ursprüngliche Ausdruck, nur aus NOR-Gattern aufgebaut.';
+
+  @override
+  String get circuitNoMinimal =>
+      'Die vereinfachte Version gibt es für 2 bis 4 Variablen.';
+
+  @override
+  String get circuitZoomHint =>
+      'Zum Zoomen zwei Finger spreizen. Tippe auf einen Eingang, um seinen Wert zu ändern.';
+
+  @override
+  String get circuitGates => 'Gatter';
+
+  @override
+  String get circuitGateInputs => 'Gattereingänge';
+
+  @override
+  String get circuitOutput => 'Ausgang';
+
+  @override
+  String get circuitSwitches => 'Schalter';
+
+  @override
+  String get circuitAdGate =>
+      'Sieh dir ein kurzes Video an, um die Logikschaltung dieses Ausdrucks freizuschalten.';
 }

@@ -915,4 +915,70 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get nbErrorShiftTooLarge => 'खिसकाव बहुत बड़ा है।';
+
+  @override
+  String get circuitTab => 'सर्किट';
+
+  @override
+  String get circuitTitle => 'लॉजिक सर्किट';
+
+  @override
+  String get circuitCommon => 'सामान्य';
+
+  @override
+  String get circuitNandOnly => 'केवल NAND';
+
+  @override
+  String get circuitNorOnly => 'केवल NOR';
+
+  @override
+  String get circuitSimplified => 'सरलीकृत';
+
+  @override
+  String get circuitOriginal => 'मूल';
+
+  @override
+  String get circuitCommonSimplifiedDesc =>
+      'AND, OR और NOT से न्यूनतम गुणनफलों का योग।';
+
+  @override
+  String get circuitCommonOriginalDesc =>
+      'आपके लिखे व्यंजक की संरचना के अनुसार।';
+
+  @override
+  String get circuitNandDesc =>
+      'NAND–NAND रूप: केवल एक प्रकार के गेट से न्यूनतम गुणनफलों का योग।';
+
+  @override
+  String get circuitNorDesc =>
+      'NOR–NOR रूप: केवल एक प्रकार के गेट से न्यूनतम योगों का गुणनफल।';
+
+  @override
+  String get circuitNandOriginalDesc => 'मूल व्यंजक, केवल NAND गेट से बना।';
+
+  @override
+  String get circuitNorOriginalDesc => 'मूल व्यंजक, केवल NOR गेट से बना।';
+
+  @override
+  String get circuitNoMinimal => 'सरलीकृत रूप 2 से 4 चरों के लिए उपलब्ध है।';
+
+  @override
+  String get circuitZoomHint =>
+      'ज़ूम के लिए पिंच करें। मान बदलने के लिए किसी इनपुट पर टैप करें।';
+
+  @override
+  String get circuitGates => 'गेट';
+
+  @override
+  String get circuitGateInputs => 'गेट इनपुट';
+
+  @override
+  String get circuitOutput => 'आउटपुट';
+
+  @override
+  String get circuitSwitches => 'स्विच';
+
+  @override
+  String get circuitAdGate =>
+      'इस व्यंजक का लॉजिक सर्किट अनलॉक करने के लिए एक छोटा वीडियो देखें।';
 }

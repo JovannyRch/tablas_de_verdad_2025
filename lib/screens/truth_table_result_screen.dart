@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tablas_de_verdad_2025/const/colors.dart';
+import 'package:tablas_de_verdad_2025/widget/circuit_panel.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:share_plus/share_plus.dart';
@@ -77,7 +78,7 @@ class _TruthTableResultScreenState extends State<TruthTableResultScreen>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 5, vsync: this);
+    _tabController = TabController(length: 6, vsync: this);
     _checkFavoriteStatus();
   }
 
@@ -221,6 +222,7 @@ class _TruthTableResultScreenState extends State<TruthTableResultScreen>
               Tab(text: _localization.simplificationTab),
               Tab(text: _localization.normalForms),
               Tab(text: _localization.karnaughTab),
+              Tab(text: _localization.circuitTab),
             ],
           ),
           // Tab content
@@ -268,6 +270,11 @@ class _TruthTableResultScreenState extends State<TruthTableResultScreen>
                 SingleChildScrollView(
                   padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
                   child: _KarnaughTab(truthTable: widget.truthTable),
+                ),
+                // Tab 6: Logic circuit (gated like the other advanced tabs)
+                SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+                  child: _CircuitTab(truthTable: widget.truthTable),
                 ),
               ],
             ),
@@ -1848,6 +1855,42 @@ class _KarnaughTabState extends State<_KarnaughTab> {
 /// the rewrite engine can reach.
 ///
 /// Free users see an interstitial ad the first time they open this tab.
+/// Logic circuit of the expression. Premium like Simplify / Normal forms /
+/// Karnaugh: free users unlock it once per screen with an ad.
+class _CircuitTab extends StatefulWidget {
+  final TruthTable truthTable;
+
+  const _CircuitTab({required this.truthTable});
+
+  @override
+  State<_CircuitTab> createState() => _CircuitTabState();
+}
+
+class _CircuitTabState extends State<_CircuitTab> {
+  bool _adShown = false;
+  bool _logged = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+    final settings = context.watch<Settings>();
+
+    if (!settings.isProVersion && !_adShown) {
+      return _InterstitialAdGate(
+        title: t.circuitTitle,
+        message: t.circuitAdGate,
+        onUnlocked: () => setState(() => _adShown = true),
+      );
+    }
+
+    if (!_logged) {
+      _logged = true;
+      Analytics.instance.logEvent('circuit_viewed');
+    }
+    return CircuitPanel(truthTable: widget.truthTable);
+  }
+}
+
 class _SimplificationTab extends StatefulWidget {
   final TruthTable truthTable;
 
