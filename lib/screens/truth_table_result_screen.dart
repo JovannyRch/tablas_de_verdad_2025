@@ -83,8 +83,13 @@ class _TruthTableResultScreenState extends State<TruthTableResultScreen>
 
   Future<void> _checkFavoriteStatus() async {
     final expr = widget.expression ?? widget.truthTable.infix;
-    final fav = await isFavorite(expr);
-    if (mounted) setState(() => _isFavorite = fav);
+    try {
+      final fav = await isFavorite(expr);
+      if (mounted) setState(() => _isFavorite = fav);
+    } catch (_) {
+      // The favorites DB is a nicety: if it can't be read, the result screen
+      // still works and the heart just starts empty.
+    }
   }
 
   Future<void> _toggleFavorite() async {
@@ -789,10 +794,8 @@ class _FinalResultBanner extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
-                          color:
-                              isDark
-                                  ? (baseColor as MaterialColor)[300]
-                                  : (baseColor as MaterialColor)[700],
+                          // Theme roles are already tuned per brightness.
+                          color: baseColor,
                         ),
                       ),
                       const SizedBox(height: 2),
