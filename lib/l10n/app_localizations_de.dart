@@ -772,4 +772,150 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get variableCount => 'Variablen';
+
+  @override
+  String get numberSystems => 'Zahlensysteme';
+
+  @override
+  String get nbConvertTab => 'Umrechnen';
+
+  @override
+  String get nbOperateTab => 'Rechnen';
+
+  @override
+  String get nbBaseBinary => 'Binär';
+
+  @override
+  String get nbBaseOctal => 'Oktal';
+
+  @override
+  String get nbBaseDecimal => 'Dezimal';
+
+  @override
+  String get nbBaseHex => 'Hexadezimal';
+
+  @override
+  String nbNumberIn(String base) {
+    return 'Zahl im ${base}system';
+  }
+
+  @override
+  String get nbProcedure => 'Rechenweg';
+
+  @override
+  String nbToDecimal(String base, String radix) {
+    return '$base → dezimal (Potenzen von $radix)';
+  }
+
+  @override
+  String nbFromDecimal(String base, String radix) {
+    return 'Dezimal → $base (Division durch $radix)';
+  }
+
+  @override
+  String get nbTwosComplement => 'Zweierkomplement';
+
+  @override
+  String nbBitsCount(String count) {
+    return '$count Bit';
+  }
+
+  @override
+  String nbTwosNegative(String value) {
+    return 'Die Bits von $value werden invertiert und 1 wird addiert.';
+  }
+
+  @override
+  String get nbTwosPositive => 'Positiv: Das Vorzeichenbit ist 0.';
+
+  @override
+  String nbTwosOutOfRange(String bits, String min, String max) {
+    return 'Passt nicht in $bits Bit (Bereich $min bis $max).';
+  }
+
+  @override
+  String get nbFirstNumber => 'Erste Zahl';
+
+  @override
+  String get nbSecondNumber => 'Zweite Zahl';
+
+  @override
+  String get nbShiftPositions => 'Stellen (dezimal)';
+
+  @override
+  String nbRemainder(String value) {
+    return 'Rest: $value';
+  }
+
+  @override
+  String get nbBitwise => 'Bitweise';
+
+  @override
+  String nbCopyValue(String base) {
+    return '$base kopieren';
+  }
+
+  @override
+  String nbValueCopied(String base) {
+    return '$base kopiert';
+  }
+
+  @override
+  String nbDivisionLine(
+    String dividend,
+    String radix,
+    String quotient,
+    String remainder,
+  ) {
+    return '$dividend ÷ $radix = $quotient   Rest $remainder';
+  }
+
+  @override
+  String nbRemaindersUp(String digits) {
+    return 'Reste von unten nach oben: $digits';
+  }
+
+  @override
+  String get nbOpAdd => 'Addition';
+
+  @override
+  String get nbOpSubtract => 'Subtraktion';
+
+  @override
+  String get nbOpMultiply => 'Multiplikation';
+
+  @override
+  String get nbOpDivide => 'Ganzzahlige Division';
+
+  @override
+  String nbOpBitwise(String name) {
+    return 'Bitweises $name';
+  }
+
+  @override
+  String get nbOpShiftLeft => 'Nach links schieben';
+
+  @override
+  String get nbOpShiftRight => 'Nach rechts schieben';
+
+  @override
+  String get nbShare => 'Teilen';
+
+  @override
+  String get nbErrorEmptyNumber => 'Gib eine Zahl ein.';
+
+  @override
+  String nbErrorInvalidDigit(String digit) {
+    return '„$digit“ ist in dieser Basis keine gültige Ziffer.';
+  }
+
+  @override
+  String get nbErrorBitwiseNegative =>
+      'Bitweise Operationen verwenden nicht negative Zahlen.';
+
+  @override
+  String get nbErrorDivisionByZero => 'Division durch null ist nicht möglich.';
+
+  @override
+  String get nbErrorShiftTooLarge => 'Verschiebung zu groß.';
 }

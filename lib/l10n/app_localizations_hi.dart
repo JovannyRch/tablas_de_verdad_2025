@@ -769,4 +769,150 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get variableCount => 'चर';
+
+  @override
+  String get numberSystems => 'संख्या पद्धतियाँ';
+
+  @override
+  String get nbConvertTab => 'बदलें';
+
+  @override
+  String get nbOperateTab => 'गणना';
+
+  @override
+  String get nbBaseBinary => 'बाइनरी';
+
+  @override
+  String get nbBaseOctal => 'ऑक्टल';
+
+  @override
+  String get nbBaseDecimal => 'डेसिमल';
+
+  @override
+  String get nbBaseHex => 'हेक्साडेसिमल';
+
+  @override
+  String nbNumberIn(String base) {
+    return '$base में संख्या';
+  }
+
+  @override
+  String get nbProcedure => 'विधि';
+
+  @override
+  String nbToDecimal(String base, String radix) {
+    return '$base → डेसिमल ($radix की घातें)';
+  }
+
+  @override
+  String nbFromDecimal(String base, String radix) {
+    return 'डेसिमल → $base ($radix से भाग)';
+  }
+
+  @override
+  String get nbTwosComplement => '2 का पूरक';
+
+  @override
+  String nbBitsCount(String count) {
+    return '$count बिट';
+  }
+
+  @override
+  String nbTwosNegative(String value) {
+    return '$value के बिट उलटें और 1 जोड़ें।';
+  }
+
+  @override
+  String get nbTwosPositive => 'धनात्मक: चिह्न बिट 0 है।';
+
+  @override
+  String nbTwosOutOfRange(String bits, String min, String max) {
+    return '$bits बिट में नहीं आता (सीमा $min से $max)।';
+  }
+
+  @override
+  String get nbFirstNumber => 'पहली संख्या';
+
+  @override
+  String get nbSecondNumber => 'दूसरी संख्या';
+
+  @override
+  String get nbShiftPositions => 'खिसकाव (डेसिमल)';
+
+  @override
+  String nbRemainder(String value) {
+    return 'शेषफल: $value';
+  }
+
+  @override
+  String get nbBitwise => 'बिट-दर-बिट';
+
+  @override
+  String nbCopyValue(String base) {
+    return '$base कॉपी करें';
+  }
+
+  @override
+  String nbValueCopied(String base) {
+    return '$base कॉपी किया गया';
+  }
+
+  @override
+  String nbDivisionLine(
+    String dividend,
+    String radix,
+    String quotient,
+    String remainder,
+  ) {
+    return '$dividend ÷ $radix = $quotient   शेष $remainder';
+  }
+
+  @override
+  String nbRemaindersUp(String digits) {
+    return 'शेषफल नीचे से ऊपर: $digits';
+  }
+
+  @override
+  String get nbOpAdd => 'जोड़';
+
+  @override
+  String get nbOpSubtract => 'घटाव';
+
+  @override
+  String get nbOpMultiply => 'गुणा';
+
+  @override
+  String get nbOpDivide => 'पूर्णांक भाग';
+
+  @override
+  String nbOpBitwise(String name) {
+    return 'बिट-दर-बिट $name';
+  }
+
+  @override
+  String get nbOpShiftLeft => 'बाएँ खिसकाएँ';
+
+  @override
+  String get nbOpShiftRight => 'दाएँ खिसकाएँ';
+
+  @override
+  String get nbShare => 'साझा करें';
+
+  @override
+  String get nbErrorEmptyNumber => 'कोई संख्या लिखें।';
+
+  @override
+  String nbErrorInvalidDigit(String digit) {
+    return '“$digit” इस आधार में मान्य अंक नहीं है।';
+  }
+
+  @override
+  String get nbErrorBitwiseNegative =>
+      'बिट-दर-बिट संक्रियाएँ ऋणेतर संख्याओं पर होती हैं।';
+
+  @override
+  String get nbErrorDivisionByZero => 'शून्य से भाग नहीं दिया जा सकता।';
+
+  @override
+  String get nbErrorShiftTooLarge => 'खिसकाव बहुत बड़ा है।';
 }

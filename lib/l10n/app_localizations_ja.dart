@@ -744,4 +744,149 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get variableCount => '変数';
+
+  @override
+  String get numberSystems => '数体系';
+
+  @override
+  String get nbConvertTab => '変換';
+
+  @override
+  String get nbOperateTab => '演算';
+
+  @override
+  String get nbBaseBinary => '2進数';
+
+  @override
+  String get nbBaseOctal => '8進数';
+
+  @override
+  String get nbBaseDecimal => '10進数';
+
+  @override
+  String get nbBaseHex => '16進数';
+
+  @override
+  String nbNumberIn(String base) {
+    return '$baseの数';
+  }
+
+  @override
+  String get nbProcedure => '手順';
+
+  @override
+  String nbToDecimal(String base, String radix) {
+    return '$base → 10進数（$radix のべき）';
+  }
+
+  @override
+  String nbFromDecimal(String base, String radix) {
+    return '10進数 → $base（$radix で割る）';
+  }
+
+  @override
+  String get nbTwosComplement => '2の補数';
+
+  @override
+  String nbBitsCount(String count) {
+    return '$count ビット';
+  }
+
+  @override
+  String nbTwosNegative(String value) {
+    return '$value のビットを反転して 1 を足します。';
+  }
+
+  @override
+  String get nbTwosPositive => '正の数：符号ビットは 0 です。';
+
+  @override
+  String nbTwosOutOfRange(String bits, String min, String max) {
+    return '$bits ビットに収まりません（範囲 $min 〜 $max）。';
+  }
+
+  @override
+  String get nbFirstNumber => '1つ目の数';
+
+  @override
+  String get nbSecondNumber => '2つ目の数';
+
+  @override
+  String get nbShiftPositions => 'シフト量（10進数）';
+
+  @override
+  String nbRemainder(String value) {
+    return '余り: $value';
+  }
+
+  @override
+  String get nbBitwise => 'ビットごと';
+
+  @override
+  String nbCopyValue(String base) {
+    return '$baseをコピー';
+  }
+
+  @override
+  String nbValueCopied(String base) {
+    return '$baseをコピーしました';
+  }
+
+  @override
+  String nbDivisionLine(
+    String dividend,
+    String radix,
+    String quotient,
+    String remainder,
+  ) {
+    return '$dividend ÷ $radix = $quotient   余り $remainder';
+  }
+
+  @override
+  String nbRemaindersUp(String digits) {
+    return '余りを下から上へ読む: $digits';
+  }
+
+  @override
+  String get nbOpAdd => '加算';
+
+  @override
+  String get nbOpSubtract => '減算';
+
+  @override
+  String get nbOpMultiply => '乗算';
+
+  @override
+  String get nbOpDivide => '整数除算';
+
+  @override
+  String nbOpBitwise(String name) {
+    return 'ビットごとの $name';
+  }
+
+  @override
+  String get nbOpShiftLeft => '左シフト';
+
+  @override
+  String get nbOpShiftRight => '右シフト';
+
+  @override
+  String get nbShare => '共有';
+
+  @override
+  String get nbErrorEmptyNumber => '数を入力してください。';
+
+  @override
+  String nbErrorInvalidDigit(String digit) {
+    return '「$digit」はこの基数では使えない数字です。';
+  }
+
+  @override
+  String get nbErrorBitwiseNegative => 'ビット演算は 0 以上の数で行います。';
+
+  @override
+  String get nbErrorDivisionByZero => '0 で割ることはできません。';
+
+  @override
+  String get nbErrorShiftTooLarge => 'シフト量が大きすぎます。';
 }

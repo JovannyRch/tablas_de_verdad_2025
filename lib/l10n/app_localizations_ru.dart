@@ -770,4 +770,150 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get variableCount => 'Переменные';
+
+  @override
+  String get numberSystems => 'Системы счисления';
+
+  @override
+  String get nbConvertTab => 'Перевод';
+
+  @override
+  String get nbOperateTab => 'Операции';
+
+  @override
+  String get nbBaseBinary => 'Двоичная';
+
+  @override
+  String get nbBaseOctal => 'Восьмеричная';
+
+  @override
+  String get nbBaseDecimal => 'Десятичная';
+
+  @override
+  String get nbBaseHex => 'Шестнадцатеричная';
+
+  @override
+  String nbNumberIn(String base) {
+    return 'Число ($base)';
+  }
+
+  @override
+  String get nbProcedure => 'Решение';
+
+  @override
+  String nbToDecimal(String base, String radix) {
+    return '$base → десятичная (степени $radix)';
+  }
+
+  @override
+  String nbFromDecimal(String base, String radix) {
+    return 'Десятичная → $base (деление на $radix)';
+  }
+
+  @override
+  String get nbTwosComplement => 'Дополнительный код';
+
+  @override
+  String nbBitsCount(String count) {
+    return '$count бит';
+  }
+
+  @override
+  String nbTwosNegative(String value) {
+    return 'Инвертируем биты числа $value и прибавляем 1.';
+  }
+
+  @override
+  String get nbTwosPositive => 'Положительное: знаковый бит равен 0.';
+
+  @override
+  String nbTwosOutOfRange(String bits, String min, String max) {
+    return 'Не помещается в $bits бит (диапазон от $min до $max).';
+  }
+
+  @override
+  String get nbFirstNumber => 'Первое число';
+
+  @override
+  String get nbSecondNumber => 'Второе число';
+
+  @override
+  String get nbShiftPositions => 'Сдвиг (десятичное)';
+
+  @override
+  String nbRemainder(String value) {
+    return 'Остаток: $value';
+  }
+
+  @override
+  String get nbBitwise => 'Побитово';
+
+  @override
+  String nbCopyValue(String base) {
+    return 'Копировать ($base)';
+  }
+
+  @override
+  String nbValueCopied(String base) {
+    return 'Скопировано ($base)';
+  }
+
+  @override
+  String nbDivisionLine(
+    String dividend,
+    String radix,
+    String quotient,
+    String remainder,
+  ) {
+    return '$dividend ÷ $radix = $quotient   остаток $remainder';
+  }
+
+  @override
+  String nbRemaindersUp(String digits) {
+    return 'Остатки снизу вверх: $digits';
+  }
+
+  @override
+  String get nbOpAdd => 'Сложение';
+
+  @override
+  String get nbOpSubtract => 'Вычитание';
+
+  @override
+  String get nbOpMultiply => 'Умножение';
+
+  @override
+  String get nbOpDivide => 'Целочисленное деление';
+
+  @override
+  String nbOpBitwise(String name) {
+    return 'Побитовое $name';
+  }
+
+  @override
+  String get nbOpShiftLeft => 'Сдвиг влево';
+
+  @override
+  String get nbOpShiftRight => 'Сдвиг вправо';
+
+  @override
+  String get nbShare => 'Поделиться';
+
+  @override
+  String get nbErrorEmptyNumber => 'Введите число.';
+
+  @override
+  String nbErrorInvalidDigit(String digit) {
+    return '«$digit» — недопустимая цифра в этой системе.';
+  }
+
+  @override
+  String get nbErrorBitwiseNegative =>
+      'Побитовые операции работают с неотрицательными числами.';
+
+  @override
+  String get nbErrorDivisionByZero => 'На ноль делить нельзя.';
+
+  @override
+  String get nbErrorShiftTooLarge => 'Слишком большой сдвиг.';
 }

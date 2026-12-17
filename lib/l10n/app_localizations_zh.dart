@@ -738,4 +738,149 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get variableCount => '变量';
+
+  @override
+  String get numberSystems => '数制';
+
+  @override
+  String get nbConvertTab => '转换';
+
+  @override
+  String get nbOperateTab => '运算';
+
+  @override
+  String get nbBaseBinary => '二进制';
+
+  @override
+  String get nbBaseOctal => '八进制';
+
+  @override
+  String get nbBaseDecimal => '十进制';
+
+  @override
+  String get nbBaseHex => '十六进制';
+
+  @override
+  String nbNumberIn(String base) {
+    return '$base数';
+  }
+
+  @override
+  String get nbProcedure => '步骤';
+
+  @override
+  String nbToDecimal(String base, String radix) {
+    return '$base → 十进制（$radix 的幂）';
+  }
+
+  @override
+  String nbFromDecimal(String base, String radix) {
+    return '十进制 → $base（除以 $radix）';
+  }
+
+  @override
+  String get nbTwosComplement => '补码';
+
+  @override
+  String nbBitsCount(String count) {
+    return '$count 位';
+  }
+
+  @override
+  String nbTwosNegative(String value) {
+    return '将 $value 的各位取反后加 1。';
+  }
+
+  @override
+  String get nbTwosPositive => '正数：符号位为 0。';
+
+  @override
+  String nbTwosOutOfRange(String bits, String min, String max) {
+    return '无法用 $bits 位表示（范围 $min 到 $max）。';
+  }
+
+  @override
+  String get nbFirstNumber => '第一个数';
+
+  @override
+  String get nbSecondNumber => '第二个数';
+
+  @override
+  String get nbShiftPositions => '移位位数（十进制）';
+
+  @override
+  String nbRemainder(String value) {
+    return '余数：$value';
+  }
+
+  @override
+  String get nbBitwise => '按位';
+
+  @override
+  String nbCopyValue(String base) {
+    return '复制$base';
+  }
+
+  @override
+  String nbValueCopied(String base) {
+    return '已复制$base';
+  }
+
+  @override
+  String nbDivisionLine(
+    String dividend,
+    String radix,
+    String quotient,
+    String remainder,
+  ) {
+    return '$dividend ÷ $radix = $quotient   余 $remainder';
+  }
+
+  @override
+  String nbRemaindersUp(String digits) {
+    return '余数从下往上读：$digits';
+  }
+
+  @override
+  String get nbOpAdd => '加法';
+
+  @override
+  String get nbOpSubtract => '减法';
+
+  @override
+  String get nbOpMultiply => '乘法';
+
+  @override
+  String get nbOpDivide => '整数除法';
+
+  @override
+  String nbOpBitwise(String name) {
+    return '按位 $name';
+  }
+
+  @override
+  String get nbOpShiftLeft => '左移';
+
+  @override
+  String get nbOpShiftRight => '右移';
+
+  @override
+  String get nbShare => '分享';
+
+  @override
+  String get nbErrorEmptyNumber => '请输入一个数。';
+
+  @override
+  String nbErrorInvalidDigit(String digit) {
+    return '“$digit”不是该进制下的有效数字。';
+  }
+
+  @override
+  String get nbErrorBitwiseNegative => '按位运算只能用于非负数。';
+
+  @override
+  String get nbErrorDivisionByZero => '不能除以零。';
+
+  @override
+  String get nbErrorShiftTooLarge => '移位位数过大。';
 }

@@ -300,5 +300,155 @@
   "tableToExpressionInstruction": "Marca en qué filas la función vale 1 y obtén su expresión mínima.",
   "mintermListHint": "Ej: 0, 1, 4, 5",
   "openInCalculator": "Abrir en la calculadora",
-  "variableCount": "Variables"
+  "variableCount": "Variables",
+  "numberSystems": "Sistemas numéricos",
+  "nbConvertTab": "Convertir",
+  "nbOperateTab": "Operar",
+  "nbBaseBinary": "Binario",
+  "nbBaseOctal": "Octal",
+  "nbBaseDecimal": "Decimal",
+  "nbBaseHex": "Hexadecimal",
+  "nbNumberIn": "Número en {base}",
+  "@nbNumberIn": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "nbProcedure": "Procedimiento",
+  "nbToDecimal": "{base} → decimal (potencias de {radix})",
+  "@nbToDecimal": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      },
+      "radix": {
+        "type": "String"
+      }
+    }
+  },
+  "nbFromDecimal": "Decimal → {base} (divisiones entre {radix})",
+  "@nbFromDecimal": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      },
+      "radix": {
+        "type": "String"
+      }
+    }
+  },
+  "nbTwosComplement": "Complemento a 2",
+  "nbBitsCount": "{count} bits",
+  "@nbBitsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "nbTwosNegative": "Se invierten los bits de {value} y se suma 1.",
+  "@nbTwosNegative": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "nbTwosPositive": "Positivo: el bit de signo es 0.",
+  "nbTwosOutOfRange": "No cabe en {bits} bits (rango {min} a {max}).",
+  "@nbTwosOutOfRange": {
+    "placeholders": {
+      "bits": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "nbFirstNumber": "Primer número",
+  "nbSecondNumber": "Segundo número",
+  "nbShiftPositions": "Posiciones (decimal)",
+  "nbRemainder": "Residuo: {value}",
+  "@nbRemainder": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "nbBitwise": "Bit a bit",
+  "nbCopyValue": "Copiar {base}",
+  "@nbCopyValue": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "nbValueCopied": "{base} copiado",
+  "@nbValueCopied": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "nbDivisionLine": "{dividend} ÷ {radix} = {quotient}   residuo {remainder}",
+  "@nbDivisionLine": {
+    "placeholders": {
+      "dividend": {
+        "type": "String"
+      },
+      "radix": {
+        "type": "String"
+      },
+      "quotient": {
+        "type": "String"
+      },
+      "remainder": {
+        "type": "String"
+      }
+    }
+  },
+  "nbRemaindersUp": "Residuos de abajo hacia arriba: {digits}",
+  "@nbRemaindersUp": {
+    "placeholders": {
+      "digits": {
+        "type": "String"
+      }
+    }
+  },
+  "nbOpAdd": "Suma",
+  "nbOpSubtract": "Resta",
+  "nbOpMultiply": "Multiplicación",
+  "nbOpDivide": "División entera",
+  "nbOpBitwise": "{name} bit a bit",
+  "@nbOpBitwise": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nbOpShiftLeft": "Desplazar a la izquierda",
+  "nbOpShiftRight": "Desplazar a la derecha",
+  "nbShare": "Compartir",
+  "nbErrorEmptyNumber": "Escribe un número.",
+  "nbErrorInvalidDigit": "“{digit}” no es un dígito válido en esta base.",
+  "@nbErrorInvalidDigit": {
+    "placeholders": {
+      "digit": {
+        "type": "String"
+      }
+    }
+  },
+  "nbErrorBitwiseNegative": "Las operaciones bit a bit usan números no negativos.",
+  "nbErrorDivisionByZero": "No se puede dividir entre cero.",
+  "nbErrorShiftTooLarge": "Desplazamiento demasiado grande."
 }

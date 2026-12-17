@@ -8,6 +8,7 @@ class Routes {
   static const String equivalence = '/equivalence';
   static const String tableToExpression = '/table-to-expression';
   static const String argumentValidator = '/argument-validator';
+  static const String numberSystems = '/number-systems';
   static const String history = '/history';
   /*  static const String login = '/login';
   static const String register = '/register';

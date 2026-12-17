@@ -1529,6 +1529,239 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Variables'**
   String get variableCount;
+
+  /// No description provided for @numberSystems.
+  ///
+  /// In es, this message translates to:
+  /// **'Sistemas numéricos'**
+  String get numberSystems;
+
+  /// No description provided for @nbConvertTab.
+  ///
+  /// In es, this message translates to:
+  /// **'Convertir'**
+  String get nbConvertTab;
+
+  /// No description provided for @nbOperateTab.
+  ///
+  /// In es, this message translates to:
+  /// **'Operar'**
+  String get nbOperateTab;
+
+  /// No description provided for @nbBaseBinary.
+  ///
+  /// In es, this message translates to:
+  /// **'Binario'**
+  String get nbBaseBinary;
+
+  /// No description provided for @nbBaseOctal.
+  ///
+  /// In es, this message translates to:
+  /// **'Octal'**
+  String get nbBaseOctal;
+
+  /// No description provided for @nbBaseDecimal.
+  ///
+  /// In es, this message translates to:
+  /// **'Decimal'**
+  String get nbBaseDecimal;
+
+  /// No description provided for @nbBaseHex.
+  ///
+  /// In es, this message translates to:
+  /// **'Hexadecimal'**
+  String get nbBaseHex;
+
+  /// No description provided for @nbNumberIn.
+  ///
+  /// In es, this message translates to:
+  /// **'Número en {base}'**
+  String nbNumberIn(String base);
+
+  /// No description provided for @nbProcedure.
+  ///
+  /// In es, this message translates to:
+  /// **'Procedimiento'**
+  String get nbProcedure;
+
+  /// No description provided for @nbToDecimal.
+  ///
+  /// In es, this message translates to:
+  /// **'{base} → decimal (potencias de {radix})'**
+  String nbToDecimal(String base, String radix);
+
+  /// No description provided for @nbFromDecimal.
+  ///
+  /// In es, this message translates to:
+  /// **'Decimal → {base} (divisiones entre {radix})'**
+  String nbFromDecimal(String base, String radix);
+
+  /// No description provided for @nbTwosComplement.
+  ///
+  /// In es, this message translates to:
+  /// **'Complemento a 2'**
+  String get nbTwosComplement;
+
+  /// No description provided for @nbBitsCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} bits'**
+  String nbBitsCount(String count);
+
+  /// No description provided for @nbTwosNegative.
+  ///
+  /// In es, this message translates to:
+  /// **'Se invierten los bits de {value} y se suma 1.'**
+  String nbTwosNegative(String value);
+
+  /// No description provided for @nbTwosPositive.
+  ///
+  /// In es, this message translates to:
+  /// **'Positivo: el bit de signo es 0.'**
+  String get nbTwosPositive;
+
+  /// No description provided for @nbTwosOutOfRange.
+  ///
+  /// In es, this message translates to:
+  /// **'No cabe en {bits} bits (rango {min} a {max}).'**
+  String nbTwosOutOfRange(String bits, String min, String max);
+
+  /// No description provided for @nbFirstNumber.
+  ///
+  /// In es, this message translates to:
+  /// **'Primer número'**
+  String get nbFirstNumber;
+
+  /// No description provided for @nbSecondNumber.
+  ///
+  /// In es, this message translates to:
+  /// **'Segundo número'**
+  String get nbSecondNumber;
+
+  /// No description provided for @nbShiftPositions.
+  ///
+  /// In es, this message translates to:
+  /// **'Posiciones (decimal)'**
+  String get nbShiftPositions;
+
+  /// No description provided for @nbRemainder.
+  ///
+  /// In es, this message translates to:
+  /// **'Residuo: {value}'**
+  String nbRemainder(String value);
+
+  /// No description provided for @nbBitwise.
+  ///
+  /// In es, this message translates to:
+  /// **'Bit a bit'**
+  String get nbBitwise;
+
+  /// No description provided for @nbCopyValue.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar {base}'**
+  String nbCopyValue(String base);
+
+  /// No description provided for @nbValueCopied.
+  ///
+  /// In es, this message translates to:
+  /// **'{base} copiado'**
+  String nbValueCopied(String base);
+
+  /// No description provided for @nbDivisionLine.
+  ///
+  /// In es, this message translates to:
+  /// **'{dividend} ÷ {radix} = {quotient}   residuo {remainder}'**
+  String nbDivisionLine(
+    String dividend,
+    String radix,
+    String quotient,
+    String remainder,
+  );
+
+  /// No description provided for @nbRemaindersUp.
+  ///
+  /// In es, this message translates to:
+  /// **'Residuos de abajo hacia arriba: {digits}'**
+  String nbRemaindersUp(String digits);
+
+  /// No description provided for @nbOpAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Suma'**
+  String get nbOpAdd;
+
+  /// No description provided for @nbOpSubtract.
+  ///
+  /// In es, this message translates to:
+  /// **'Resta'**
+  String get nbOpSubtract;
+
+  /// No description provided for @nbOpMultiply.
+  ///
+  /// In es, this message translates to:
+  /// **'Multiplicación'**
+  String get nbOpMultiply;
+
+  /// No description provided for @nbOpDivide.
+  ///
+  /// In es, this message translates to:
+  /// **'División entera'**
+  String get nbOpDivide;
+
+  /// No description provided for @nbOpBitwise.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} bit a bit'**
+  String nbOpBitwise(String name);
+
+  /// No description provided for @nbOpShiftLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'Desplazar a la izquierda'**
+  String get nbOpShiftLeft;
+
+  /// No description provided for @nbOpShiftRight.
+  ///
+  /// In es, this message translates to:
+  /// **'Desplazar a la derecha'**
+  String get nbOpShiftRight;
+
+  /// No description provided for @nbShare.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir'**
+  String get nbShare;
+
+  /// No description provided for @nbErrorEmptyNumber.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe un número.'**
+  String get nbErrorEmptyNumber;
+
+  /// No description provided for @nbErrorInvalidDigit.
+  ///
+  /// In es, this message translates to:
+  /// **'“{digit}” no es un dígito válido en esta base.'**
+  String nbErrorInvalidDigit(String digit);
+
+  /// No description provided for @nbErrorBitwiseNegative.
+  ///
+  /// In es, this message translates to:
+  /// **'Las operaciones bit a bit usan números no negativos.'**
+  String get nbErrorBitwiseNegative;
+
+  /// No description provided for @nbErrorDivisionByZero.
+  ///
+  /// In es, this message translates to:
+  /// **'No se puede dividir entre cero.'**
+  String get nbErrorDivisionByZero;
+
+  /// No description provided for @nbErrorShiftTooLarge.
+  ///
+  /// In es, this message translates to:
+  /// **'Desplazamiento demasiado grande.'**
+  String get nbErrorShiftTooLarge;
 }
 
 class _AppLocalizationsDelegate

@@ -11,6 +11,7 @@ import 'package:tablas_de_verdad_2025/utils/open_support_chat.dart';
 import 'package:tablas_de_verdad_2025/utils/show_pro_version_dialog.dart';
 import 'package:tablas_de_verdad_2025/utils/show_rating_dialog.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:tablas_de_verdad_2025/utils/analytics.dart';
 import 'package:tablas_de_verdad_2025/utils/utils.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -121,6 +122,16 @@ class AppDrawer extends StatelessWidget {
                   onTap: () {
                     Navigator.pop(context);
                     Navigator.pushNamed(context, Routes.argumentValidator);
+                  },
+                ),
+                _DrawerTile(
+                  icon: Icons.calculate_rounded,
+                  title: t.numberSystems,
+                  iconColor: const Color(0xFFEF6C00),
+                  onTap: () {
+                    Analytics.instance.logEvent('number_systems_open');
+                    Navigator.pop(context);
+                    Navigator.pushNamed(context, Routes.numberSystems);
                   },
                 ),
                 _DrawerTile(
