@@ -34,6 +34,18 @@ void main() {
     expect(scheme.onPrimary, Colors.black);
   });
 
+  test('dark mode keeps the exact accent unless it would vanish', () {
+    final orange = buildDarkTheme(kSeedColor).colorScheme;
+    expect(orange.primary, kSeedColor);
+    expect(orange.onPrimary, Colors.black);
+
+    // The near-black preset on a near-black canvas falls back to Material's
+    // lighter tone instead of disappearing.
+    final black = buildDarkTheme(const Color(0xFF111111)).colorScheme;
+    expect(black.primary, isNot(const Color(0xFF111111)));
+    expect(black.primary.computeLuminance(), greaterThan(0.2));
+  });
+
   testWidgets('navigation switches to a rail at tablet width', (tester) async {
     late bool usesRail;
     await tester.pumpWidget(

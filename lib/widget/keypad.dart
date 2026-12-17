@@ -231,11 +231,11 @@ class _TruthKeypadState extends State<TruthKeypad> {
     String locale,
     String? Function(String) opSemantic,
   ) {
-    final variables =
+    List<Widget> variablesSized(double width) =>
         kLettersSimple
             .map(
               (letter) => SizedBox(
-                width: 72,
+                width: width,
                 child: _Key(
                   label:
                       widget.calculatorCase == Case.lower
@@ -293,26 +293,42 @@ class _TruthKeypadState extends State<TruthKeypad> {
                     children: [
                       SizedBox(
                         height: 64,
-                        child: ListView.separated(
-                          scrollDirection: Axis.horizontal,
-                          itemCount: variables.length,
-                          separatorBuilder:
-                              (context, index) => const SizedBox(width: 8),
-                          itemBuilder: (context, index) => variables[index],
+                        child: LayoutBuilder(
+                          builder: (context, constraints) {
+                            // Show 4½ keys: a half key at the edge reads as
+                            // "this row scrolls", a thin sliver reads as a bug.
+                            final width = ((constraints.maxWidth - 4 * 8) / 4.5)
+                                .clamp(48.0, 96.0);
+                            final variables = variablesSized(width);
+                            return ListView.separated(
+                              scrollDirection: Axis.horizontal,
+                              itemCount: variables.length,
+                              separatorBuilder:
+                                  (context, index) => const SizedBox(width: 8),
+                              itemBuilder: (context, index) => variables[index],
+                            );
+                          },
                         ),
                       ),
                       const SizedBox(height: 8),
                       Expanded(
                         child: LayoutBuilder(
                           builder: (context, constraints) {
+                            // All three rows must be visible: a row hidden under
+                            // the Calculate button looks broken. 44dp keeps
+                            // the minimum touch target.
                             final fittedHeight =
                                 (constraints.maxHeight - 16) / 3;
+                            final extent = fittedHeight.clamp(44.0, 144.0);
                             return GridView.count(
                               crossAxisCount: 3,
                               mainAxisSpacing: 8,
                               crossAxisSpacing: 8,
-                              mainAxisExtent: fittedHeight.clamp(64.0, 144.0),
-                              physics: const ClampingScrollPhysics(),
+                              mainAxisExtent: extent,
+                              physics:
+                                  fittedHeight >= 44
+                                      ? const NeverScrollableScrollPhysics()
+                                      : const ClampingScrollPhysics(),
                               children: operators,
                             );
                           },
@@ -520,47 +536,69 @@ class _Key extends StatelessWidget {
           ),
           child: Stack(
             children: [
-              Center(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (icon != null)
-                        Icon(icon, size: 22, color: fg)
-                      else
-                        Text(
-                          label,
-                          semanticsLabel: semanticLabel,
-                          style: TextStyle(
-                            fontSize: fontSize,
-                            fontWeight: FontWeight.w600,
-                            color: fg,
-                            fontFamily: 'DejaVuSans',
-                          ),
-                        ),
-                      if (icon != null && label.isNotEmpty) ...[
-                        const SizedBox(height: 2),
-                        Text(label, style: TextStyle(fontSize: 11, color: fg)),
-                      ],
-                      if (secondaryLabel != null) ...[
-                        const SizedBox(height: 2),
-                        Flexible(
-                          child: Text(
-                            secondaryLabel!,
-                            maxLines: 3,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 10.5,
-                              height: 1.1,
-                              color: scheme.onSurfaceVariant,
+              LayoutBuilder(
+                builder: (context, keyBox) {
+                  // Operator names need ~64dp for up to three lines; shorter
+                  // keys get one scaled line instead.
+                  final compactLabel = keyBox.maxHeight < 64;
+                  return Center(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (icon != null)
+                            Icon(icon, size: 22, color: fg)
+                          else
+                            Text(
+                              label,
+                              semanticsLabel: semanticLabel,
+                              style: TextStyle(
+                                fontSize: fontSize,
+                                fontWeight: FontWeight.w600,
+                                color: fg,
+                                fontFamily: 'DejaVuSans',
+                              ),
                             ),
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
+                          if (icon != null && label.isNotEmpty) ...[
+                            const SizedBox(height: 2),
+                            Text(
+                              label,
+                              style: TextStyle(fontSize: 11, color: fg),
+                            ),
+                          ],
+                          if (secondaryLabel != null) ...[
+                            const SizedBox(height: 2),
+                            Flexible(
+                              child: LayoutBuilder(
+                                builder: (context, constraints) {
+                                  final text = Text(
+                                    secondaryLabel!,
+                                    maxLines: compactLabel ? 1 : 3,
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      fontSize: 10.5,
+                                      height: 1.1,
+                                      color: scheme.onSurfaceVariant,
+                                    ),
+                                  );
+                                  // Short keys: one line, scaled down to fit
+                                  // rather than cut mid-word.
+                                  return compactLabel
+                                      ? FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: text,
+                                      )
+                                      : text;
+                                },
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  );
+                },
               ),
               // Premium badge
               if (isPremium)

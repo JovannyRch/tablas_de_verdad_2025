@@ -39,11 +39,24 @@ ThemeData buildLightTheme(Color seedColor) {
 }
 
 ThemeData buildDarkTheme(Color seedColor) {
-  final scheme = ColorScheme.fromSeed(
+  const night = Color(0xFF101010);
+  final base = ColorScheme.fromSeed(
     seedColor: seedColor,
     brightness: Brightness.dark,
-  ).copyWith(
-    surface: const Color(0xFF101010),
+  );
+  // Use the exact accent in dark mode too (so the brand orange stays the brand
+  // orange), unless it would vanish on the near-black canvas — e.g. the
+  // near-black preset — in which case keep Material's lighter tone.
+  final useSeed = _contrast(seedColor, night) >= 3;
+  final scheme = base.copyWith(
+    primary: useSeed ? seedColor : base.primary,
+    onPrimary: useSeed ? _contrastingForeground(seedColor) : base.onPrimary,
+    // Selected chips: a quiet tint of the accent instead of Material's brown.
+    primaryContainer:
+        useSeed
+            ? Color.alphaBlend(seedColor.withValues(alpha: 0.22), night)
+            : base.primaryContainer,
+    surface: night,
     surfaceContainer: const Color(0xFF1A1A1A),
     surfaceContainerLow: const Color(0xFF151515),
     surfaceContainerHighest: const Color(0xFF272727),
@@ -178,6 +191,12 @@ ThemeData _theme(ColorScheme scheme) {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     ),
   );
+}
+
+double _contrast(Color a, Color b) {
+  final la = a.computeLuminance();
+  final lb = b.computeLuminance();
+  return (la > lb ? la + 0.05 : lb + 0.05) / (la > lb ? lb + 0.05 : la + 0.05);
 }
 
 Color _contrastingForeground(Color background) {
