@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tablas_de_verdad_2025/class/truth_table.dart';
-import 'package:tablas_de_verdad_2025/const/colors.dart';
 import 'package:tablas_de_verdad_2025/l10n/app_localizations.dart';
 import 'package:tablas_de_verdad_2025/model/settings_model.dart';
 import 'package:tablas_de_verdad_2025/utils/expression_validator.dart';
@@ -316,7 +315,9 @@ class _ArgumentValidatorScreenState extends State<ArgumentValidatorScreen> {
                         size: 18,
                       ),
                       label: Text(t.addPremise),
-                      style: TextButton.styleFrom(foregroundColor: kSeedColor),
+                      style: TextButton.styleFrom(
+                        foregroundColor: Theme.of(context).colorScheme.primary,
+                      ),
                     ),
                   ),
 
@@ -460,12 +461,12 @@ class _ExpressionField extends StatelessWidget {
     this.removeLabel,
   });
 
-  Color get _borderColor {
+  Color _borderColor(BuildContext context) {
     if (!isActive) return Colors.transparent;
     return switch (validation.status) {
       ValidationStatus.valid => Colors.green,
       ValidationStatus.error => Colors.red,
-      _ => kSeedColor,
+      _ => Theme.of(context).colorScheme.primary,
     };
   }
 
@@ -478,7 +479,7 @@ class _ExpressionField extends StatelessWidget {
         decoration: BoxDecoration(
           color: isDark ? Colors.grey[900] : Colors.grey[100],
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: _borderColor, width: 2),
+          border: Border.all(color: _borderColor(context), width: 2),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -501,7 +502,7 @@ class _ExpressionField extends StatelessWidget {
                       fontWeight: FontWeight.w700,
                       color:
                           isConclusion
-                              ? kSeedColor
+                              ? Theme.of(context).colorScheme.primary
                               : (isDark ? Colors.white54 : Colors.black45),
                       letterSpacing: 0.5,
                     ),

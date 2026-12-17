@@ -12,6 +12,7 @@ Future<void> showRatingDialog(BuildContext context) async {
 
   final t = AppLocalizations.of(context)!;
   final isDark = Theme.of(context).brightness == Brightness.dark;
+  final scheme = Theme.of(context).colorScheme;
 
   await showDialog(
     context: context,
@@ -23,18 +24,12 @@ Future<void> showRatingDialog(BuildContext context) async {
           child: Container(
             constraints: const BoxConstraints(maxWidth: 400),
             decoration: BoxDecoration(
-              color: isDark ? const Color(0xFF1E1E1E) : Colors.white,
-              borderRadius: BorderRadius.circular(28),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.2),
-                  blurRadius: 20,
-                  offset: const Offset(0, 10),
-                ),
-              ],
+              color: scheme.surface,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: scheme.outlineVariant),
             ),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(28),
+              borderRadius: BorderRadius.circular(16),
               child: Stack(
                 children: [
                   // Accent Gradient top right
@@ -46,12 +41,7 @@ Future<void> showRatingDialog(BuildContext context) async {
                       height: 150,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        gradient: LinearGradient(
-                          colors: [
-                            Colors.amber.withValues(alpha: 0.15),
-                            Colors.orange.withValues(alpha: 0.05),
-                          ],
-                        ),
+                        color: Colors.transparent,
                       ),
                     ),
                   ),
@@ -65,25 +55,12 @@ Future<void> showRatingDialog(BuildContext context) async {
                           width: 84,
                           height: 84,
                           decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            gradient: const LinearGradient(
-                              colors: [Color(0xFFFFD700), Color(0xFFFF8C00)],
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: const Color(
-                                  0xFFFF8C00,
-                                ).withValues(alpha: 0.3),
-                                blurRadius: 15,
-                                offset: const Offset(0, 5),
-                              ),
-                            ],
+                            borderRadius: BorderRadius.circular(16),
+                            color: scheme.surfaceContainer,
                           ),
-                          child: const Icon(
+                          child: Icon(
                             Icons.star_rounded,
-                            color: Colors.white,
+                            color: scheme.primary,
                             size: 48,
                           ),
                         ),
@@ -132,21 +109,7 @@ Future<void> showRatingDialog(BuildContext context) async {
                             Container(
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(16),
-                                gradient: const LinearGradient(
-                                  colors: [
-                                    Color(0xFFFFD700),
-                                    Color(0xFFFF8C00),
-                                  ],
-                                ),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: const Color(
-                                      0xFFFF8C00,
-                                    ).withValues(alpha: 0.3),
-                                    blurRadius: 12,
-                                    offset: const Offset(0, 4),
-                                  ),
-                                ],
+                                color: scheme.primary,
                               ),
                               child: ElevatedButton(
                                 onPressed: () async {
@@ -179,7 +142,7 @@ Future<void> showRatingDialog(BuildContext context) async {
                                 },
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: Colors.transparent,
-                                  foregroundColor: Colors.white,
+                                  foregroundColor: scheme.onPrimary,
                                   shadowColor: Colors.transparent,
                                   padding: const EdgeInsets.symmetric(
                                     vertical: 16,

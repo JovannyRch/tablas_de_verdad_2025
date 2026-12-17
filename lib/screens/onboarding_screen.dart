@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:tablas_de_verdad_2025/const/colors.dart';
 import 'package:tablas_de_verdad_2025/const/routes.dart';
 import 'package:tablas_de_verdad_2025/l10n/app_localizations.dart';
 import 'package:tablas_de_verdad_2025/utils/analytics.dart';
@@ -34,34 +33,28 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final scheme = Theme.of(context).colorScheme;
 
     final pages = [
       _OnboardingPage(
         icon: Icons.edit_rounded,
         title: t.onboardingTitle1,
         description: t.onboardingDesc1,
-        color: kSeedColor,
-        isDark: isDark,
       ),
       _OnboardingPage(
         icon: Icons.table_chart_rounded,
         title: t.onboardingTitle2,
         description: t.onboardingDesc2,
-        color: const Color(0xFF4CAF50),
-        isDark: isDark,
       ),
       _OnboardingPage(
         icon: Icons.share_rounded,
         title: t.onboardingTitle3,
         description: t.onboardingDesc3,
-        color: const Color(0xFF2196F3),
-        isDark: isDark,
       ),
     ];
 
     return Scaffold(
-      backgroundColor: isDark ? const Color(0xFF0F172A) : Colors.white,
+      backgroundColor: scheme.surface,
       body: SafeArea(
         child: Column(
           children: [
@@ -75,7 +68,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   child: Text(
                     t.skip,
                     style: TextStyle(
-                      color: isDark ? Colors.white54 : Colors.black45,
+                      color: scheme.onSurfaceVariant,
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                     ),
@@ -109,8 +102,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     decoration: BoxDecoration(
                       color:
                           _currentPage == i
-                              ? kSeedColor
-                              : (isDark ? Colors.white24 : Colors.black12),
+                              ? scheme.primary
+                              : scheme.surfaceContainerHighest,
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),
@@ -124,7 +117,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               child: SizedBox(
                 width: double.infinity,
                 height: 56,
-                child: ElevatedButton(
+                child: FilledButton(
                   onPressed: () {
                     if (_currentPage == pages.length - 1) {
                       _completeOnboarding();
@@ -135,12 +128,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       );
                     }
                   },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: kSeedColor,
-                    foregroundColor: Colors.white,
-                    elevation: 0,
+                  style: FilledButton.styleFrom(
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(10),
                     ),
                   ),
                   child: Text(
@@ -164,33 +154,31 @@ class _OnboardingPage extends StatelessWidget {
   final IconData icon;
   final String title;
   final String description;
-  final Color color;
-  final bool isDark;
 
   const _OnboardingPage({
     required this.icon,
     required this.title,
     required this.description,
-    required this.color,
-    required this.isDark,
   });
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 40),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          // Icon circle
+          // Product mechanism, kept code-native and theme-aware.
           Container(
             width: 120,
             height: 120,
             decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.12),
-              shape: BoxShape.circle,
+              color: scheme.surfaceContainer,
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(color: scheme.outlineVariant),
             ),
-            child: Icon(icon, size: 56, color: color),
+            child: Icon(icon, size: 56, color: scheme.primary),
           ),
           const SizedBox(height: 48),
           // Title
@@ -200,7 +188,7 @@ class _OnboardingPage extends StatelessWidget {
             style: TextStyle(
               fontSize: 26,
               fontWeight: FontWeight.w800,
-              color: isDark ? Colors.white : Colors.black87,
+              color: scheme.onSurface,
               letterSpacing: -0.5,
               height: 1.2,
             ),
@@ -213,7 +201,7 @@ class _OnboardingPage extends StatelessWidget {
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w400,
-              color: isDark ? Colors.white54 : Colors.black54,
+              color: scheme.onSurfaceVariant,
               height: 1.5,
             ),
           ),

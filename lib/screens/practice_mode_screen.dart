@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:tablas_de_verdad_2025/widget/app_navigation_bar.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:tablas_de_verdad_2025/const/colors.dart';
 import 'package:tablas_de_verdad_2025/l10n/app_localizations.dart';
 import 'package:tablas_de_verdad_2025/model/quiz_model.dart';
 import 'package:tablas_de_verdad_2025/screens/fill_table_screen.dart';
@@ -69,93 +69,95 @@ class _PracticeModeScreenState extends State<PracticeModeScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      appBar: AppBar(title: Text(t.practiceMode), centerTitle: true),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // ── Mode selector ──
-            Text(
-              t.practiceType,
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-                color: isDark ? Colors.white : Colors.black87,
+      appBar: AppBar(title: Text(t.practiceMode)),
+      bottomNavigationBar:
+          useNavigationRail(context)
+              ? null
+              : const AppNavigationBar(selectedIndex: 2),
+      body: Row(
+        children: [
+          if (useNavigationRail(context))
+            const AppNavigationRail(selectedIndex: 2),
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // ── Mode selector ──
+                  Text(
+                    t.practiceType,
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                      color: isDark ? Colors.white : Colors.black87,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  SegmentedButton<PracticeType>(
+                    segments: [
+                      ButtonSegment(
+                        value: PracticeType.classify,
+                        label: Text(t.classifyMode),
+                        icon: const Icon(Icons.category_outlined),
+                      ),
+                      ButtonSegment(
+                        value: PracticeType.fillTable,
+                        label: Text(t.fillTableMode),
+                        icon: const Icon(Icons.grid_on_outlined),
+                      ),
+                    ],
+                    selected: {_type},
+                    onSelectionChanged: (s) => setState(() => _type = s.first),
+                  ),
+                  const SizedBox(height: 24),
+
+                  // ── Stats summary (mode-aware) ──
+                  _StatsCard(items: _statsItems(t), isDark: isDark, t: t),
+                  const SizedBox(height: 28),
+
+                  // ── Difficulty selection ──
+                  Text(
+                    t.chooseDifficulty,
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                      color: isDark ? Colors.white : Colors.black87,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+
+                  _DifficultyCard(
+                    title: t.easy,
+                    subtitle: t.easyDesc,
+                    icon: Icons.sentiment_satisfied_rounded,
+                    color: const Color(0xFF4CAF50),
+                    isDark: isDark,
+                    onTap: () => _start(QuizDifficulty.easy),
+                  ),
+                  const SizedBox(height: 12),
+                  _DifficultyCard(
+                    title: t.medium,
+                    subtitle: t.mediumDesc,
+                    icon: Icons.psychology_rounded,
+                    color: Theme.of(context).colorScheme.primary,
+                    isDark: isDark,
+                    onTap: () => _start(QuizDifficulty.medium),
+                  ),
+                  const SizedBox(height: 12),
+                  _DifficultyCard(
+                    title: t.hard,
+                    subtitle: t.hardDesc,
+                    icon: Icons.local_fire_department_rounded,
+                    color: const Color(0xFFE53935),
+                    isDark: isDark,
+                    onTap: () => _start(QuizDifficulty.hard),
+                  ),
+                ],
               ),
             ),
-            const SizedBox(height: 12),
-            SegmentedButton<PracticeType>(
-              style: SegmentedButton.styleFrom(
-                backgroundColor: Colors.transparent,
-                selectedBackgroundColor: kSeedColor.withValues(alpha: 0.12),
-                selectedForegroundColor: kSeedColor,
-                side: BorderSide(
-                  color: Theme.of(
-                    context,
-                  ).colorScheme.outline.withValues(alpha: 0.2),
-                ),
-              ),
-              segments: [
-                ButtonSegment(
-                  value: PracticeType.classify,
-                  label: Text(t.classifyMode),
-                  icon: const Icon(Icons.category_outlined),
-                ),
-                ButtonSegment(
-                  value: PracticeType.fillTable,
-                  label: Text(t.fillTableMode),
-                  icon: const Icon(Icons.grid_on_outlined),
-                ),
-              ],
-              selected: {_type},
-              onSelectionChanged: (s) => setState(() => _type = s.first),
-            ),
-            const SizedBox(height: 24),
-
-            // ── Stats summary (mode-aware) ──
-            _StatsCard(items: _statsItems(t), isDark: isDark, t: t),
-            const SizedBox(height: 28),
-
-            // ── Difficulty selection ──
-            Text(
-              t.chooseDifficulty,
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-                color: isDark ? Colors.white : Colors.black87,
-              ),
-            ),
-            const SizedBox(height: 16),
-
-            _DifficultyCard(
-              title: t.easy,
-              subtitle: t.easyDesc,
-              icon: Icons.sentiment_satisfied_rounded,
-              color: const Color(0xFF4CAF50),
-              isDark: isDark,
-              onTap: () => _start(QuizDifficulty.easy),
-            ),
-            const SizedBox(height: 12),
-            _DifficultyCard(
-              title: t.medium,
-              subtitle: t.mediumDesc,
-              icon: Icons.psychology_rounded,
-              color: kSeedColor,
-              isDark: isDark,
-              onTap: () => _start(QuizDifficulty.medium),
-            ),
-            const SizedBox(height: 12),
-            _DifficultyCard(
-              title: t.hard,
-              subtitle: t.hardDesc,
-              icon: Icons.local_fire_department_rounded,
-              color: const Color(0xFFE53935),
-              isDark: isDark,
-              onTap: () => _start(QuizDifficulty.hard),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -167,7 +169,7 @@ class _PracticeModeScreenState extends State<PracticeModeScreen> {
           icon: Icons.quiz_rounded,
           value: '$_totalQuizzes',
           label: t.quizzesPlayed,
-          color: kSeedColor,
+          color: Theme.of(context).colorScheme.primary,
         ),
         _StatData(
           icon: Icons.local_fire_department_rounded,
@@ -190,7 +192,7 @@ class _PracticeModeScreenState extends State<PracticeModeScreen> {
         icon: Icons.grid_on_rounded,
         value: '$_fillTables',
         label: t.tablesCompleted,
-        color: kSeedColor,
+        color: Theme.of(context).colorScheme.primary,
       ),
       _StatData(
         icon: Icons.percent_rounded,
@@ -237,29 +239,14 @@ class _StatsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors:
-              isDark
-                  ? [const Color(0xFF1E293B), const Color(0xFF0F172A)]
-                  : [Colors.white, Colors.grey.shade50],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.06),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.06),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        color: scheme.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: scheme.outlineVariant),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -269,7 +256,7 @@ class _StatsCard extends StatelessWidget {
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w700,
-              color: isDark ? Colors.white70 : Colors.black54,
+              color: scheme.onSurfaceVariant,
             ),
           ),
           const SizedBox(height: 16),

@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tablas_de_verdad_2025/class/truth_table.dart';
-import 'package:tablas_de_verdad_2025/const/colors.dart';
 import 'package:tablas_de_verdad_2025/l10n/app_localizations.dart';
 import 'package:tablas_de_verdad_2025/model/quiz_model.dart';
 import 'package:tablas_de_verdad_2025/model/settings_model.dart';
@@ -187,7 +186,9 @@ class _FillTableScreenState extends State<FillTableScreen> {
           LinearProgressIndicator(
             value: (_index + 1) / _puzzles.length,
             backgroundColor: isDark ? Colors.white10 : Colors.grey[200],
-            valueColor: const AlwaysStoppedAnimation<Color>(kSeedColor),
+            valueColor: AlwaysStoppedAnimation<Color>(
+              Theme.of(context).colorScheme.primary,
+            ),
             minHeight: 4,
           ),
           Expanded(
@@ -253,6 +254,7 @@ class _FillTableScreenState extends State<FillTableScreen> {
                       isDark: isDark,
                       localeName: t.localeName,
                       format: settings.truthFormat,
+                      primaryColor: Theme.of(context).colorScheme.primary,
                       onCellTap: _setCell,
                     ),
                   ),
@@ -273,7 +275,7 @@ class _FillTableScreenState extends State<FillTableScreen> {
                       onPressed:
                           _checked ? _next : (_allFilled ? _check : null),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: kSeedColor,
+                        backgroundColor: Theme.of(context).colorScheme.primary,
                         foregroundColor: Colors.white,
                         disabledBackgroundColor:
                             isDark ? Colors.white10 : Colors.grey[300],
@@ -315,6 +317,7 @@ class _PuzzleTable extends StatelessWidget {
   final bool isDark;
   final String localeName;
   final TruthFormat format;
+  final Color primaryColor;
   final void Function(int row, String value) onCellTap;
 
   const _PuzzleTable({
@@ -325,6 +328,7 @@ class _PuzzleTable extends StatelessWidget {
     required this.isDark,
     required this.localeName,
     required this.format,
+    required this.primaryColor,
     required this.onCellTap,
   });
 
@@ -399,7 +403,7 @@ class _PuzzleTable extends StatelessWidget {
             letterSpacing: 0.5,
             color:
                 highlight
-                    ? kSeedColor
+                    ? primaryColor
                     : (isDark ? Colors.white70 : Colors.black87),
           ),
         ),
@@ -472,7 +476,7 @@ class _PuzzleTable extends StatelessWidget {
         fg = isDark ? Colors.white38 : Colors.black38;
       }
     } else if (isSelected) {
-      bg = kSeedColor;
+      bg = primaryColor;
       fg = Colors.white;
     } else {
       bg = isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.05);
@@ -634,7 +638,7 @@ class _ResultsView extends StatelessWidget {
                     ),
                   ),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: kSeedColor,
+                    backgroundColor: Theme.of(context).colorScheme.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(

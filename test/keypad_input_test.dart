@@ -31,6 +31,17 @@ void main() {
       expect(result.selection.isCollapsed, true);
     });
 
+    test('inserts a pair and leaves the caret inside', () {
+      final result = insert(
+        'p∧q',
+        const TextSelection.collapsed(offset: 2),
+        '()',
+      );
+
+      expect(result.text, 'p∧()q');
+      expect(result.selection.baseOffset, 3);
+    });
+
     test('wraps only the selected sub-range, leaving the rest intact', () {
       // Select "q∨r" inside "p∧q∨r∧s" (offsets 2..5).
       final result = insert(

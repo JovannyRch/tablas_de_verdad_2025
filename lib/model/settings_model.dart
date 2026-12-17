@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tablas_de_verdad_2025/service/purchase_service.dart';
+import 'package:tablas_de_verdad_2025/const/colors.dart';
 
 enum TruthFormat { vf, binary } // V/F  o  1/0
 
@@ -17,6 +18,7 @@ class Settings extends ChangeNotifier {
   MintermOrder mintermOrder = MintermOrder.asc;
   KeypadMode keypadMode = KeypadMode.simple;
   bool hapticsEnabled = true;
+  int accentColorValue = kSeedColor.toARGB32();
   bool isProVersion = false;
   int operationsCount = 0;
   int adFrequency =
@@ -46,6 +48,8 @@ class Settings extends ChangeNotifier {
     truthFormat = TruthFormat.values[prefs.getInt('truthFormat') ?? 0];
     mintermOrder = MintermOrder.values[prefs.getInt('mintermOrder') ?? 0];
     hapticsEnabled = prefs.getBool('hapticsEnabled') ?? true;
+    accentColorValue =
+        prefs.getInt('accentColorValue') ?? kSeedColor.toARGB32();
 
     // Restaurar operationsCount persistido
     operationsCount = prefs.getInt('operationsCount') ?? 0;
@@ -85,6 +89,7 @@ class Settings extends ChangeNotifier {
     MintermOrder? mintermOrder,
     KeypadMode? keypadMode,
     bool? hapticsEnabled,
+    Color? accentColor,
   }) async {
     final prefs = await SharedPreferences.getInstance();
     if (locale != null) {
@@ -112,8 +117,14 @@ class Settings extends ChangeNotifier {
       this.hapticsEnabled = hapticsEnabled;
       prefs.setBool('hapticsEnabled', hapticsEnabled);
     }
+    if (accentColor != null) {
+      accentColorValue = accentColor.toARGB32();
+      prefs.setInt('accentColorValue', accentColorValue);
+    }
     notifyListeners();
   }
+
+  Color get accentColor => Color(accentColorValue);
 
   Future<void> incrementOperationsCount() async {
     operationsCount++;

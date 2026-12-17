@@ -4,6 +4,7 @@ import 'package:tablas_de_verdad_2025/model/settings_model.dart';
 import 'package:tablas_de_verdad_2025/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:tablas_de_verdad_2025/const/colors.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -34,19 +35,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     final s = context.watch<Settings>();
     final t = AppLocalizations.of(context)!;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final scheme = Theme.of(context).colorScheme;
 
     return Scaffold(
-      backgroundColor:
-          isDark ? const Color(0xFF121212) : const Color(0xFFF8F9FA),
+      backgroundColor: scheme.surface,
       appBar: AppBar(
         title: Text(
           t.settingsTitle,
           style: const TextStyle(fontWeight: FontWeight.bold),
         ),
         elevation: 0,
-        backgroundColor: Colors.transparent,
-        foregroundColor: isDark ? Colors.white : Colors.black87,
+        backgroundColor: scheme.surface,
+        foregroundColor: scheme.onSurface,
       ),
       body: ListView(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -65,6 +65,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                 ),
               ),
+              const Divider(indent: 16, endIndent: 16, height: 1),
+              _PreferenceSection(
+                title: t.appearance,
+                child: _buildAccentPicker(context, s, t),
+              ),
+              const Divider(indent: 16, endIndent: 16, height: 1),
               _SettingTile(
                 icon: Icons.language_outlined,
                 title: t.language,
@@ -180,15 +186,126 @@ class _SettingsScreenState extends State<SettingsScreen> {
           Text(
             '${t.appName} $_version',
             textAlign: TextAlign.center,
-            style: TextStyle(
-              color: isDark ? Colors.white38 : Colors.black38,
-              fontSize: 12,
-            ),
+            style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12),
           ),
           const SizedBox(height: 48),
         ],
       ),
     );
+  }
+
+  Widget _buildAccentPicker(
+    BuildContext context,
+    Settings settings,
+    AppLocalizations t,
+  ) {
+    return Wrap(
+      spacing: 10,
+      runSpacing: 10,
+      children: [
+        for (final color in kAccentColorPresets)
+          Semantics(
+            label:
+                '${t.appearance} #${color.toARGB32().toRadixString(16).substring(2).toUpperCase()}',
+            button: true,
+            selected: settings.accentColorValue == color.toARGB32(),
+            child: InkWell(
+              onTap: () => settings.update(accentColor: color),
+              borderRadius: BorderRadius.circular(10),
+              child: Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: color,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                    color:
+                        settings.accentColorValue == color.toARGB32()
+                            ? Theme.of(context).colorScheme.onSurface
+                            : Theme.of(context).colorScheme.outline,
+                    width:
+                        settings.accentColorValue == color.toARGB32() ? 3 : 1,
+                  ),
+                ),
+                child:
+                    settings.accentColorValue == color.toARGB32()
+                        ? Icon(
+                          Icons.check,
+                          color:
+                              ThemeData.estimateBrightnessForColor(color) ==
+                                      Brightness.dark
+                                  ? Colors.white
+                                  : Colors.black,
+                        )
+                        : null,
+              ),
+            ),
+          ),
+        IconButton.outlined(
+          tooltip: t.appearance,
+          onPressed: () => _showCustomAccentDialog(context, settings, t),
+          icon: const Icon(Icons.palette_outlined),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _showCustomAccentDialog(
+    BuildContext context,
+    Settings settings,
+    AppLocalizations t,
+  ) async {
+    final controller = TextEditingController(
+      text:
+          settings.accentColorValue
+              .toRadixString(16)
+              .padLeft(8, '0')
+              .substring(2)
+              .toUpperCase(),
+    );
+    String? error;
+    await showDialog<void>(
+      context: context,
+      builder:
+          (dialogContext) => StatefulBuilder(
+            builder:
+                (context, setDialogState) => AlertDialog(
+                  title: Text(t.appearance),
+                  content: TextField(
+                    controller: controller,
+                    autofocus: true,
+                    maxLength: 6,
+                    textCapitalization: TextCapitalization.characters,
+                    decoration: InputDecoration(
+                      prefixText: '#',
+                      labelText: 'RRGGBB',
+                      errorText: error,
+                    ),
+                  ),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(dialogContext),
+                      child: Text(t.cancel),
+                    ),
+                    FilledButton(
+                      onPressed: () {
+                        final hex = controller.text.trim();
+                        if (!RegExp(r'^[0-9A-Fa-f]{6}$').hasMatch(hex)) {
+                          setDialogState(() => error = '#RRGGBB');
+                          return;
+                        }
+                        settings.update(
+                          accentColor: Color(int.parse('FF$hex', radix: 16)),
+                        );
+                        Navigator.pop(dialogContext);
+                      },
+                      child: Text(t.ok),
+                    ),
+                  ],
+                ),
+          ),
+    );
+    controller.dispose();
   }
 
   void _showResetConfirmation(
@@ -371,20 +488,12 @@ class _SettingsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E1E1E) : Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          if (!isDark)
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.05),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
-        ],
+        color: Theme.of(context).colorScheme.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
       ),
       child: Column(children: children),
     );

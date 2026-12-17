@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:tablas_de_verdad_2025/const/colors.dart';
 import 'package:tablas_de_verdad_2025/l10n/app_localizations.dart';
 import 'package:tablas_de_verdad_2025/model/operator_theory.dart';
 
@@ -27,10 +26,12 @@ class TheoryCard extends StatelessWidget {
       decoration: BoxDecoration(
         color:
             isDark
-                ? kSeedColor.withValues(alpha: 0.06)
-                : kSeedColor.withValues(alpha: 0.04),
+                ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.06)
+                : Theme.of(context).colorScheme.primary.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: kSeedColor.withValues(alpha: 0.15)),
+        border: Border.all(
+          color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.15),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -41,7 +42,7 @@ class TheoryCard extends StatelessWidget {
               Icon(
                 Icons.lightbulb_outline_rounded,
                 size: 16,
-                color: kSeedColor,
+                color: Theme.of(context).colorScheme.primary,
               ),
               const SizedBox(width: 6),
               Text(
@@ -49,7 +50,7 @@ class TheoryCard extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
-                  color: kSeedColor,
+                  color: Theme.of(context).colorScheme.primary,
                 ),
               ),
             ],
@@ -174,7 +175,7 @@ class _MiniTruthTable extends StatelessWidget {
                               fontWeight: FontWeight.w700,
                               color:
                                   h == 'R'
-                                      ? kSeedColor
+                                      ? Theme.of(context).colorScheme.primary
                                       : (isDark
                                           ? Colors.white54
                                           : Colors.black54),

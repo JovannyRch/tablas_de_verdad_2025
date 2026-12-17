@@ -5,7 +5,6 @@ import 'package:share_plus/share_plus.dart';
 import 'package:tablas_de_verdad_2025/class/step_proccess.dart';
 import 'package:tablas_de_verdad_2025/l10n/app_localizations.dart';
 import 'package:tablas_de_verdad_2025/class/truth_table.dart';
-import 'package:tablas_de_verdad_2025/const/colors.dart';
 import 'package:tablas_de_verdad_2025/const/const.dart';
 import 'package:tablas_de_verdad_2025/db/database.dart';
 import 'package:tablas_de_verdad_2025/model/settings_model.dart';
@@ -125,10 +124,11 @@ class _TruthTableResultScreenState extends State<TruthTableResultScreen>
     _localization = AppLocalizations.of(context)!;
     _settings = context.watch<Settings>();
     final isDark = _settings.isDarkMode(context);
+    final scheme = Theme.of(context).colorScheme;
 
     return Scaffold(
       appBar: AppBar(
-        centerTitle: true,
+        title: Text(_localization.result),
         actions: [
           IconButton(
             onPressed: _toggleFavorite,
@@ -203,9 +203,9 @@ class _TruthTableResultScreenState extends State<TruthTableResultScreen>
           // Tab bar
           TabBar(
             controller: _tabController,
-            labelColor: kSeedColor,
+            labelColor: scheme.primary,
             unselectedLabelColor: isDark ? Colors.white54 : Colors.black54,
-            indicatorColor: kSeedColor,
+            indicatorColor: scheme.primary,
             isScrollable: true,
             tabAlignment: TabAlignment.center,
             tabs: [
@@ -293,7 +293,8 @@ class _TruthTableResultScreenState extends State<TruthTableResultScreen>
   }
 
   void _showTypeExplanationSheet(BuildContext context, TruthTableType type) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final scheme = Theme.of(context).colorScheme;
+    final isDark = scheme.brightness == Brightness.dark;
     final title = getType(type);
     final description = getDescription(type);
 
@@ -316,7 +317,6 @@ class _TruthTableResultScreenState extends State<TruthTableResultScreen>
 
     showModalBottomSheet(
       context: context,
-      backgroundColor: Colors.transparent,
       isScrollControlled: true,
       builder:
           (_) => Container(
@@ -327,9 +327,9 @@ class _TruthTableResultScreenState extends State<TruthTableResultScreen>
               MediaQuery.of(context).padding.bottom + 24,
             ),
             decoration: BoxDecoration(
-              color: isDark ? const Color(0xFF1E1E2E) : Colors.white,
+              color: scheme.surface,
               borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(28),
+                top: Radius.circular(16),
               ),
             ),
             child: SingleChildScrollView(
@@ -342,7 +342,7 @@ class _TruthTableResultScreenState extends State<TruthTableResultScreen>
                     height: 4,
                     margin: const EdgeInsets.only(bottom: 20),
                     decoration: BoxDecoration(
-                      color: isDark ? Colors.white24 : Colors.black12,
+                      color: scheme.outlineVariant,
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
@@ -362,7 +362,7 @@ class _TruthTableResultScreenState extends State<TruthTableResultScreen>
                     style: TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w800,
-                      color: isDark ? Colors.white : Colors.black87,
+                      color: scheme.onSurface,
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -437,7 +437,7 @@ class _TruthTableResultScreenState extends State<TruthTableResultScreen>
           style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w800,
-            color: kSeedColor,
+            color: Theme.of(context).colorScheme.primary,
           ),
         ),
         const SizedBox(height: 2),
@@ -519,13 +519,15 @@ class _StepTile extends StatelessWidget {
         collapsedShape: const RoundedRectangleBorder(side: BorderSide.none),
         leading: CircleAvatar(
           radius: 12,
-          backgroundColor: kSeedColor.withValues(alpha: 0.1),
+          backgroundColor: Theme.of(
+            context,
+          ).colorScheme.primary.withValues(alpha: 0.1),
           child: Text(
             '$index',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.bold,
-              color: kSeedColor,
+              color: Theme.of(context).colorScheme.primary,
             ),
           ),
         ),
@@ -533,7 +535,7 @@ class _StepTile extends StatelessWidget {
           step.stepProcess.operator.getLocalizedName(localization.localeName),
           style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
         ),
-        subtitle: _buildSubTitle(),
+        subtitle: _buildSubTitle(context),
         children: [
           // Theory explanation card
           Builder(
@@ -566,7 +568,7 @@ class _StepTile extends StatelessWidget {
     );
   }
 
-  Widget _buildSubTitle() {
+  Widget _buildSubTitle(BuildContext context) {
     final op = step.stepProcess.operator.value;
     final v1 = StepProcess.displayOperand(step.stepProcess.variable1);
     final v2 = StepProcess.displayOperand(step.stepProcess.variable2);
@@ -578,10 +580,10 @@ class _StepTile extends StatelessWidget {
           if (step.stepProcess.isSingleVariable) ...[
             Text(
               op,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
-                color: kSeedColor,
+                color: Theme.of(context).colorScheme.primary,
               ),
             ),
             Text(
@@ -595,10 +597,10 @@ class _StepTile extends StatelessWidget {
             ),
             Text(
               op,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
-                color: kSeedColor,
+                color: Theme.of(context).colorScheme.primary,
               ),
             ),
             Text(
@@ -614,7 +616,7 @@ class _StepTile extends StatelessWidget {
 
 /// Shared DataTable builder used by both step tables and the final table.
 /// When [highlightLastColumn] is true, the last column header is styled in
-/// [kSeedColor] and its cell text is bolder — used by the "Full table" tab.
+/// The themed primary column and its cell text are bolder in the full table.
 class _TruthTableDataTable extends StatelessWidget {
   final List<String> headers;
   final List<List<String>> rows;
@@ -667,7 +669,7 @@ class _TruthTableDataTable extends StatelessWidget {
                     letterSpacing: 0.5,
                     color:
                         (highlightLastColumn && i == lastCol)
-                            ? kSeedColor
+                            ? Theme.of(context).colorScheme.primary
                             : null,
                   ),
                 ),
@@ -830,11 +832,7 @@ class _RowCountCard extends StatelessWidget {
   /// Renders [n] as Unicode superscript digits (e.g. 12 → "¹²").
   static String _superscript(int n) {
     const sup = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
-    return n
-        .toString()
-        .split('')
-        .map((d) => sup[int.parse(d)])
-        .join();
+    return n.toString().split('').map((d) => sup[int.parse(d)]).join();
   }
 
   @override
@@ -847,14 +845,20 @@ class _RowCountCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: kSeedColor.withValues(alpha: 0.08),
+        color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: kSeedColor.withValues(alpha: 0.2)),
+        border: Border.all(
+          color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.2),
+        ),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.calculate_outlined, color: kSeedColor, size: 24),
+          Icon(
+            Icons.calculate_outlined,
+            color: Theme.of(context).colorScheme.primary,
+            size: 24,
+          ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -891,16 +895,18 @@ class _RowCountCard extends StatelessWidget {
                             : Colors.white,
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
-                      color: kSeedColor.withValues(alpha: 0.25),
+                      color: Theme.of(
+                        context,
+                      ).colorScheme.primary.withValues(alpha: 0.25),
                     ),
                   ),
                   child: Text(
                     '2${_superscript(vars)} = $rows',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w800,
                       fontFamily: 'Courier',
-                      color: kSeedColor,
+                      color: Theme.of(context).colorScheme.primary,
                     ),
                   ),
                 ),
@@ -1023,7 +1029,7 @@ class _NormalFormsTabState extends State<_NormalFormsTab> {
         // ─ Header explanation ─
         _NormalFormInfoCard(
           icon: Icons.auto_awesome_rounded,
-          color: kSeedColor,
+          color: Theme.of(context).colorScheme.primary,
           title: t.normalFormsTitle,
           subtitle: t.normalFormsDescription,
           isDark: isDark,
@@ -1072,13 +1078,23 @@ class _NormalFormsTabState extends State<_NormalFormsTab> {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: kSeedColor.withValues(alpha: 0.08),
+              color: Theme.of(
+                context,
+              ).colorScheme.primary.withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: kSeedColor.withValues(alpha: 0.2)),
+              border: Border.all(
+                color: Theme.of(
+                  context,
+                ).colorScheme.primary.withValues(alpha: 0.2),
+              ),
             ),
             child: Row(
               children: [
-                const Icon(Icons.star_rounded, color: kSeedColor, size: 20),
+                Icon(
+                  Icons.star_rounded,
+                  color: Theme.of(context).colorScheme.primary,
+                  size: 20,
+                ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -1431,12 +1447,14 @@ class _InterstitialAdGateState extends State<_InterstitialAdGate> {
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: kSeedColor.withValues(alpha: 0.1),
+                color: Theme.of(
+                  context,
+                ).colorScheme.primary.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.lock_outline_rounded,
-                color: kSeedColor,
+                color: Theme.of(context).colorScheme.primary,
                 size: 48,
               ),
             ),
@@ -1605,7 +1623,7 @@ class _KarnaughTabState extends State<_KarnaughTab> {
         // ─ Header explanation ─
         _NormalFormInfoCard(
           icon: Icons.grid_on_rounded,
-          color: kSeedColor,
+          color: Theme.of(context).colorScheme.primary,
           title: t.karnaughTitle,
           subtitle: t.karnaughDescription,
           isDark: isDark,
@@ -1663,7 +1681,11 @@ class _KarnaughTabState extends State<_KarnaughTab> {
             color:
                 isDark ? Colors.white.withValues(alpha: 0.04) : Colors.grey[50],
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: kSeedColor.withValues(alpha: 0.2)),
+            border: Border.all(
+              color: Theme.of(
+                context,
+              ).colorScheme.primary.withValues(alpha: 0.2),
+            ),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1751,13 +1773,23 @@ class _KarnaughTabState extends State<_KarnaughTab> {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: kSeedColor.withValues(alpha: 0.08),
+              color: Theme.of(
+                context,
+              ).colorScheme.primary.withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: kSeedColor.withValues(alpha: 0.2)),
+              border: Border.all(
+                color: Theme.of(
+                  context,
+                ).colorScheme.primary.withValues(alpha: 0.2),
+              ),
             ),
             child: Row(
               children: [
-                const Icon(Icons.star_rounded, color: kSeedColor, size: 20),
+                Icon(
+                  Icons.star_rounded,
+                  color: Theme.of(context).colorScheme.primary,
+                  size: 20,
+                ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -1932,7 +1964,7 @@ class _SimplificationTabState extends State<_SimplificationTab> {
         // ─ Header explanation ─
         _NormalFormInfoCard(
           icon: Icons.functions_rounded,
-          color: kSeedColor,
+          color: Theme.of(context).colorScheme.primary,
           title: t.simplificationTitle,
           subtitle: t.simplificationDescription,
           isDark: isDark,
@@ -2026,15 +2058,17 @@ class _SimplificationTabState extends State<_SimplificationTab> {
                         height: 22,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          color: kSeedColor.withValues(alpha: 0.12),
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.primary.withValues(alpha: 0.12),
                           shape: BoxShape.circle,
                         ),
                         child: Text(
                           '${index + 1}',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w800,
-                            color: kSeedColor,
+                            color: Theme.of(context).colorScheme.primary,
                           ),
                         ),
                       ),
@@ -2110,13 +2144,23 @@ class _SimplificationTabState extends State<_SimplificationTab> {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: kSeedColor.withValues(alpha: 0.08),
+              color: Theme.of(
+                context,
+              ).colorScheme.primary.withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: kSeedColor.withValues(alpha: 0.2)),
+              border: Border.all(
+                color: Theme.of(
+                  context,
+                ).colorScheme.primary.withValues(alpha: 0.2),
+              ),
             ),
             child: Row(
               children: [
-                const Icon(Icons.star_rounded, color: kSeedColor, size: 20),
+                Icon(
+                  Icons.star_rounded,
+                  color: Theme.of(context).colorScheme.primary,
+                  size: 20,
+                ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(

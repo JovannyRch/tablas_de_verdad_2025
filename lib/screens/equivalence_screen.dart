@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tablas_de_verdad_2025/const/calculator.dart';
-import 'package:tablas_de_verdad_2025/const/colors.dart';
 import 'package:tablas_de_verdad_2025/l10n/app_localizations.dart';
 import 'package:tablas_de_verdad_2025/model/settings_model.dart';
 import 'package:tablas_de_verdad_2025/utils/equivalence_checker.dart';
@@ -392,7 +391,12 @@ class _EquivalenceScreenState extends State<EquivalenceScreen> {
                 columns: [
                   ...variables.map((v) => DataColumn(label: Text(v))),
                   DataColumn(
-                    label: Text('A', style: TextStyle(color: kSeedColor)),
+                    label: Text(
+                      'A',
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                    ),
                   ),
                   DataColumn(
                     label: Text('B', style: TextStyle(color: cs.tertiary)),
@@ -429,7 +433,10 @@ class _EquivalenceScreenState extends State<EquivalenceScreen> {
                             fontFamily: 'monospace',
                             fontSize: 13,
                             fontWeight: FontWeight.bold,
-                            color: differs ? cs.error : kSeedColor,
+                            color:
+                                differs
+                                    ? cs.error
+                                    : Theme.of(context).colorScheme.primary,
                           ),
                         ),
                       ),
@@ -484,7 +491,7 @@ class _ExpressionField extends StatelessWidget {
 
     Color borderColor;
     if (isActive) {
-      borderColor = kSeedColor;
+      borderColor = Theme.of(context).colorScheme.primary;
     } else {
       borderColor = cs.outlineVariant;
     }
@@ -507,7 +514,10 @@ class _ExpressionField extends StatelessWidget {
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
-                color: isActive ? kSeedColor : cs.onSurfaceVariant,
+                color:
+                    isActive
+                        ? Theme.of(context).colorScheme.primary
+                        : cs.onSurfaceVariant,
               ),
             ),
             const SizedBox(height: 4),

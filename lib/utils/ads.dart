@@ -17,7 +17,7 @@ class Ads {
                 ? 'ca-app-pub-3940256099942544/1033173712' // Google official test ID
                 : 'ca-app-pub-3940256099942544/4411468910'
             : id;
-    createInterstitialAd();
+    if (Platform.isAndroid || Platform.isIOS) createInterstitialAd();
   }
 
   Future createInterstitialAd() async {

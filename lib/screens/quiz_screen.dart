@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tablas_de_verdad_2025/class/truth_table.dart';
-import 'package:tablas_de_verdad_2025/const/colors.dart';
 import 'package:tablas_de_verdad_2025/l10n/app_localizations.dart';
 import 'package:tablas_de_verdad_2025/model/quiz_model.dart';
 import 'package:tablas_de_verdad_2025/model/settings_model.dart';
@@ -195,7 +194,9 @@ class _QuizScreenState extends State<QuizScreen>
           LinearProgressIndicator(
             value: (_currentIndex + 1) / _questions.length,
             backgroundColor: isDark ? Colors.white10 : Colors.grey[200],
-            valueColor: const AlwaysStoppedAnimation<Color>(kSeedColor),
+            valueColor: AlwaysStoppedAnimation<Color>(
+              Theme.of(context).colorScheme.primary,
+            ),
             minHeight: 4,
           ),
 
@@ -331,7 +332,8 @@ class _QuizScreenState extends State<QuizScreen>
                         child: ElevatedButton(
                           onPressed: _nextQuestion,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: kSeedColor,
+                            backgroundColor:
+                                Theme.of(context).colorScheme.primary,
                             foregroundColor: Colors.white,
                             elevation: 0,
                             shape: RoundedRectangleBorder(
@@ -601,22 +603,17 @@ class _ResultsView extends StatelessWidget {
                   width: double.infinity,
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        kSeedColor.withValues(alpha: 0.08),
-                        kSeedColor.withValues(alpha: 0.02),
-                      ],
-                    ),
+                    color: Theme.of(context).colorScheme.surfaceContainerLow,
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(
-                      color: kSeedColor.withValues(alpha: 0.3),
+                      color: Theme.of(context).colorScheme.outlineVariant,
                     ),
                   ),
                   child: Column(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.workspace_premium_rounded,
-                        color: kSeedColor,
+                        color: Theme.of(context).colorScheme.primary,
                         size: 28,
                       ),
                       const SizedBox(height: 8),
@@ -640,7 +637,8 @@ class _ResultsView extends StatelessWidget {
                           showProVersionDialog(context, settings, t);
                         },
                         style: TextButton.styleFrom(
-                          foregroundColor: kSeedColor,
+                          foregroundColor:
+                              Theme.of(context).colorScheme.primary,
                           textStyle: const TextStyle(
                             fontWeight: FontWeight.w700,
                             fontSize: 13,
@@ -667,7 +665,7 @@ class _ResultsView extends StatelessWidget {
                     ),
                   ),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: kSeedColor,
+                    backgroundColor: Theme.of(context).colorScheme.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(

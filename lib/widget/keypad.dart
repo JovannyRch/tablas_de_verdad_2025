@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:tablas_de_verdad_2025/class/operator.dart';
 import 'package:tablas_de_verdad_2025/const/calculator.dart';
-import 'package:tablas_de_verdad_2025/const/colors.dart';
 import 'package:tablas_de_verdad_2025/l10n/app_localizations.dart';
 import 'package:tablas_de_verdad_2025/model/operator_theory.dart';
 import 'package:tablas_de_verdad_2025/model/settings_model.dart';
@@ -40,6 +39,16 @@ final Map<String, Operator> _operatorBySymbol = {
   '┲': Operators.TAUTOLOGY,
 };
 
+String? _shortOperatorName(String symbol, String locale) => _wrapLongWord(
+  _operatorBySymbol[symbol]?.getLocalizedName(locale).split('/').first,
+);
+
+String? _wrapLongWord(String? label) {
+  if (label == null || label.contains(' ') || label.length <= 10) return label;
+  final split = (label.length / 2).ceil();
+  return '${label.substring(0, split)}\u200B${label.substring(split)}';
+}
+
 class TruthKeypad extends StatefulWidget {
   final void Function(String) onTap;
   final VoidCallback onBackspace;
@@ -75,7 +84,7 @@ class _TruthKeypadState extends State<TruthKeypad> {
     final isAdvanced = settings.keypadMode != KeypadMode.simple;
 
     final letters = isAdvanced ? kLettersAdvanced : kLettersSimple;
-    final operators = kOperatorsAdvanced;
+    final operators = isAdvanced ? kOperatorsAdvanced : kOperatorsSimple;
 
     // Spoken label for an operator key: its localized name, plus a "premium"
     // hint when the operator is gated. Returns null for unknown symbols, in
@@ -87,165 +96,289 @@ class _TruthKeypadState extends State<TruthKeypad> {
       return (premium && t != null) ? '$name, ${t.premiumOperator}' : name;
     }
 
-    // Build buttons for the current view
-    List<_Key> currentButtons;
-
     if (!isAdvanced) {
-      // Simple mode: show all letters + operators in one grid
-      currentButtons = [
-        ...letters.map(
-          (c) => _Key(
-            label: widget.calculatorCase == Case.lower ? c : c.toUpperCase(),
-            kind: KeyKind.operand,
-            onTap: () => widget.onTap(c),
-            hapticsEnabled: settings.hapticsEnabled,
-          ),
-        ),
-        ...operators.map(
-          (o) => _Key(
-            label: o,
-            kind: KeyKind.operator,
-            onTap: () => widget.onTap(o),
-            isPremium: !settings.isProVersion && kPremiumOperators.contains(o),
-            tooltip: _operatorBySymbol[o]?.getLocalizedName(locale),
-            semanticLabel: opSemantic(o),
-            hapticsEnabled: settings.hapticsEnabled,
-            onLongPress: () => _showOperatorTheory(context, o),
-          ),
-        ),
-      ];
+      return _buildSimpleKeypad(context, settings, t, locale, opSemantic);
+    }
+
+    late final List<_Key> currentButtons;
+    if (_segment == _KeypadSegment.variables) {
+      currentButtons =
+          letters
+              .map(
+                (c) => _Key(
+                  label:
+                      widget.calculatorCase == Case.lower ? c : c.toUpperCase(),
+                  kind: KeyKind.operand,
+                  onTap: () => widget.onTap(c),
+                  hapticsEnabled: settings.hapticsEnabled,
+                ),
+              )
+              .toList();
     } else {
-      // Advanced mode: show variables OR operators based on segment
-      if (_segment == _KeypadSegment.variables) {
-        currentButtons =
-            letters
-                .map(
-                  (c) => _Key(
-                    label:
-                        widget.calculatorCase == Case.lower
-                            ? c
-                            : c.toUpperCase(),
-                    kind: KeyKind.operand,
-                    onTap: () => widget.onTap(c),
-                    hapticsEnabled: settings.hapticsEnabled,
-                  ),
-                )
-                .toList();
-      } else {
-        currentButtons =
-            operators
-                .map(
-                  (o) => _Key(
-                    label: o,
-                    kind: KeyKind.operator,
-                    onTap: () => widget.onTap(o),
-                    isPremium:
-                        !settings.isProVersion && kPremiumOperators.contains(o),
-                    tooltip: _operatorBySymbol[o]?.getLocalizedName(locale),
-                    semanticLabel: opSemantic(o),
-                    hapticsEnabled: settings.hapticsEnabled,
-                    onLongPress: () => _showOperatorTheory(context, o),
-                  ),
-                )
-                .toList();
-      }
+      currentButtons =
+          operators
+              .map(
+                (o) => _Key(
+                  label: o,
+                  secondaryLabel: _shortOperatorName(o, locale),
+                  kind: KeyKind.operator,
+                  onTap: () => widget.onTap(o),
+                  isPremium:
+                      !settings.isProVersion && kPremiumOperators.contains(o),
+                  tooltip: _operatorBySymbol[o]?.getLocalizedName(locale),
+                  semanticLabel: opSemantic(o),
+                  hapticsEnabled: settings.hapticsEnabled,
+                  onLongPress: () => _showOperatorTheory(context, o),
+                ),
+              )
+              .toList();
     }
 
     return Column(
       children: [
-        // Segment toggle – only in advanced mode
-        if (isAdvanced)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 4, 12, 0),
-            child: _buildSegmentSelector(context),
-          ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 4, 12, 0),
+          child: _buildSegmentSelector(context),
+        ),
         // Button grid
         Expanded(
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                const crossAxisCount = 4;
-                const spacing = 10.0;
-                final totalHSpacing = spacing * (crossAxisCount - 1);
-                final buttonWidth =
-                    (constraints.maxWidth - totalHSpacing) / crossAxisCount;
-                final rows = (currentButtons.length / crossAxisCount).ceil();
-                final totalVSpacing = spacing * (rows - 1);
-                final availableHeight = constraints.maxHeight - totalVSpacing;
-                final maxButtonHeight =
-                    rows > 0 ? availableHeight / rows : buttonWidth;
-                // Buttons should not be taller than wide
-                final buttonHeight =
-                    maxButtonHeight.clamp(0, buttonWidth).toDouble();
-                final aspectRatio =
-                    buttonWidth / (buttonHeight > 0 ? buttonHeight : 1);
-
-                return GridView.count(
-                  crossAxisCount: crossAxisCount,
-                  mainAxisSpacing: spacing,
-                  crossAxisSpacing: spacing,
-                  childAspectRatio: aspectRatio,
-                  physics: const NeverScrollableScrollPhysics(),
-                  children: currentButtons,
-                );
-              },
-            ),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              return GridView.count(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 8,
+                ),
+                crossAxisCount: 4,
+                mainAxisSpacing: 8,
+                crossAxisSpacing: 8,
+                childAspectRatio: 1.1,
+                physics: const ClampingScrollPhysics(),
+                children: currentButtons,
+              );
+            },
           ),
         ),
         // Action row
         if (!widget.hideActionButtons)
-          Container(
-            padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(
+                  height: 48,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: _Key(
+                          label: 'AC',
+                          kind: KeyKind.action,
+                          onTap: widget.onClear,
+                          semanticLabel: t?.clear_all,
+                          hapticsEnabled: settings.hapticsEnabled,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: _Key(
+                          label: '',
+                          icon: Icons.backspace_outlined,
+                          kind: KeyKind.action,
+                          onTap: widget.onBackspace,
+                          semanticLabel: t?.a11yBackspace,
+                          hapticsEnabled: settings.hapticsEnabled,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: _Key(
+                          label: 'Aa',
+                          kind: KeyKind.action,
+                          onTap: widget.onToggleAa,
+                          semanticLabel: t?.a11yToggleCase,
+                          hapticsEnabled: settings.hapticsEnabled,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 8),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: () {
+                      if (settings.hapticsEnabled) {
+                        HapticFeedback.mediumImpact();
+                      }
+                      widget.onEvaluate();
+                    },
+                    icon: const Icon(Icons.calculate_outlined),
+                    label: Text(t?.a11yEvaluate ?? '='),
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _buildSimpleKeypad(
+    BuildContext context,
+    Settings settings,
+    AppLocalizations? t,
+    String locale,
+    String? Function(String) opSemantic,
+  ) {
+    final variables =
+        kLettersSimple
+            .map(
+              (letter) => SizedBox(
+                width: 72,
+                child: _Key(
+                  label:
+                      widget.calculatorCase == Case.lower
+                          ? letter
+                          : letter.toUpperCase(),
+                  kind: KeyKind.operand,
+                  onTap: () => widget.onTap(letter),
+                  hapticsEnabled: settings.hapticsEnabled,
+                ),
+              ),
+            )
+            .toList();
+    const beginnerOperators = [
+      ('¬', '¬'),
+      ('∧', '∧'),
+      ('∨', '∨'),
+      ('⇒', '⇒'),
+      ('⇔', '⇔'),
+      ('⊕', '⊕'),
+      ('┲', '┲'),
+      ('┹', '┹'),
+      ('( )', '()'),
+    ];
+    final operators =
+        beginnerOperators
+            .map(
+              (entry) => _Key(
+                label: entry.$1,
+                secondaryLabel: _shortOperatorName(entry.$2, locale),
+                kind: KeyKind.operator,
+                onTap: () => widget.onTap(entry.$2),
+                isPremium:
+                    !settings.isProVersion &&
+                    kPremiumOperators.contains(entry.$2),
+                tooltip: _operatorBySymbol[entry.$2]?.getLocalizedName(locale),
+                semanticLabel:
+                    entry.$2 == '()'
+                        ? t?.validationUnmatched ?? entry.$1
+                        : opSemantic(entry.$2),
+                hapticsEnabled: settings.hapticsEnabled,
+                onLongPress: () => _showOperatorTheory(context, entry.$2),
+              ),
+            )
+            .toList();
+
+    return Column(
+      children: [
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    children: [
+                      SizedBox(
+                        height: 64,
+                        child: ListView.separated(
+                          scrollDirection: Axis.horizontal,
+                          itemCount: variables.length,
+                          separatorBuilder:
+                              (context, index) => const SizedBox(width: 8),
+                          itemBuilder: (context, index) => variables[index],
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Expanded(
+                        child: LayoutBuilder(
+                          builder: (context, constraints) {
+                            final fittedHeight =
+                                (constraints.maxHeight - 16) / 3;
+                            return GridView.count(
+                              crossAxisCount: 3,
+                              mainAxisSpacing: 8,
+                              crossAxisSpacing: 8,
+                              mainAxisExtent: fittedHeight.clamp(64.0, 144.0),
+                              physics: const ClampingScrollPhysics(),
+                              children: operators,
+                            );
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                SizedBox(
+                  width: 64,
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: _Key(
+                          label: 'Aa',
+                          icon: Icons.text_fields_rounded,
+                          kind: KeyKind.action,
+                          onTap: widget.onToggleAa,
+                          semanticLabel: t?.a11yToggleCase,
+                          hapticsEnabled: settings.hapticsEnabled,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Expanded(
+                        child: _Key(
+                          label: '',
+                          icon: Icons.backspace_outlined,
+                          kind: KeyKind.action,
+                          onTap: widget.onBackspace,
+                          semanticLabel: t?.a11yBackspace,
+                          hapticsEnabled: settings.hapticsEnabled,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Expanded(
+                        child: _Key(
+                          label: '',
+                          icon: Icons.delete_outline_rounded,
+                          kind: KeyKind.action,
+                          onTap: widget.onClear,
+                          semanticLabel: t?.clear_all,
+                          hapticsEnabled: settings.hapticsEnabled,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        if (!widget.hideActionButtons)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
             child: SizedBox(
-              height: 48,
-              child: Row(
-                children: [
-                  Expanded(
-                    flex: 2,
-                    child: _Key(
-                      label: 'AC',
-                      kind: KeyKind.action,
-                      colorOverride: Colors.redAccent,
-                      onTap: widget.onClear,
-                      semanticLabel: t?.clear_all,
-                      hapticsEnabled: settings.hapticsEnabled,
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: _Key(
-                      label: '⌫',
-                      kind: KeyKind.action,
-                      onTap: widget.onBackspace,
-                      semanticLabel: t?.a11yBackspace,
-                      hapticsEnabled: settings.hapticsEnabled,
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: _Key(
-                      label: 'Aa',
-                      kind: KeyKind.action,
-                      onTap: widget.onToggleAa,
-                      semanticLabel: t?.a11yToggleCase,
-                      hapticsEnabled: settings.hapticsEnabled,
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    flex: 2,
-                    child: _Key(
-                      label: '=',
-                      kind: KeyKind.action,
-                      colorOverride: kSeedColor,
-                      onTap: widget.onEvaluate,
-                      isEvaluate: true,
-                      semanticLabel: t?.a11yEvaluate,
-                      hapticsEnabled: settings.hapticsEnabled,
-                    ),
-                  ),
-                ],
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: () {
+                  if (settings.hapticsEnabled) {
+                    HapticFeedback.mediumImpact();
+                  }
+                  widget.onEvaluate();
+                },
+                icon: const Icon(Icons.calculate_outlined),
+                label: Text(t?.a11yEvaluate ?? '='),
               ),
             ),
           ),
@@ -269,12 +402,7 @@ class _TruthKeypadState extends State<TruthKeypad> {
     showDialog<void>(
       context: context,
       builder: (ctx) {
-        final isDark = Theme.of(ctx).brightness == Brightness.dark;
         return Dialog(
-          backgroundColor: isDark ? const Color(0xFF1E1E1E) : Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
           insetPadding: const EdgeInsets.symmetric(
             horizontal: 28,
             vertical: 24,
@@ -294,75 +422,16 @@ class _TruthKeypadState extends State<TruthKeypad> {
   }
 
   Widget _buildSegmentSelector(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    return Container(
-      height: 32,
-      decoration: BoxDecoration(
-        color: isDark ? Colors.grey[850] : Colors.grey[200],
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Row(
-        children: [
-          _segmentTab(
-            label: 'abc',
-            selected: _segment == _KeypadSegment.variables,
-            onTap: () => setState(() => _segment = _KeypadSegment.variables),
-            isDark: isDark,
-          ),
-          _segmentTab(
-            label: '∧ ∨ ⇒',
-            selected: _segment == _KeypadSegment.operators,
-            onTap: () => setState(() => _segment = _KeypadSegment.operators),
-            isDark: isDark,
-          ),
+    return SizedBox(
+      width: double.infinity,
+      child: SegmentedButton<_KeypadSegment>(
+        showSelectedIcon: false,
+        segments: const [
+          ButtonSegment(value: _KeypadSegment.variables, label: Text('abc')),
+          ButtonSegment(value: _KeypadSegment.operators, label: Text('∧ ∨ ⇒')),
         ],
-      ),
-    );
-  }
-
-  Widget _segmentTab({
-    required String label,
-    required bool selected,
-    required VoidCallback onTap,
-    required bool isDark,
-  }) {
-    return Expanded(
-      child: GestureDetector(
-        onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          margin: const EdgeInsets.all(2),
-          decoration: BoxDecoration(
-            color:
-                selected
-                    ? (isDark ? Colors.grey[700] : Colors.white)
-                    : Colors.transparent,
-            borderRadius: BorderRadius.circular(6),
-            boxShadow:
-                selected
-                    ? [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.08),
-                        blurRadius: 2,
-                        offset: const Offset(0, 1),
-                      ),
-                    ]
-                    : [],
-          ),
-          child: Center(
-            child: Text(
-              label,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                color:
-                    selected
-                        ? (isDark ? Colors.white : Colors.black87)
-                        : (isDark ? Colors.white38 : Colors.black38),
-              ),
-            ),
-          ),
-        ),
+        selected: {_segment},
+        onSelectionChanged: (value) => setState(() => _segment = value.first),
       ),
     );
   }
@@ -370,11 +439,11 @@ class _TruthKeypadState extends State<TruthKeypad> {
 
 class _Key extends StatelessWidget {
   final String label;
+  final IconData? icon;
+  final String? secondaryLabel;
   final KeyKind kind;
   final VoidCallback onTap;
-  final Color? colorOverride;
   final bool isPremium;
-  final bool isEvaluate;
   final String? tooltip;
 
   /// Spoken label for screen readers. Falls back to [label] when null, which
@@ -392,9 +461,9 @@ class _Key extends StatelessWidget {
     required this.label,
     required this.kind,
     required this.onTap,
-    this.colorOverride,
+    this.icon,
+    this.secondaryLabel,
     this.isPremium = false,
-    this.isEvaluate = false,
     this.tooltip,
     this.semanticLabel,
     this.onLongPress,
@@ -406,9 +475,7 @@ class _Key extends StatelessWidget {
   /// confirm evaluation.
   void _fireHaptic() {
     if (!hapticsEnabled) return;
-    if (isEvaluate) {
-      HapticFeedback.mediumImpact();
-    } else if (kind == KeyKind.action) {
+    if (kind == KeyKind.action) {
       HapticFeedback.lightImpact();
     } else {
       HapticFeedback.selectionClick();
@@ -418,35 +485,22 @@ class _Key extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     Color bg;
     Color fg;
     double fontSize = 20;
 
-    if (colorOverride != null) {
-      bg = colorOverride!;
-      fg = Colors.white;
-      if (isEvaluate) fontSize = 26;
-    } else {
-      switch (kind) {
-        case KeyKind.operand:
-          bg = isDark ? Colors.grey[850]! : Colors.white;
-          fg = isDark ? Colors.white : Colors.black87;
-          break;
-        case KeyKind.operator:
-          bg =
-              isDark
-                  ? scheme.primaryContainer.withValues(alpha: 0.3)
-                  : scheme.primaryContainer.withValues(alpha: 0.1);
-          fg = isDark ? Colors.orange[300]! : kSeedColor;
-          fontSize = 22;
-          break;
-        case KeyKind.action:
-          bg = isDark ? Colors.grey[800]! : Colors.grey[200]!;
-          fg = isDark ? Colors.white70 : Colors.black87;
-          break;
-      }
+    switch (kind) {
+      case KeyKind.operand:
+        bg = scheme.surface;
+        fg = scheme.onSurface;
+      case KeyKind.operator:
+        bg = scheme.surfaceContainerHighest;
+        fg = scheme.onSurface;
+        fontSize = 22;
+      case KeyKind.action:
+        bg = scheme.surfaceContainer;
+        fg = scheme.onSurfaceVariant;
     }
 
     Widget button = Material(
@@ -462,36 +516,49 @@ class _Key extends StatelessWidget {
           decoration: BoxDecoration(
             color: bg,
             borderRadius: BorderRadius.circular(12),
-            boxShadow:
-                isDark
-                    ? []
-                    : [
-                      BoxShadow(
-                        color: Colors.black.withValues(
-                          alpha: isEvaluate ? 0.12 : 0.05,
-                        ),
-                        blurRadius: isEvaluate ? 8 : 4,
-                        offset: const Offset(0, 2),
-                      ),
-                    ],
+            border: Border.all(color: scheme.outlineVariant),
           ),
           child: Stack(
             children: [
               Center(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 4),
-                    child: Text(
-                      label,
-                      semanticsLabel: semanticLabel,
-                      style: TextStyle(
-                        fontSize: fontSize,
-                        fontWeight:
-                            isEvaluate ? FontWeight.w800 : FontWeight.w600,
-                        color: fg,
-                      ),
-                    ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (icon != null)
+                        Icon(icon, size: 22, color: fg)
+                      else
+                        Text(
+                          label,
+                          semanticsLabel: semanticLabel,
+                          style: TextStyle(
+                            fontSize: fontSize,
+                            fontWeight: FontWeight.w600,
+                            color: fg,
+                            fontFamily: 'DejaVuSans',
+                          ),
+                        ),
+                      if (icon != null && label.isNotEmpty) ...[
+                        const SizedBox(height: 2),
+                        Text(label, style: TextStyle(fontSize: 11, color: fg)),
+                      ],
+                      if (secondaryLabel != null) ...[
+                        const SizedBox(height: 2),
+                        Flexible(
+                          child: Text(
+                            secondaryLabel!,
+                            maxLines: 3,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 10.5,
+                              height: 1.1,
+                              color: scheme.onSurfaceVariant,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
                 ),
               ),
@@ -500,19 +567,18 @@ class _Key extends StatelessWidget {
                 Positioned(
                   top: 2,
                   right: 2,
-                  child: Icon(
-                    Icons.diamond,
-                    size: 8,
-                    color:
-                        isDark
-                            ? Colors.purple[300]!.withValues(alpha: 0.7)
-                            : Colors.purple.withValues(alpha: 0.5),
-                  ),
+                  child: Icon(Icons.diamond, size: 8, color: scheme.primary),
                 ),
             ],
           ),
         ),
       ),
+    );
+
+    button = Semantics(
+      button: true,
+      label: semanticLabel ?? label,
+      child: ExcludeSemantics(child: button),
     );
 
     // Wrap with Tooltip for operators that have a name

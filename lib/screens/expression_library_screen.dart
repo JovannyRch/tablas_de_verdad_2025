@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tablas_de_verdad_2025/widget/app_navigation_bar.dart';
 import 'package:flutter/foundation.dart';
 import 'package:provider/provider.dart';
 import 'package:tablas_de_verdad_2025/api/api.dart';
@@ -11,7 +12,6 @@ import 'package:tablas_de_verdad_2025/utils/rewarded_ad_helper.dart';
 import 'package:tablas_de_verdad_2025/utils/show_pro_version_dialog.dart';
 import 'package:tablas_de_verdad_2025/utils/show_snackbar.dart';
 import 'package:tablas_de_verdad_2025/widget/expression_card.dart';
-import 'package:tablas_de_verdad_2025/const/colors.dart';
 
 class ExpressionLibraryScreen extends StatefulWidget {
   const ExpressionLibraryScreen({super.key});
@@ -81,7 +81,11 @@ class _ExpressionLibraryScreenState extends State<ExpressionLibraryScreen> {
       return;
     }
     // Sólo paginamos contra Supabase, desbloqueado, y una vez por llegada.
-    if (!_useSupabase || _isGated || !_hasMore || _isLoadingMore || !_canLoadMore) {
+    if (!_useSupabase ||
+        _isGated ||
+        !_hasMore ||
+        _isLoadingMore ||
+        !_canLoadMore) {
       return;
     }
     _canLoadMore = false; // se rearmará al alejarse del fondo
@@ -228,17 +232,28 @@ class _ExpressionLibraryScreenState extends State<ExpressionLibraryScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor: isDark ? Colors.black : Colors.grey[50],
+      backgroundColor: Theme.of(context).colorScheme.surface,
       appBar: AppBar(
         title: Text(t.expressionLibrary),
         elevation: 0,
         backgroundColor: Colors.transparent,
-        centerTitle: true,
       ),
-      body: Column(
+      bottomNavigationBar:
+          useNavigationRail(context)
+              ? null
+              : const AppNavigationBar(selectedIndex: 1),
+      body: Row(
         children: [
-          _buildHeader(isDark),
-          Expanded(child: _buildExpressionList()),
+          if (useNavigationRail(context))
+            const AppNavigationRail(selectedIndex: 1),
+          Expanded(
+            child: Column(
+              children: [
+                _buildHeader(isDark),
+                Expanded(child: _buildExpressionList()),
+              ],
+            ),
+          ),
         ],
       ),
     );
@@ -298,7 +313,7 @@ class _ExpressionLibraryScreenState extends State<ExpressionLibraryScreen> {
                 const Spacer(),
                 Switch.adaptive(
                   value: _onlyVideos,
-                  activeColor: kSeedColor,
+                  activeThumbColor: Theme.of(context).colorScheme.primary,
                   onChanged: (_) => _onVideosToggled(),
                 ),
               ],
@@ -410,119 +425,44 @@ class _ExpressionLibraryScreenState extends State<ExpressionLibraryScreen> {
 
   Widget _buildUnlockCard() {
     final remainingCount = _filteredExpressions.length - FREE_EXPRESSIONS_LIMIT;
-
-    return Container(
+    final scheme = Theme.of(context).colorScheme;
+    return Card(
       margin: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
-        gradient: const LinearGradient(
-          colors: [Color(0xFF6366F1), Color(0xFF3B82F6)], // Indigo to Blue
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          children: [
+            Icon(Icons.lock_open_outlined, size: 36, color: scheme.primary),
+            const SizedBox(height: 16),
+            Text(
+              t.unlockLibraryTitle,
+              style: Theme.of(
+                context,
+              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              t.expressionsRemaining(remainingCount),
+              style: TextStyle(color: scheme.onSurfaceVariant),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 24),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: _unlockWithAd,
+                icon: const Icon(Icons.play_circle_outline),
+                label: Text(t.watchVideoFree),
+              ),
+            ),
+            TextButton.icon(
+              onPressed: _showProDialog,
+              icon: const Icon(Icons.diamond_outlined),
+              label: Text(t.upgradePro),
+            ),
+          ],
         ),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFF3B82F6).withValues(alpha: 0.3),
-            blurRadius: 20,
-            offset: const Offset(0, 10),
-          ),
-        ],
-      ),
-      child: Stack(
-        children: [
-          // Decorative circles
-          Positioned(
-            right: -20,
-            top: -20,
-            child: CircleAvatar(
-              radius: 60,
-              backgroundColor: Colors.white.withValues(alpha: 0.1),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(32),
-            child: Column(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.2),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(
-                    Icons.rocket_launch,
-                    size: 40,
-                    color: Colors.white,
-                  ),
-                ),
-                const SizedBox(height: 24),
-                Text(
-                  t.unlockLibraryTitle,
-                  style: const TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.w800,
-                    color: Colors.white,
-                    letterSpacing: -0.5,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  t.expressionsRemaining(remainingCount),
-                  style: TextStyle(
-                    fontSize: 15,
-                    color: Colors.white.withValues(alpha: 0.9),
-                    fontWeight: FontWeight.w500,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 32),
-                ElevatedButton(
-                  onPressed: _unlockWithAd,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    foregroundColor: const Color(0xFF3B82F6),
-                    elevation: 0,
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 18,
-                      horizontal: 32,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.play_circle_fill),
-                      const SizedBox(width: 12),
-                      Text(
-                        t.watchVideoFree,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 16),
-                TextButton.icon(
-                  onPressed: _showProDialog,
-                  icon: const Icon(Icons.diamond_outlined, color: Colors.white),
-                  label: Text(
-                    t.upgradePro,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w600,
-                      decoration: TextDecoration.underline,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
       ),
     );
   }

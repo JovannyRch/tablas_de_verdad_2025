@@ -138,6 +138,7 @@ class _ProPaywallSheetState extends State<_ProPaywallSheet> {
   @override
   Widget build(BuildContext context) {
     final price = settings.proPrice;
+    final scheme = Theme.of(context).colorScheme;
 
     return DraggableScrollableSheet(
       initialChildSize: 0.85,
@@ -169,12 +170,7 @@ class _ProPaywallSheetState extends State<_ProPaywallSheet> {
                     height: 180,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      gradient: RadialGradient(
-                        colors: [
-                          const Color(0xFFFFD700).withValues(alpha: 0.12),
-                          Colors.transparent,
-                        ],
-                      ),
+                      color: Colors.transparent,
                     ),
                   ),
                 ),
@@ -186,12 +182,7 @@ class _ProPaywallSheetState extends State<_ProPaywallSheet> {
                     height: 120,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      gradient: RadialGradient(
-                        colors: [
-                          const Color(0xFF8E2DE2).withValues(alpha: 0.08),
-                          Colors.transparent,
-                        ],
-                      ),
+                      color: Colors.transparent,
                     ),
                   ),
                 ),
@@ -218,16 +209,10 @@ class _ProPaywallSheetState extends State<_ProPaywallSheet> {
                         height: 88,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          gradient: const LinearGradient(
-                            colors: [Color(0xFF8E2DE2), Color(0xFF4A00E0)],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          ),
+                          color: scheme.primary,
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(
-                                0xFF4A00E0,
-                              ).withValues(alpha: 0.3),
+                              color: scheme.primary.withValues(alpha: 0.18),
                               blurRadius: 20,
                               offset: const Offset(0, 8),
                             ),
@@ -393,14 +378,10 @@ class _ProPaywallSheetState extends State<_ProPaywallSheet> {
                         child: Container(
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(16),
-                            gradient: const LinearGradient(
-                              colors: [Color(0xFF8E2DE2), Color(0xFF4A00E0)],
-                            ),
+                            color: scheme.primary,
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(
-                                  0xFF4A00E0,
-                                ).withValues(alpha: 0.3),
+                                color: scheme.primary.withValues(alpha: 0.18),
                                 blurRadius: 12,
                                 offset: const Offset(0, 4),
                               ),

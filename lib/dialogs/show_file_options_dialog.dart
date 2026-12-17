@@ -10,6 +10,7 @@ Future<void> showFileOptionsDialog(
 ) {
   final fileName = filePath.split('/').last;
   final isDark = Theme.of(context).brightness == Brightness.dark;
+  final scheme = Theme.of(context).colorScheme;
 
   return showDialog<void>(
     context: context,
@@ -21,18 +22,12 @@ Future<void> showFileOptionsDialog(
           child: Container(
             constraints: const BoxConstraints(maxWidth: 400),
             decoration: BoxDecoration(
-              color: isDark ? const Color(0xFF1E1E1E) : Colors.white,
-              borderRadius: BorderRadius.circular(28),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.2),
-                  blurRadius: 20,
-                  offset: const Offset(0, 10),
-                ),
-              ],
+              color: scheme.surface,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: scheme.outlineVariant),
             ),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(28),
+              borderRadius: BorderRadius.circular(16),
               child: Stack(
                 children: [
                   // Accent Gradient top right
@@ -44,12 +39,7 @@ Future<void> showFileOptionsDialog(
                       height: 150,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        gradient: LinearGradient(
-                          colors: [
-                            Colors.blueAccent.withValues(alpha: 0.15),
-                            Colors.cyan.withValues(alpha: 0.05),
-                          ],
-                        ),
+                        color: Colors.transparent,
                       ),
                     ),
                   ),
@@ -63,25 +53,12 @@ Future<void> showFileOptionsDialog(
                           width: 84,
                           height: 84,
                           decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            gradient: const LinearGradient(
-                              colors: [Color(0xFF2196F3), Color(0xFF00BCD4)],
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: const Color(
-                                  0xFF00BCD4,
-                                ).withValues(alpha: 0.3),
-                                blurRadius: 15,
-                                offset: const Offset(0, 5),
-                              ),
-                            ],
+                            borderRadius: BorderRadius.circular(16),
+                            color: scheme.surfaceContainer,
                           ),
-                          child: const Icon(
+                          child: Icon(
                             Icons.insert_drive_file_rounded,
-                            color: Colors.white,
+                            color: scheme.primary,
                             size: 42,
                           ),
                         ),
@@ -93,7 +70,7 @@ Future<void> showFileOptionsDialog(
                             fontSize: 24,
                             fontWeight: FontWeight.w900,
                             letterSpacing: -0.5,
-                            color: isDark ? Colors.white : Colors.black87,
+                            color: scheme.onSurface,
                           ),
                           textAlign: TextAlign.center,
                         ),
@@ -102,7 +79,7 @@ Future<void> showFileOptionsDialog(
                           fileName,
                           style: TextStyle(
                             fontSize: 14,
-                            color: isDark ? Colors.white54 : Colors.black54,
+                            color: scheme.onSurfaceVariant,
                           ),
                           textAlign: TextAlign.center,
                           maxLines: 1,

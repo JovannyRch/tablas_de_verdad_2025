@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:tablas_de_verdad_2025/l10n/app_localizations.dart';
-import 'package:tablas_de_verdad_2025/const/colors.dart';
 import 'package:tablas_de_verdad_2025/const/const.dart';
 import 'package:tablas_de_verdad_2025/const/routes.dart';
 import 'package:tablas_de_verdad_2025/dialogs/history_dialog.dart';
@@ -35,10 +34,10 @@ class AppDrawer extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
     final settings = context.watch<Settings>();
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final scheme = Theme.of(context).colorScheme;
 
     return Drawer(
-      backgroundColor: isDark ? const Color(0xFF0F172A) : Colors.white,
+      backgroundColor: scheme.surface,
       child: Column(
         children: [
           // -- CUSTOM HEADER --
@@ -199,15 +198,13 @@ class AppDrawer extends StatelessWidget {
   }
 
   Widget _buildHeader(BuildContext context, AppLocalizations t) {
+    final scheme = Theme.of(context).colorScheme;
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(24, 60, 24, 32),
+      padding: const EdgeInsets.fromLTRB(24, 56, 24, 24),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [kSeedColor, kSeedColor.withValues(alpha: 0.8)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        color: scheme.surfaceContainerLow,
+        border: Border(bottom: BorderSide(color: scheme.outlineVariant)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -217,14 +214,10 @@ class AppDrawer extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.2),
+                  color: scheme.primary,
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Icon(
-                  Icons.functions,
-                  color: Colors.white,
-                  size: 28,
-                ),
+                child: Icon(Icons.functions, color: scheme.onPrimary, size: 28),
               ),
               const SizedBox(width: 16),
               if (isPro)
@@ -234,20 +227,13 @@ class AppDrawer extends StatelessWidget {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.amber,
+                    color: scheme.primary,
                     borderRadius: BorderRadius.circular(6),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.1),
-                        blurRadius: 4,
-                        offset: const Offset(0, 2),
-                      ),
-                    ],
                   ),
-                  child: const Text(
+                  child: Text(
                     'PRO',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: scheme.onPrimary,
                       fontSize: 10,
                       fontWeight: FontWeight.w900,
                     ),
@@ -255,13 +241,13 @@ class AppDrawer extends StatelessWidget {
                 ),
             ],
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
           Text(
             t.appName,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.w800,
-              color: Colors.white,
+              color: scheme.onSurface,
               letterSpacing: -0.5,
             ),
           ),
@@ -274,7 +260,7 @@ class AppDrawer extends StatelessWidget {
                 version,
                 style: TextStyle(
                   fontSize: 12,
-                  color: Colors.white.withValues(alpha: 0.6),
+                  color: scheme.onSurfaceVariant,
                   fontWeight: FontWeight.w500,
                 ),
               );
@@ -290,22 +276,12 @@ class AppDrawer extends StatelessWidget {
     AppLocalizations t,
     Settings settings,
   ) {
+    final scheme = Theme.of(context).colorScheme;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        gradient: const LinearGradient(
-          colors: [Color(0xFFFACC15), Color(0xFFEAB308)], // Yellow-400 to 600
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.amber.withValues(alpha: 0.3),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        color: scheme.primary,
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Material(
         color: Colors.transparent,
@@ -314,16 +290,12 @@ class AppDrawer extends StatelessWidget {
             Navigator.pop(context);
             onUpgrade();
           },
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(12),
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Row(
               children: [
-                const Icon(
-                  Icons.diamond_rounded,
-                  color: Colors.white,
-                  size: 32,
-                ),
+                Icon(Icons.diamond_rounded, color: scheme.onPrimary, size: 32),
                 const SizedBox(width: 16),
                 Expanded(
                   child: Column(
@@ -331,8 +303,8 @@ class AppDrawer extends StatelessWidget {
                     children: [
                       Text(
                         t.upgradePro,
-                        style: const TextStyle(
-                          color: Colors.white,
+                        style: TextStyle(
+                          color: scheme.onPrimary,
                           fontWeight: FontWeight.w800,
                           fontSize: 16,
                         ),
@@ -340,7 +312,7 @@ class AppDrawer extends StatelessWidget {
                       Text(
                         t.fullFeatureAccess,
                         style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.9),
+                          color: scheme.onPrimary.withValues(alpha: 0.8),
                           fontSize: 11,
                           fontWeight: FontWeight.w500,
                         ),
@@ -348,9 +320,9 @@ class AppDrawer extends StatelessWidget {
                     ],
                   ),
                 ),
-                const Icon(
+                Icon(
                   Icons.arrow_forward_ios_rounded,
-                  color: Colors.white,
+                  color: scheme.onPrimary,
                   size: 14,
                 ),
               ],

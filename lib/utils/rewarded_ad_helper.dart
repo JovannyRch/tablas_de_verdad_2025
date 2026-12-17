@@ -22,7 +22,7 @@ class RewardedAdHelper {
           : "ca-app-pub-4665787383933447/5065343899"; // Tu ID de producción (Rewarded Interstitial)
 
   RewardedAdHelper() {
-    loadRewardedAd();
+    if (Platform.isAndroid || Platform.isIOS) loadRewardedAd();
   }
 
   /// Carga el rewarded interstitial ad

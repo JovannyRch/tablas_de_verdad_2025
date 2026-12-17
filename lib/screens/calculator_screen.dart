@@ -1,6 +1,13 @@
+// THESIS: A compact guided instrument makes formal notation approachable; it refuses the dense scientific-calculator wall.
+// OWN-WORLD: White/near-black Material surfaces, fine neutral outlines, 8–12dp corners, Noto Sans roles, and one accessible user-selected accent.
+// STORY: Start from a real example, understand validity, edit with grouped controls, calculate, then carry the same expression into an explained result.
+// FIRST VIEWPORT: Compact app bar, recent expressions, large editor, Basic/Advanced control, unified keypad sheet, full-width Calculate action, stable ad slot, and four-destination navigation.
+// FORM: Guided workbench structure, grounded candidate 6, seed d7d1ab7b; approved comp .impeccable/mocks/calculator-c-compact-instrument.png.
+// FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:tablas_de_verdad_2025/const/calculator.dart';
+import 'package:tablas_de_verdad_2025/const/routes.dart';
 import 'package:tablas_de_verdad_2025/db/database.dart';
 import 'package:tablas_de_verdad_2025/model/settings_model.dart';
 import 'package:tablas_de_verdad_2025/screens/ad_mob_service.dart';
@@ -12,6 +19,7 @@ import 'package:tablas_de_verdad_2025/utils/utils.dart';
 import 'package:tablas_de_verdad_2025/sheets/discord_promo_sheet.dart';
 import 'package:tablas_de_verdad_2025/utils/analytics.dart';
 import 'package:tablas_de_verdad_2025/widget/banner_ad_widget.dart';
+import 'package:tablas_de_verdad_2025/widget/app_navigation_bar.dart';
 
 import 'package:tablas_de_verdad_2025/widget/drawer.dart';
 import 'package:tablas_de_verdad_2025/widget/keypad.dart';
@@ -42,9 +50,11 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
   late RewardedAdHelper rewardedAdHelper;
   ValidationResult _validation = const ValidationResult(ValidationStatus.empty);
   bool _localizationReady = false;
+  List<String> _recentExpressions = const [];
 
   @override
   void initState() {
+    super.initState();
     setRandomExpression();
     ads = Ads(AdmobService.getVideoId());
     rewardedAdHelper = RewardedAdHelper();
@@ -55,15 +65,25 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     }
 
     _controller.addListener(_onExpressionChanged);
+    _loadRecentExpressions();
+  }
 
-    super.initState();
+  Future<void> _loadRecentExpressions() async {
+    try {
+      final history = await getHistory();
+      if (mounted) {
+        setState(() => _recentExpressions = history.take(4).toList());
+      }
+    } catch (error) {
+      debugPrint('Recent expressions unavailable: $error');
+    }
   }
 
   @override
   void dispose() {
     _controller.removeListener(_onExpressionChanged);
     rewardedAdHelper.dispose();
-    ads.interstitialAd!.dispose();
+    ads.dispose();
     _controller.dispose();
     super.dispose();
   }
@@ -115,7 +135,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
   Widget build(BuildContext context) {
     _localization = AppLocalizations.of(context)!;
     _settings = context.watch<Settings>();
-    final isDark = _settings.isDarkMode(context);
+    final scheme = Theme.of(context).colorScheme;
 
     // First build: enable validation and run initial check
     if (!_localizationReady) {
@@ -134,25 +154,6 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
             tooltip: _localization.shareExpression,
             onPressed: _shareExpression,
           ),
-          IconButton(
-            icon: Icon(
-              _settings.keypadMode == KeypadMode.simple
-                  ? Icons.keyboard
-                  : Icons.grid_view,
-            ),
-            tooltip:
-                _settings.keypadMode == KeypadMode.simple
-                    ? _localization.advanced_mode
-                    : _localization.simple_mode,
-            onPressed: () {
-              _settings.update(
-                keypadMode:
-                    _settings.keypadMode == KeypadMode.simple
-                        ? KeypadMode.advanced
-                        : KeypadMode.simple,
-              );
-            },
-          ),
           if (!_settings.isProVersion)
             ProIconButton(
               onPressed: () {
@@ -161,6 +162,10 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
             ),
         ],
       ),
+      bottomNavigationBar:
+          useNavigationRail(context)
+              ? null
+              : const AppNavigationBar(selectedIndex: 0),
       drawer: AppDrawer(
         isPro: _settings.isProVersion,
         onUpgrade: () async {
@@ -172,113 +177,229 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
         },
       ),
       body: SafeArea(
-        child: Column(
+        top: false,
+        child: Row(
           children: [
-            Container(
-              margin: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: isDark ? Colors.grey[900] : Colors.grey[100],
-                borderRadius: BorderRadius.circular(12),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.05),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  TextField(
-                    controller: _controller,
-                    focusNode: _focusNode,
-                    keyboardType: TextInputType.none,
-                    showCursor: true,
-                    readOnly: false,
-                    autocorrect: false,
-                    textAlign: TextAlign.right,
-                    decoration: InputDecoration(
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 24,
+            if (useNavigationRail(context))
+              const AppNavigationRail(selectedIndex: 0),
+            Expanded(
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 760),
+                  child: Column(
+                    children: [
+                      _buildRecentExpressions(scheme),
+                      _buildExpressionEditor(scheme),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                        child: SegmentedButton<KeypadMode>(
+                          showSelectedIcon: false,
+                          segments: [
+                            ButtonSegment(
+                              value: KeypadMode.simple,
+                              label: Text(_localization.simple_mode),
+                            ),
+                            ButtonSegment(
+                              value: KeypadMode.advanced,
+                              label: Text(_localization.advanced_mode),
+                            ),
+                          ],
+                          selected: {_settings.keypadMode},
+                          onSelectionChanged:
+                              (value) =>
+                                  _settings.update(keypadMode: value.first),
+                        ),
                       ),
-                      border: InputBorder.none,
-                      hintText: _localization.emptyExpression,
-                      hintStyle: TextStyle(
-                        color: isDark ? Colors.white30 : Colors.black26,
-                      ),
-                    ),
-                    style: TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.w500,
-                      color: isDark ? Colors.white : Colors.black87,
-                      fontFamily: 'Courier',
-                    ),
-                  ),
-                  // Real-time validation indicator
-                  if (!_validation.isEmpty)
-                    Padding(
-                      padding: const EdgeInsets.only(
-                        left: 20,
-                        right: 20,
-                        bottom: 10,
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(
-                            _validation.isValid
-                                ? Icons.check_circle_rounded
-                                : _validation.isIncomplete
-                                ? Icons.info_outline_rounded
-                                : Icons.error_outline_rounded,
-                            size: 14,
-                            color:
-                                _validation.isValid
-                                    ? const Color(0xFF4CAF50)
-                                    : _validation.isIncomplete
-                                    ? (isDark ? Colors.white38 : Colors.black38)
-                                    : const Color(0xFFE53935),
-                          ),
-                          const SizedBox(width: 6),
-                          Expanded(
-                            child: Text(
-                              _validation.hint ?? '',
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w500,
-                                color:
-                                    _validation.isValid
-                                        ? const Color(0xFF4CAF50)
-                                        : _validation.isIncomplete
-                                        ? (isDark
-                                            ? Colors.white38
-                                            : Colors.black38)
-                                        : const Color(0xFFE53935),
-                              ),
+                      Expanded(
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: scheme.surfaceContainerLow,
+                            border: Border(
+                              top: BorderSide(color: scheme.outlineVariant),
+                            ),
+                            borderRadius: const BorderRadius.vertical(
+                              top: Radius.circular(16),
                             ),
                           ),
-                        ],
+                          child: TruthKeypad(
+                            onTap: _insert,
+                            onBackspace: _backspace,
+                            onClear: () => _controller.clear(),
+                            onToggleAa: _toggleCase,
+                            onEvaluate: _evaluate,
+                            calculatorCase: _case,
+                          ),
+                        ),
+                      ),
+                      Container(
+                        height: 50,
+                        margin: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+                        decoration: BoxDecoration(
+                          color: scheme.surface,
+                          border: Border.all(color: scheme.outlineVariant),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child:
+                            _settings.isProVersion
+                                ? null
+                                : Center(child: BannerAdWidget()),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildRecentExpressions(ColorScheme scheme) {
+    final expressions =
+        <String>[
+          _controller.text,
+          ..._recentExpressions.where((item) => item != _controller.text),
+        ].where((item) => item.isNotEmpty).take(4).toList();
+    return SizedBox(
+      height: 76,
+      child: ListView.separated(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+        scrollDirection: Axis.horizontal,
+        itemCount: expressions.length + 2,
+        separatorBuilder: (_, _) => const SizedBox(width: 8),
+        itemBuilder: (context, index) {
+          if (index == expressions.length + 1) {
+            return IconButton.outlined(
+              tooltip: _localization.expressionLibrary,
+              onPressed: () => Navigator.pushNamed(context, Routes.library),
+              icon: const Icon(Icons.chevron_right_rounded),
+            );
+          }
+          if (index == expressions.length) {
+            return SizedBox(
+              width: 180,
+              child: OutlinedButton.icon(
+                onPressed: () => Navigator.pushNamed(context, Routes.library),
+                icon: const Icon(Icons.history_rounded),
+                label: Text(
+                  _localization.expressionLibrary,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            );
+          }
+          final expression = expressions[index];
+          final selected = expression == _controller.text;
+          return SizedBox(
+            width: 150,
+            child: Material(
+              color:
+                  selected ? scheme.primaryContainer : scheme.surfaceContainer,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+                side: BorderSide(
+                  color: selected ? scheme.primary : scheme.outlineVariant,
+                ),
+              ),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(10),
+                onTap: () => setExpression(expression),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: Row(
+                    children: [
+                      Icon(
+                        selected
+                            ? Icons.check_circle_rounded
+                            : Icons.history_rounded,
+                        size: 20,
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          expression,
+                          maxLines: 1,
+                          style: const TextStyle(
+                            fontFamily: 'DejaVuSans',
+                            fontSize: 17,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildExpressionEditor(ColorScheme scheme) {
+    final statusColor =
+        _validation.isValid
+            ? const Color(0xFF15803D)
+            : _validation.isIncomplete
+            ? scheme.onSurfaceVariant
+            : scheme.error;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TextField(
+            controller: _controller,
+            focusNode: _focusNode,
+            keyboardType: TextInputType.none,
+            showCursor: true,
+            autocorrect: false,
+            decoration: InputDecoration(
+              hintText: _localization.emptyExpression,
+              fillColor: Colors.transparent,
+              contentPadding: const EdgeInsets.symmetric(vertical: 12),
+              border: InputBorder.none,
+              enabledBorder: InputBorder.none,
+              focusedBorder: InputBorder.none,
+            ),
+            style: TextStyle(
+              fontSize: 42,
+              height: 1.15,
+              fontWeight: FontWeight.w500,
+              color: scheme.onSurface,
+              fontFamily: 'DejaVuSans',
+            ),
+          ),
+          if (!_validation.isEmpty)
+            Semantics(
+              liveRegion: true,
+              child: Row(
+                children: [
+                  Icon(
+                    _validation.isValid
+                        ? Icons.check_circle_outline_rounded
+                        : _validation.isIncomplete
+                        ? Icons.info_outline_rounded
+                        : Icons.error_outline_rounded,
+                    size: 18,
+                    color: statusColor,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      _validation.hint ?? '',
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: statusColor,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
+                  ),
                 ],
               ),
             ),
-            // Keypad
-            Expanded(
-              child: TruthKeypad(
-                onTap: _insert,
-                onBackspace: _backspace,
-                onClear: () => _controller.clear(),
-                onToggleAa: _toggleCase,
-                onEvaluate: _evaluate,
-                calculatorCase: _case,
-              ),
-            ),
-            _settings.isProVersion ? const SizedBox() : BannerAdWidget(),
-          ],
-        ),
+        ],
       ),
     );
   }
@@ -375,6 +496,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     List<String> history = await getHistory();
     if (!history.contains(expression)) {
       await saveExpression(expression);
+      _loadRecentExpressions();
     }
 
     await _settings.incrementOperationsCount();
@@ -410,17 +532,16 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
   }
 
   Future<bool> _showPremiumOperatorDialog() async {
-    final isDark = _settings.isDarkMode(context);
+    final scheme = Theme.of(context).colorScheme;
     final remaining = _settings.remainingFreePremiumUses;
 
     return await showDialog<bool>(
           context: context,
           builder:
               (ctx) => Dialog(
-                backgroundColor:
-                    isDark ? const Color(0xFF1E1E2E) : Colors.white,
+                backgroundColor: scheme.surface,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(24),
+                  borderRadius: BorderRadius.circular(16),
                 ),
                 insetPadding: const EdgeInsets.symmetric(horizontal: 28),
                 child: Padding(
@@ -433,12 +554,12 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                         width: 64,
                         height: 64,
                         decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: const Color(0xFF4A00E0).withValues(alpha: 0.1),
+                          borderRadius: BorderRadius.circular(16),
+                          color: scheme.surfaceContainer,
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.lock_outline_rounded,
-                          color: Color(0xFF4A00E0),
+                          color: scheme.primary,
                           size: 32,
                         ),
                       ),
@@ -449,7 +570,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
-                          color: isDark ? Colors.white : Colors.black87,
+                          color: scheme.onSurface,
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -459,7 +580,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 14,
-                          color: isDark ? Colors.white54 : Colors.black54,
+                          color: scheme.onSurfaceVariant,
                           height: 1.4,
                         ),
                       ),
@@ -472,17 +593,15 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                             vertical: 6,
                           ),
                           decoration: BoxDecoration(
-                            color: const Color(
-                              0xFF4CAF50,
-                            ).withValues(alpha: 0.1),
+                            color: scheme.primaryContainer,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
                             _localization.expressionsRemaining(remaining),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
-                              color: Color(0xFF4CAF50),
+                              color: scheme.onPrimaryContainer,
                             ),
                           ),
                         ),
@@ -510,16 +629,6 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                           },
                           icon: const Icon(Icons.play_circle_outline_rounded),
                           label: Text(_localization.watchVideoFree),
-                          style: OutlinedButton.styleFrom(
-                            foregroundColor:
-                                isDark ? Colors.white70 : Colors.black87,
-                            side: BorderSide(
-                              color: isDark ? Colors.white24 : Colors.black12,
-                            ),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(14),
-                            ),
-                          ),
                         ),
                       ),
                       const SizedBox(height: 10),
@@ -527,36 +636,20 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                       SizedBox(
                         width: double.infinity,
                         height: 48,
-                        child: Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(14),
-                            gradient: const LinearGradient(
-                              colors: [Color(0xFF8E2DE2), Color(0xFF4A00E0)],
-                            ),
-                          ),
-                          child: ElevatedButton.icon(
-                            onPressed: () {
-                              Navigator.pop(ctx, false);
-                              showProVersionDialog(
-                                context,
-                                _settings,
-                                _localization,
-                              );
-                            },
-                            icon: const Icon(Icons.diamond_rounded, size: 18),
-                            label: Text(
-                              _settings.proPrice != null
-                                  ? '${_localization.upgradePro} · ${_settings.proPrice}'
-                                  : _localization.upgradePro,
-                            ),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.transparent,
-                              foregroundColor: Colors.white,
-                              shadowColor: Colors.transparent,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                            ),
+                        child: FilledButton.icon(
+                          onPressed: () {
+                            Navigator.pop(ctx, false);
+                            showProVersionDialog(
+                              context,
+                              _settings,
+                              _localization,
+                            );
+                          },
+                          icon: const Icon(Icons.diamond_rounded, size: 18),
+                          label: Text(
+                            _settings.proPrice != null
+                                ? '${_localization.upgradePro} · ${_settings.proPrice}'
+                                : _localization.upgradePro,
                           ),
                         ),
                       ),
@@ -564,10 +657,6 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                       // Cancel
                       TextButton(
                         onPressed: () => Navigator.pop(ctx, false),
-                        style: TextButton.styleFrom(
-                          foregroundColor:
-                              isDark ? Colors.white38 : Colors.black26,
-                        ),
                         child: Text(_localization.cancel),
                       ),
                     ],

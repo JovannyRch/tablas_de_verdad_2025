@@ -172,8 +172,8 @@ class _TruthTableAppState extends State<TruthTableApp> {
         Locale('ja'),
       ],
       localizationsDelegates: AppLocalizations.localizationsDelegates,
-      theme: lightTheme,
-      darkTheme: darkTheme,
+      theme: buildLightTheme(settings.accentColor),
+      darkTheme: buildDarkTheme(settings.accentColor),
       themeMode: settings.themeMode,
       title: t?.appName ?? APP_NAME,
 
@@ -192,8 +192,7 @@ class _TruthTableAppState extends State<TruthTableApp> {
         Routes.library: (context) => const ExpressionLibraryScreen(),
         Routes.practice: (context) => const PracticeModeScreen(),
         Routes.equivalence: (context) => const EquivalenceScreen(),
-        Routes.tableToExpression:
-            (context) => const TableToExpressionScreen(),
+        Routes.tableToExpression: (context) => const TableToExpressionScreen(),
         Routes.argumentValidator: (context) => const ArgumentValidatorScreen(),
         Routes.numberSystems: (context) => const NumberSystemsScreen(),
         Routes.privacy: (context) => PrivacyPolicyScreen(),

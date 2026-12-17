@@ -24,7 +24,7 @@ class KeypadInput {
       sel = TextSelection.collapsed(offset: text.length);
     }
 
-    if (rawPiece == '(' && sel.start != sel.end) {
+    if ((rawPiece == '(' || rawPiece == '()') && sel.start != sel.end) {
       final selected = text.substring(sel.start, sel.end);
       final newText = text.replaceRange(sel.start, sel.end, '($selected)');
       return TextEditingValue(
@@ -32,6 +32,14 @@ class KeypadInput {
         selection: TextSelection.collapsed(
           offset: sel.start + selected.length + 2,
         ),
+      );
+    }
+
+    if (rawPiece == '()') {
+      final newText = text.replaceRange(sel.start, sel.end, '()');
+      return TextEditingValue(
+        text: newText,
+        selection: TextSelection.collapsed(offset: sel.start + 1),
       );
     }
 

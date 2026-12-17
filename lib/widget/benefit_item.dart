@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:tablas_de_verdad_2025/const/colors.dart';
 
 class BenefitItem extends StatelessWidget {
   final IconData icon;
@@ -18,7 +17,10 @@ class BenefitItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = highlight ? kSeedColor : const Color(0xFFD4AF37);
+    final accent =
+        highlight
+            ? Theme.of(context).colorScheme.primary
+            : const Color(0xFFD4AF37);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
