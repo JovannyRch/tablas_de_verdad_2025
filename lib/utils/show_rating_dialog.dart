@@ -11,7 +11,6 @@ Future<void> showRatingDialog(BuildContext context) async {
   if (!context.mounted) return;
 
   final t = AppLocalizations.of(context)!;
-  final isDark = Theme.of(context).brightness == Brightness.dark;
   final scheme = Theme.of(context).colorScheme;
 
   await showDialog(
@@ -72,7 +71,7 @@ Future<void> showRatingDialog(BuildContext context) async {
                             fontSize: 24,
                             fontWeight: FontWeight.w900,
                             letterSpacing: -0.5,
-                            color: isDark ? Colors.white : Colors.black87,
+                            color: Theme.of(context).colorScheme.onSurface,
                           ),
                           textAlign: TextAlign.center,
                         ),
@@ -82,7 +81,8 @@ Future<void> showRatingDialog(BuildContext context) async {
                           t.ratingDialogMessage,
                           style: TextStyle(
                             fontSize: 16,
-                            color: isDark ? Colors.white70 : Colors.black54,
+                            color:
+                                Theme.of(context).colorScheme.onSurfaceVariant,
                             height: 1.4,
                           ),
                           textAlign: TextAlign.center,
@@ -93,9 +93,9 @@ Future<void> showRatingDialog(BuildContext context) async {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: List.generate(
                             5,
-                            (index) => const Icon(
+                            (index) => Icon(
                               Icons.star_rounded,
-                              color: Color(0xFFFFD700),
+                              color: Theme.of(context).colorScheme.primary,
                               size: 32,
                             ),
                           ),
@@ -132,9 +132,12 @@ Future<void> showRatingDialog(BuildContext context) async {
                                       ScaffoldMessenger.of(
                                         context,
                                       ).showSnackBar(
-                                        const SnackBar(
+                                        SnackBar(
                                           content: Text('Error opening store'),
-                                          backgroundColor: Colors.red,
+                                          backgroundColor:
+                                              Theme.of(
+                                                context,
+                                              ).colorScheme.error,
                                         ),
                                       );
                                     }
@@ -174,9 +177,9 @@ Future<void> showRatingDialog(BuildContext context) async {
                                     },
                                     style: TextButton.styleFrom(
                                       foregroundColor:
-                                          isDark
-                                              ? Colors.white60
-                                              : Colors.black54,
+                                          Theme.of(
+                                            context,
+                                          ).colorScheme.onSurfaceVariant,
                                     ),
                                     child: Text(t.ratingLater),
                                   ),
@@ -191,9 +194,9 @@ Future<void> showRatingDialog(BuildContext context) async {
                                     },
                                     style: TextButton.styleFrom(
                                       foregroundColor:
-                                          isDark
-                                              ? Colors.white38
-                                              : Colors.black38,
+                                          Theme.of(
+                                            context,
+                                          ).colorScheme.onSurfaceVariant,
                                     ),
                                     child: Text(t.ratingNoThanks),
                                   ),

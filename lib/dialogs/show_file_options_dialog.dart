@@ -9,7 +9,6 @@ Future<void> showFileOptionsDialog(
   AppLocalizations t,
 ) {
   final fileName = filePath.split('/').last;
-  final isDark = Theme.of(context).brightness == Brightness.dark;
   final scheme = Theme.of(context).colorScheme;
 
   return showDialog<void>(
@@ -90,18 +89,17 @@ Future<void> showFileOptionsDialog(
                         _FileOptionItem(
                           icon: Icons.open_in_new_rounded,
                           title: t.openFile,
-                          color: const Color(0xFF4CAF50),
+                          color: Theme.of(context).colorScheme.primary,
                           onTap: () {
                             Navigator.of(dialogContext).pop();
                             OpenFile.open(filePath);
                           },
-                          isDark: isDark,
                         ),
                         const SizedBox(height: 12),
                         _FileOptionItem(
                           icon: Icons.share_rounded,
                           title: t.shareFile,
-                          color: const Color(0xFF2196F3),
+                          color: Theme.of(context).colorScheme.primary,
                           onTap: () {
                             Navigator.of(dialogContext).pop();
                             SharePlus.instance.share(
@@ -111,7 +109,6 @@ Future<void> showFileOptionsDialog(
                               ),
                             );
                           },
-                          isDark: isDark,
                         ),
                         const SizedBox(height: 24),
                         // Cancel Button
@@ -123,7 +120,7 @@ Future<void> showFileOptionsDialog(
                               vertical: 12,
                             ),
                             foregroundColor:
-                                isDark ? Colors.white38 : Colors.black38,
+                                Theme.of(context).colorScheme.onSurfaceVariant,
                           ),
                           child: Text(
                             t.cancel,
@@ -146,14 +143,12 @@ class _FileOptionItem extends StatelessWidget {
   final String title;
   final Color color;
   final VoidCallback onTap;
-  final bool isDark;
 
   const _FileOptionItem({
     required this.icon,
     required this.title,
     required this.color,
     required this.onTap,
-    required this.isDark,
   });
 
   @override
@@ -164,14 +159,10 @@ class _FileOptionItem extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color:
-              isDark
-                  ? Colors.white.withValues(alpha: 0.05)
-                  : const Color(0xFFF8F9FA),
+          color: Theme.of(context).colorScheme.surfaceContainerLow,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color:
-                isDark ? Colors.white.withValues(alpha: 0.1) : Colors.black12,
+            color: Theme.of(context).colorScheme.outlineVariant,
           ),
         ),
         child: Row(
@@ -191,13 +182,13 @@ class _FileOptionItem extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
-                  color: isDark ? Colors.white : Colors.black87,
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
             ),
             Icon(
               Icons.chevron_right_rounded,
-              color: isDark ? Colors.white24 : Colors.black26,
+              color: Theme.of(context).colorScheme.outline,
             ),
           ],
         ),

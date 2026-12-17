@@ -20,7 +20,7 @@ class BenefitItem extends StatelessWidget {
     final accent =
         highlight
             ? Theme.of(context).colorScheme.primary
-            : const Color(0xFFD4AF37);
+            : Theme.of(context).colorScheme.onSurfaceVariant;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(

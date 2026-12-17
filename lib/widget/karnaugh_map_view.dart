@@ -63,7 +63,7 @@ class KarnaughMapView extends StatelessWidget {
         final headerStyle = TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.w700,
-          color: isDark ? Colors.white54 : Colors.black45,
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
         );
 
         return Center(
@@ -165,8 +165,8 @@ class _KarnaughCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final borderColor = isDark ? Colors.white12 : Colors.black12;
-    final baseColor = isDark ? Colors.white : Colors.black87;
+    final borderColor = Theme.of(context).colorScheme.outlineVariant;
+    final baseColor = Theme.of(context).colorScheme.onSurface;
 
     return Container(
       decoration: BoxDecoration(
@@ -185,7 +185,7 @@ class _KarnaughCell extends StatelessWidget {
               '$minterm',
               style: TextStyle(
                 fontSize: 9,
-                color: isDark ? Colors.white24 : Colors.black26,
+                color: Theme.of(context).colorScheme.outline,
               ),
             ),
           ),

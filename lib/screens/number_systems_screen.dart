@@ -149,11 +149,7 @@ class _ConvertTabState extends State<_ConvertTab>
         if (value != null) ...[
           const SizedBox(height: 20),
           for (final base in NumberBase.values)
-            _ValueRow(
-              base: base,
-              value: value,
-              highlighted: base == _base,
-            ),
+            _ValueRow(base: base, value: value, highlighted: base == _base),
           _ShareValues(
             title: '${_base.format(value)} (${_base.short})',
             value: value,
@@ -417,8 +413,7 @@ class _ValueRow extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.fromLTRB(14, 6, 4, 6),
       decoration: BoxDecoration(
-        color:
-            highlighted ? cs.primaryContainer : cs.surfaceContainerHighest,
+        color: highlighted ? cs.primaryContainer : cs.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
@@ -431,9 +426,7 @@ class _ValueRow extends StatelessWidget {
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
                 color:
-                    highlighted
-                        ? cs.onPrimaryContainer
-                        : cs.onSurfaceVariant,
+                    highlighted ? cs.onPrimaryContainer : cs.onSurfaceVariant,
               ),
             ),
           ),

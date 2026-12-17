@@ -126,7 +126,6 @@ class _QuizScreenState extends State<QuizScreen>
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     if (_quizFinished) {
       final pct = _score / _questions.length;
@@ -135,7 +134,6 @@ class _QuizScreenState extends State<QuizScreen>
         score: _score,
         total: _questions.length,
         bestStreak: _bestStreak,
-        isDark: isDark,
         t: t,
         showProHint: pct < 0.7 && !settings.isProVersion,
         onRetry: () {
@@ -293,7 +291,6 @@ class _QuizScreenState extends State<QuizScreen>
                       selectedAnswer: _selectedAnswer,
                       correctAnswer: correct,
                       answered: _answered,
-                      isDark: isDark,
                       onTap: () => _onAnswer(1),
                     ),
                     const SizedBox(height: 10),
@@ -304,7 +301,6 @@ class _QuizScreenState extends State<QuizScreen>
                       selectedAnswer: _selectedAnswer,
                       correctAnswer: correct,
                       answered: _answered,
-                      isDark: isDark,
                       onTap: () => _onAnswer(0),
                     ),
                     const SizedBox(height: 10),
@@ -315,7 +311,6 @@ class _QuizScreenState extends State<QuizScreen>
                       selectedAnswer: _selectedAnswer,
                       correctAnswer: correct,
                       answered: _answered,
-                      isDark: isDark,
                       onTap: () => _onAnswer(2),
                     ),
 
@@ -324,7 +319,6 @@ class _QuizScreenState extends State<QuizScreen>
                       const SizedBox(height: 24),
                       _FeedbackBanner(
                         isCorrect: _selectedAnswer == correct,
-                        isDark: isDark,
                         t: t,
                       ),
                       const SizedBox(height: 20),
@@ -375,7 +369,6 @@ class _AnswerButton extends StatelessWidget {
   final int? selectedAnswer;
   final int correctAnswer;
   final bool answered;
-  final bool isDark;
   final VoidCallback onTap;
 
   const _AnswerButton({
@@ -385,7 +378,6 @@ class _AnswerButton extends StatelessWidget {
     required this.selectedAnswer,
     required this.correctAnswer,
     required this.answered,
-    required this.isDark,
     required this.onTap,
   });
 
@@ -468,14 +460,9 @@ class _AnswerButton extends StatelessWidget {
 
 class _FeedbackBanner extends StatelessWidget {
   final bool isCorrect;
-  final bool isDark;
   final AppLocalizations t;
 
-  const _FeedbackBanner({
-    required this.isCorrect,
-    required this.isDark,
-    required this.t,
-  });
+  const _FeedbackBanner({required this.isCorrect, required this.t});
 
   @override
   Widget build(BuildContext context) {
@@ -521,7 +508,6 @@ class _ResultsView extends StatelessWidget {
   final int score;
   final int total;
   final int bestStreak;
-  final bool isDark;
   final AppLocalizations t;
   final VoidCallback onRetry;
   final VoidCallback onExit;
@@ -531,7 +517,6 @@ class _ResultsView extends StatelessWidget {
     required this.score,
     required this.total,
     required this.bestStreak,
-    required this.isDark,
     required this.t,
     required this.onRetry,
     required this.onExit,

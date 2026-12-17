@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tablas_de_verdad_2025/const/colors.dart';
 import 'package:tablas_de_verdad_2025/l10n/app_localizations.dart';
 import 'package:tablas_de_verdad_2025/model/operator_theory.dart';
 
@@ -62,7 +63,7 @@ class TheoryCard extends StatelessWidget {
             style: TextStyle(
               fontSize: 12.5,
               height: 1.5,
-              color: isDark ? Colors.white70 : Colors.black54,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
           const SizedBox(height: 12),
@@ -87,7 +88,7 @@ class TheoryCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
-                        color: isDark ? Colors.white38 : Colors.black38,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                         letterSpacing: 0.8,
                       ),
                     ),
@@ -98,10 +99,7 @@ class TheoryCard extends StatelessWidget {
                         vertical: 6,
                       ),
                       decoration: BoxDecoration(
-                        color:
-                            isDark
-                                ? Colors.white10
-                                : Colors.black.withValues(alpha: 0.04),
+                        color: Theme.of(context).colorScheme.outlineVariant,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
@@ -110,7 +108,7 @@ class TheoryCard extends StatelessWidget {
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                           fontFamily: 'Courier',
-                          color: isDark ? Colors.white : Colors.black87,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                     ),
@@ -144,17 +142,14 @@ class _MiniTruthTable extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: isDark ? Colors.white12 : Colors.black12),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
       ),
       child: Column(
         children: [
           // Header row
           Container(
             decoration: BoxDecoration(
-              color:
-                  isDark
-                      ? Colors.white.withValues(alpha: 0.06)
-                      : Colors.black.withValues(alpha: 0.03),
+              color: Theme.of(context).colorScheme.surfaceContainerLow,
               borderRadius: const BorderRadius.vertical(
                 top: Radius.circular(7),
               ),
@@ -176,9 +171,9 @@ class _MiniTruthTable extends StatelessWidget {
                               color:
                                   h == 'R'
                                       ? Theme.of(context).colorScheme.primary
-                                      : (isDark
-                                          ? Colors.white54
-                                          : Colors.black54),
+                                      : (Theme.of(
+                                        context,
+                                      ).colorScheme.onSurfaceVariant),
                             ),
                           ),
                         ),
@@ -208,11 +203,13 @@ class _MiniTruthTable extends StatelessWidget {
                             color:
                                 isResult
                                     ? (val == '1'
-                                        ? Colors.green[400]
-                                        : Colors.red[400])
-                                    : (isDark
-                                        ? Colors.white60
-                                        : Colors.black54),
+                                        ? successColor(
+                                          Theme.of(context).colorScheme,
+                                        )
+                                        : Theme.of(context).colorScheme.error)
+                                    : (Theme.of(
+                                      context,
+                                    ).colorScheme.onSurfaceVariant),
                           ),
                         ),
                       );

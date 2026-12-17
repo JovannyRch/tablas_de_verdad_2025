@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tablas_de_verdad_2025/const/colors.dart';
 import 'package:tablas_de_verdad_2025/widget/app_navigation_bar.dart';
 import 'package:flutter/foundation.dart';
 import 'package:provider/provider.dart';
@@ -266,8 +267,7 @@ class _ExpressionLibraryScreenState extends State<ExpressionLibraryScreen> {
         color: Theme.of(context).scaffoldBackgroundColor,
         border: Border(
           bottom: BorderSide(
-            color:
-                isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.05),
+            color: Theme.of(context).colorScheme.outlineVariant,
           ),
         ),
       ),
@@ -281,19 +281,19 @@ class _ExpressionLibraryScreenState extends State<ExpressionLibraryScreen> {
                 _buildFilterChip(
                   t.contingency,
                   TruthTableType.contingency,
-                  Colors.amber,
+                  Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
                 const SizedBox(width: 8),
                 _buildFilterChip(
                   t.tautology,
                   TruthTableType.tautology,
-                  Colors.green,
+                  successColor(Theme.of(context).colorScheme),
                 ),
                 const SizedBox(width: 8),
                 _buildFilterChip(
                   t.contradiction,
                   TruthTableType.contradiction,
-                  Colors.red,
+                  Theme.of(context).colorScheme.error,
                 ),
               ],
             ),
@@ -307,7 +307,7 @@ class _ExpressionLibraryScreenState extends State<ExpressionLibraryScreen> {
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w500,
-                    color: isDark ? Colors.white70 : Colors.black87,
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
                 const Spacer(),
@@ -369,7 +369,7 @@ class _ExpressionLibraryScreenState extends State<ExpressionLibraryScreen> {
             Icon(
               Icons.search_off_outlined,
               size: 64,
-              color: Colors.grey.withValues(alpha: 0.5),
+              color: Theme.of(context).colorScheme.outline,
             ),
             const SizedBox(height: 16),
             Text(
@@ -377,7 +377,7 @@ class _ExpressionLibraryScreenState extends State<ExpressionLibraryScreen> {
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w500,
-                color: Colors.grey[600],
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
           ],

@@ -149,7 +149,6 @@ class _FillTableScreenState extends State<FillTableScreen> {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     if (!_ready || _puzzles.isEmpty) {
       return Scaffold(
@@ -163,7 +162,6 @@ class _FillTableScreenState extends State<FillTableScreen> {
         correctCells: _correctCells,
         totalCells: _totalCells,
         tables: _puzzles.length,
-        isDark: isDark,
         t: t,
         onRetry: _restart,
         onExit: () => Navigator.pop(context),
@@ -250,7 +248,6 @@ class _FillTableScreenState extends State<FillTableScreen> {
                       answers: _answers,
                       checked: _checked,
                       correctness: correctSoFar,
-                      isDark: isDark,
                       localeName: t.localeName,
                       format: settings.truthFormat,
                       primaryColor: Theme.of(context).colorScheme.primary,
@@ -262,7 +259,6 @@ class _FillTableScreenState extends State<FillTableScreen> {
                     _FeedbackBanner(
                       correct: correctSoFar!.where((c) => c).length,
                       total: puzzle.data.rowCount,
-                      isDark: isDark,
                       t: t,
                     ),
                     const SizedBox(height: 16),
@@ -316,7 +312,6 @@ class _PuzzleTable extends StatelessWidget {
   final List<String?> answers;
   final bool checked;
   final List<bool>? correctness;
-  final bool isDark;
   final String localeName;
   final TruthFormat format;
   final Color primaryColor;
@@ -327,7 +322,6 @@ class _PuzzleTable extends StatelessWidget {
     required this.answers,
     required this.checked,
     required this.correctness,
-    required this.isDark,
     required this.localeName,
     required this.format,
     required this.primaryColor,
@@ -533,13 +527,11 @@ class _PuzzleTable extends StatelessWidget {
 class _FeedbackBanner extends StatelessWidget {
   final int correct;
   final int total;
-  final bool isDark;
   final AppLocalizations t;
 
   const _FeedbackBanner({
     required this.correct,
     required this.total,
-    required this.isDark,
     required this.t,
   });
 
@@ -588,7 +580,6 @@ class _ResultsView extends StatelessWidget {
   final int correctCells;
   final int totalCells;
   final int tables;
-  final bool isDark;
   final AppLocalizations t;
   final VoidCallback onRetry;
   final VoidCallback onExit;
@@ -597,7 +588,6 @@ class _ResultsView extends StatelessWidget {
     required this.correctCells,
     required this.totalCells,
     required this.tables,
-    required this.isDark,
     required this.t,
     required this.onRetry,
     required this.onExit,

@@ -66,7 +66,7 @@ class AppDrawer extends StatelessWidget {
                 _DrawerTile(
                   icon: Icons.favorite_rounded,
                   title: t.favorites,
-                  iconColor: Colors.redAccent,
+                  iconColor: Theme.of(context).colorScheme.error,
                   onTap: () async {
                     Navigator.pop(context);
                     final selectedExpr = await showDialog<String>(
@@ -90,7 +90,6 @@ class AppDrawer extends StatelessWidget {
                 _DrawerTile(
                   icon: Icons.quiz_rounded,
                   title: t.practiceMode,
-                  iconColor: const Color(0xFF4CAF50),
                   onTap: () {
                     Navigator.pop(context);
                     Navigator.pushNamed(context, Routes.practice);
@@ -99,7 +98,6 @@ class AppDrawer extends StatelessWidget {
                 _DrawerTile(
                   icon: Icons.compare_arrows_rounded,
                   title: t.equivalenceChecker,
-                  iconColor: const Color(0xFF2196F3),
                   onTap: () {
                     Navigator.pop(context);
                     Navigator.pushNamed(context, Routes.equivalence);
@@ -108,7 +106,6 @@ class AppDrawer extends StatelessWidget {
                 _DrawerTile(
                   icon: Icons.grid_on_rounded,
                   title: t.tableToExpression,
-                  iconColor: const Color(0xFF00897B),
                   onTap: () {
                     Navigator.pop(context);
                     Navigator.pushNamed(context, Routes.tableToExpression);
@@ -117,7 +114,6 @@ class AppDrawer extends StatelessWidget {
                 _DrawerTile(
                   icon: Icons.account_tree_rounded,
                   title: t.argumentValidator,
-                  iconColor: const Color(0xFF9C27B0),
                   onTap: () {
                     Navigator.pop(context);
                     Navigator.pushNamed(context, Routes.argumentValidator);
@@ -126,7 +122,6 @@ class AppDrawer extends StatelessWidget {
                 _DrawerTile(
                   icon: Icons.calculate_rounded,
                   title: t.numberSystems,
-                  iconColor: const Color(0xFFEF6C00),
                   onTap: () {
                     Analytics.instance.logEvent('number_systems_open');
                     Navigator.pop(context);
@@ -136,7 +131,7 @@ class AppDrawer extends StatelessWidget {
                 _DrawerTile(
                   icon: FontAwesomeIcons.youtube,
                   title: t.youtubeChannel,
-                  iconColor: Colors.redAccent,
+                  iconColor: Theme.of(context).colorScheme.error,
                   onTap: () {
                     visit(YOUTUBE_URL);
                   },
@@ -170,7 +165,6 @@ class AppDrawer extends StatelessWidget {
                 _DrawerTile(
                   icon: Icons.star_outline_rounded,
                   title: t.rateTheApp,
-                  iconColor: Colors.amber,
                   onTap: () {
                     Navigator.pop(context);
                     showRatingDialog(context);
@@ -359,7 +353,8 @@ class _DrawerTile extends StatelessWidget {
                 ? Icon(
                   icon,
                   color:
-                      iconColor ?? (isDark ? Colors.white70 : Colors.black54),
+                      iconColor ??
+                      (Theme.of(context).colorScheme.onSurfaceVariant),
                   size: 22,
                 )
                 : FaIcon(icon as IconData, color: iconColor, size: 20),

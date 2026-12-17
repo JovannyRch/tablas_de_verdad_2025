@@ -267,7 +267,6 @@ class _ArgumentValidatorScreenState extends State<ArgumentValidatorScreen> {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
       appBar: AppBar(title: Text(t.argumentValidator), centerTitle: true),
@@ -289,7 +288,6 @@ class _ArgumentValidatorScreenState extends State<ArgumentValidatorScreen> {
                         focusNode: _premiseFocusNodes[i],
                         validation: _premiseValidations[i],
                         isActive: _activeIndex == i,
-                        isDark: isDark,
                         onTap: () {
                           setState(() {
                             _activeIndex = i;
@@ -348,7 +346,6 @@ class _ArgumentValidatorScreenState extends State<ArgumentValidatorScreen> {
                     focusNode: _conclusionFocusNode,
                     validation: _conclusionValidation,
                     isActive: _activeIndex == -1,
-                    isDark: isDark,
                     isConclusion: true,
                     onTap: () {
                       setState(() {
@@ -391,7 +388,7 @@ class _ArgumentValidatorScreenState extends State<ArgumentValidatorScreen> {
                   // ── Result ────────────────────────────────
                   if (_result != null) ...[
                     const SizedBox(height: 20),
-                    _ResultCard(result: _result!, isDark: isDark),
+                    _ResultCard(result: _result!),
                   ],
 
                   const SizedBox(height: 8),
@@ -444,7 +441,6 @@ class _ExpressionField extends StatelessWidget {
   final FocusNode focusNode;
   final ValidationResult validation;
   final bool isActive;
-  final bool isDark;
   final bool isConclusion;
   final VoidCallback onTap;
   final VoidCallback? onRemove;
@@ -456,7 +452,6 @@ class _ExpressionField extends StatelessWidget {
     required this.focusNode,
     required this.validation,
     required this.isActive,
-    required this.isDark,
     required this.onTap,
     this.isConclusion = false,
     this.onRemove,
@@ -586,9 +581,8 @@ class _ExpressionField extends StatelessWidget {
 
 class _ResultCard extends StatelessWidget {
   final ArgumentResult result;
-  final bool isDark;
 
-  const _ResultCard({required this.result, required this.isDark});
+  const _ResultCard({required this.result});
 
   @override
   Widget build(BuildContext context) {

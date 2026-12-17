@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tablas_de_verdad_2025/const/colors.dart';
 import 'package:tablas_de_verdad_2025/const/routes.dart';
 import 'package:tablas_de_verdad_2025/model/list_response.dart';
 
@@ -32,18 +33,21 @@ class ExpressionCard extends StatelessWidget {
     final settings = context.watch<Settings>();
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    final typeData = _getTypeData(expression.type, isDark, t);
+    final typeData = _getTypeData(
+      expression.type,
+      Theme.of(context).colorScheme,
+      t,
+    );
 
     var card = GestureDetector(
       onTap: () => _handleTap(context),
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         decoration: BoxDecoration(
-          color: isDark ? Colors.grey[900] : Colors.white,
+          color: Theme.of(context).colorScheme.surfaceContainerLow,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color:
-                isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.05),
+            color: Theme.of(context).colorScheme.outlineVariant,
           ),
           boxShadow: [
             BoxShadow(
@@ -92,7 +96,7 @@ class ExpressionCard extends StatelessWidget {
                             Icon(
                               Icons.chevron_right,
                               size: 18,
-                              color: isDark ? Colors.white24 : Colors.black26,
+                              color: Theme.of(context).colorScheme.outline,
                             ),
                           ],
                         ),
@@ -104,7 +108,7 @@ class ExpressionCard extends StatelessWidget {
                             fontWeight: FontWeight.w600,
                             fontFamily: 'Courier',
                             letterSpacing: -0.5,
-                            color: isDark ? Colors.white : Colors.black87,
+                            color: Theme.of(context).colorScheme.onSurface,
                           ),
                         ),
                         if (expression.youtubeUrl != null) ...[
@@ -133,10 +137,11 @@ class ExpressionCard extends StatelessWidget {
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    const Icon(
+                                    Icon(
                                       Icons.play_circle_outline,
                                       size: 16,
-                                      color: Colors.redAccent,
+                                      color:
+                                          Theme.of(context).colorScheme.error,
                                     ),
                                     const SizedBox(width: 6),
                                     Text(
@@ -145,9 +150,9 @@ class ExpressionCard extends StatelessWidget {
                                         fontSize: 12,
                                         fontWeight: FontWeight.w500,
                                         color:
-                                            isDark
-                                                ? Colors.white70
-                                                : Colors.black54,
+                                            Theme.of(
+                                              context,
+                                            ).colorScheme.onSurfaceVariant,
                                       ),
                                     ),
                                   ],
@@ -176,15 +181,15 @@ class ExpressionCard extends StatelessWidget {
     }
   }
 
-  _TypeData _getTypeData(String? type, bool isDark, AppLocalizations t) {
+  _TypeData _getTypeData(String? type, ColorScheme scheme, AppLocalizations t) {
     switch (type) {
       case "TAUTOLOGY":
-        return _TypeData(t.tautology, Colors.green);
+        return _TypeData(t.tautology, successColor(scheme));
       case "CONTRADICTION":
-        return _TypeData(t.contradiction, Colors.red);
+        return _TypeData(t.contradiction, scheme.error);
       case "CONTINGENCY":
       default:
-        return _TypeData(t.contingency, Colors.amber);
+        return _TypeData(t.contingency, scheme.onSurfaceVariant);
     }
   }
 }

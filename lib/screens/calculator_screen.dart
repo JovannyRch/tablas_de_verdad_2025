@@ -5,6 +5,7 @@
 // FORM: Guided workbench structure, grounded candidate 6, seed d7d1ab7b; approved comp .impeccable/mocks/calculator-c-compact-instrument.png.
 // FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
 import 'package:flutter/material.dart';
+import 'package:tablas_de_verdad_2025/const/colors.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:tablas_de_verdad_2025/const/calculator.dart';
 import 'package:tablas_de_verdad_2025/const/routes.dart';
@@ -341,7 +342,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
   Widget _buildExpressionEditor(ColorScheme scheme) {
     final statusColor =
         _validation.isValid
-            ? const Color(0xFF15803D)
+            ? successColor(scheme)
             : _validation.isIncomplete
             ? scheme.onSurfaceVariant
             : scheme.error;
@@ -417,8 +418,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     }
 
     final encoded = Uri.encodeComponent(expression);
-    final link =
-        'https://tablasdeverdad.app/calculadora?expression=$encoded';
+    final link = 'https://tablasdeverdad.app/calculadora?expression=$encoded';
 
     SharePlus.instance.share(ShareParams(text: link));
 

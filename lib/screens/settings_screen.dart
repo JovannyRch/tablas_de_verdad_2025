@@ -331,7 +331,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 },
                 style: FilledButton.styleFrom(
                   backgroundColor: Theme.of(context).colorScheme.error,
-                  foregroundColor: Colors.white,
+                  foregroundColor: Theme.of(context).colorScheme.onError,
                 ),
                 child: Text(t.ok),
               ),
@@ -383,7 +383,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.grey.withValues(alpha: 0.3),
+                  color: Theme.of(context).colorScheme.outlineVariant,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -521,7 +521,6 @@ class _SettingTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     return InkWell(
       onTap: onTap,
       child: Padding(
@@ -554,7 +553,7 @@ class _SettingTile extends StatelessWidget {
                       fontWeight: FontWeight.w500,
                       color:
                           titleColor ??
-                          (isDark ? Colors.white : Colors.black87),
+                          (Theme.of(context).colorScheme.onSurface),
                     ),
                   ),
                   if (subtitle != null)
@@ -562,7 +561,7 @@ class _SettingTile extends StatelessWidget {
                       subtitle!,
                       style: TextStyle(
                         fontSize: 13,
-                        color: isDark ? Colors.white38 : Colors.black38,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                     ),
                 ],
@@ -572,7 +571,7 @@ class _SettingTile extends StatelessWidget {
             if (showArrow)
               Icon(
                 Icons.chevron_right_rounded,
-                color: isDark ? Colors.white24 : Colors.black26,
+                color: Theme.of(context).colorScheme.outline,
               ),
           ],
         ),
@@ -623,7 +622,10 @@ class _LangOption extends StatelessWidget {
       title: Text(label),
       trailing:
           isSelected
-              ? const Icon(Icons.check_circle, color: Colors.green)
+              ? Icon(
+                Icons.check_circle,
+                color: successColor(Theme.of(context).colorScheme),
+              )
               : null,
       onTap: () {
         context.read<Settings>().update(locale: Locale(code));

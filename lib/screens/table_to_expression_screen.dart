@@ -119,7 +119,7 @@ class _TableToExpressionScreenState extends State<TableToExpressionScreen> {
             t.tableToExpressionInstruction,
             style: TextStyle(
               fontSize: 14,
-              color: isDark ? Colors.white70 : Colors.black54,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
           const SizedBox(height: 16),
@@ -177,10 +177,8 @@ class _TableToExpressionScreenState extends State<TableToExpressionScreen> {
   }
 
   Widget _buildTable(bool isDark, ColorScheme cs) {
-    final border = isDark ? Colors.white24 : Colors.black12;
-    final headerBg = isDark ? Colors.white10 : Colors.black.withValues(
-      alpha: 0.04,
-    );
+    final border = Theme.of(context).colorScheme.outline;
+    final headerBg = Theme.of(context).colorScheme.outlineVariant;
 
     return Container(
       decoration: BoxDecoration(
@@ -200,8 +198,7 @@ class _TableToExpressionScreenState extends State<TableToExpressionScreen> {
               ],
             ),
           ),
-          for (int i = 0; i < _rowCount; i++)
-            _buildRow(i, border, isDark, cs),
+          for (int i = 0; i < _rowCount; i++) _buildRow(i, border, isDark, cs),
         ],
       ),
     );
@@ -255,7 +252,7 @@ class _TableToExpressionScreenState extends State<TableToExpressionScreen> {
         style: TextStyle(
           fontSize: 15,
           fontWeight: bold ? FontWeight.w700 : FontWeight.w400,
-          color: color ?? (isDark ? Colors.white70 : Colors.black87),
+          color: color ?? (Theme.of(context).colorScheme.onSurface),
         ),
       ),
     );
@@ -287,7 +284,7 @@ class _TableToExpressionScreenState extends State<TableToExpressionScreen> {
               : t.karnaughPosDescription,
           style: TextStyle(
             fontSize: 13,
-            color: isDark ? Colors.white60 : Colors.black54,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),
         ),
         const SizedBox(height: 12),
@@ -305,7 +302,7 @@ class _TableToExpressionScreenState extends State<TableToExpressionScreen> {
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
-                  color: isDark ? Colors.white60 : Colors.black54,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
               ),
               const SizedBox(height: 6),

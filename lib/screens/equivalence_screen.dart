@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tablas_de_verdad_2025/const/colors.dart';
 import 'package:provider/provider.dart';
 import 'package:tablas_de_verdad_2025/const/calculator.dart';
 import 'package:tablas_de_verdad_2025/l10n/app_localizations.dart';
@@ -327,7 +328,7 @@ class _EquivalenceScreenState extends State<EquivalenceScreen> {
     if (result.isEquivalent) {
       return _ResultBanner(
         icon: Icons.check_circle_rounded,
-        color: const Color(0xFF4CAF50),
+        color: successColor(Theme.of(context).colorScheme),
         title: t.expressionsEquivalent,
         subtitle: t.equivalentDescription,
       );
@@ -562,12 +563,12 @@ class _ValidationIndicator extends StatelessWidget {
     switch (validation.status) {
       case ValidationStatus.valid:
         icon = Icons.check_circle_outline;
-        color = const Color(0xFF4CAF50);
+        color = successColor(Theme.of(context).colorScheme);
         text = validation.hint ?? '';
         break;
       case ValidationStatus.incomplete:
         icon = Icons.info_outline;
-        color = Colors.grey;
+        color = Theme.of(context).colorScheme.onSurfaceVariant;
         text = validation.hint ?? '';
         break;
       case ValidationStatus.error:
