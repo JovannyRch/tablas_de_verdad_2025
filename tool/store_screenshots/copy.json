@@ -1,0 +1,630 @@
+{
+  "locales": {
+    "es-419": [
+      "es",
+      "es"
+    ],
+    "es-ES": [
+      "es",
+      "es"
+    ],
+    "en-US": [
+      "en",
+      "en"
+    ],
+    "en-IN": [
+      "en",
+      "en"
+    ],
+    "pt-BR": [
+      "pt",
+      "pt"
+    ],
+    "pt-PT": [
+      "pt",
+      "pt"
+    ],
+    "fr-FR": [
+      "fr",
+      "fr"
+    ],
+    "fr-CA": [
+      "fr",
+      "fr"
+    ],
+    "de-DE": [
+      "de",
+      "de"
+    ],
+    "it-IT": [
+      "it",
+      "it"
+    ],
+    "ru-RU": [
+      "ru",
+      "ru"
+    ],
+    "zh-CN": [
+      "zh",
+      "zh"
+    ],
+    "ja-JP": [
+      "ja",
+      "ja"
+    ],
+    "hi-IN": [
+      "hi",
+      "hi"
+    ],
+    "cs-CZ": [
+      "cs",
+      "en"
+    ],
+    "da-DK": [
+      "da",
+      "en"
+    ],
+    "fi-FI": [
+      "fi",
+      "en"
+    ],
+    "iw-IL": [
+      "he",
+      "en"
+    ],
+    "ko-KR": [
+      "ko",
+      "en"
+    ],
+    "sk": [
+      "sk",
+      "en"
+    ]
+  },
+  "copy": {
+    "es": {
+      "1_table": [
+        "Tablas de verdad paso a paso",
+        "Escribe tu expresión y entiende cada resultado"
+      ],
+      "2_circuit": [
+        "Tu expresión, convertida en circuito",
+        "Compuertas estándar, solo NAND o solo NOR"
+      ],
+      "3_simulator": [
+        "Arma y prueba tus propios circuitos",
+        "Simulador gratis con interruptores, compuertas y LEDs"
+      ],
+      "4_karnaugh": [
+        "Mapas de Karnaugh resueltos",
+        "Hasta 5 variables, con los grupos marcados"
+      ],
+      "5_simplify": [
+        "Simplifica con cada ley explicada",
+        "De la expresión a su forma mínima, paso a paso"
+      ],
+      "6_table_to_expression": [
+        "De la tabla a la expresión mínima",
+        "Marca 1, 0 o X y obtén SOP o POS"
+      ],
+      "7_number_systems": [
+        "Binario, octal, decimal y hex",
+        "Con todo el procedimiento a la vista"
+      ],
+      "8_quiz": [
+        "Practica para tu examen",
+        "Quizzes, ejercicios y validador de argumentos"
+      ]
+    },
+    "en": {
+      "1_table": [
+        "Step-by-step truth tables",
+        "Type your expression and understand every result"
+      ],
+      "2_circuit": [
+        "Your expression as a circuit",
+        "Standard gates, NAND-only or NOR-only"
+      ],
+      "3_simulator": [
+        "Build and test your own circuits",
+        "Free simulator with switches, gates and LEDs"
+      ],
+      "4_karnaugh": [
+        "Karnaugh maps, solved",
+        "Up to 5 variables, with the groups drawn"
+      ],
+      "5_simplify": [
+        "Simplify with every law explained",
+        "From expression to minimal form, step by step"
+      ],
+      "6_table_to_expression": [
+        "From truth table to minimal expression",
+        "Mark 1, 0 or X and get SOP or POS"
+      ],
+      "7_number_systems": [
+        "Binary, octal, decimal and hex",
+        "With the full working shown"
+      ],
+      "8_quiz": [
+        "Practice for your exam",
+        "Quizzes, exercises and an argument validator"
+      ]
+    },
+    "pt": {
+      "1_table": [
+        "Tabelas-verdade passo a passo",
+        "Digite sua expressão e entenda cada resultado"
+      ],
+      "2_circuit": [
+        "Sua expressão vira circuito",
+        "Portas padrão, só NAND ou só NOR"
+      ],
+      "3_simulator": [
+        "Monte e teste seus circuitos",
+        "Simulador grátis com chaves, portas e LEDs"
+      ],
+      "4_karnaugh": [
+        "Mapas de Karnaugh resolvidos",
+        "Até 5 variáveis, com os grupos marcados"
+      ],
+      "5_simplify": [
+        "Simplifique com cada lei explicada",
+        "Da expressão à forma mínima, passo a passo"
+      ],
+      "6_table_to_expression": [
+        "Da tabela à expressão mínima",
+        "Marque 1, 0 ou X e obtenha SOP ou POS"
+      ],
+      "7_number_systems": [
+        "Binário, octal, decimal e hex",
+        "Com todo o cálculo à vista"
+      ],
+      "8_quiz": [
+        "Pratique para a prova",
+        "Quizzes, exercícios e validador de argumentos"
+      ]
+    },
+    "fr": {
+      "1_table": [
+        "Tables de vérité pas à pas",
+        "Saisissez votre expression et comprenez chaque résultat"
+      ],
+      "2_circuit": [
+        "Votre expression en circuit",
+        "Portes standard, NAND seules ou NOR seules"
+      ],
+      "3_simulator": [
+        "Construisez et testez vos circuits",
+        "Simulateur gratuit avec interrupteurs, portes et LED"
+      ],
+      "4_karnaugh": [
+        "Tableaux de Karnaugh résolus",
+        "Jusqu'à 5 variables, avec les groupes tracés"
+      ],
+      "5_simplify": [
+        "Simplifiez, chaque loi expliquée",
+        "De l'expression à sa forme minimale, pas à pas"
+      ],
+      "6_table_to_expression": [
+        "De la table à l'expression minimale",
+        "Marquez 1, 0 ou X et obtenez SOP ou POS"
+      ],
+      "7_number_systems": [
+        "Binaire, octal, décimal et hexa",
+        "Avec tout le détail du calcul"
+      ],
+      "8_quiz": [
+        "Préparez vos examens",
+        "Quiz, exercices et validateur d'arguments"
+      ]
+    },
+    "de": {
+      "1_table": [
+        "Wahrheitstabellen Schritt für Schritt",
+        "Ausdruck eingeben und jedes Ergebnis verstehen"
+      ],
+      "2_circuit": [
+        "Dein Ausdruck als Schaltung",
+        "Standardgatter, nur NAND oder nur NOR"
+      ],
+      "3_simulator": [
+        "Eigene Schaltungen bauen und testen",
+        "Kostenloser Simulator mit Schaltern, Gattern und LEDs"
+      ],
+      "4_karnaugh": [
+        "KV-Diagramme, fertig gelöst",
+        "Bis zu 5 Variablen, mit eingezeichneten Gruppen"
+      ],
+      "5_simplify": [
+        "Vereinfachen, jedes Gesetz erklärt",
+        "Vom Ausdruck zur Minimalform, Schritt für Schritt"
+      ],
+      "6_table_to_expression": [
+        "Von der Tabelle zum Minimalausdruck",
+        "1, 0 oder X markieren und SOP oder POS erhalten"
+      ],
+      "7_number_systems": [
+        "Binär, oktal, dezimal und hex",
+        "Mit dem kompletten Rechenweg"
+      ],
+      "8_quiz": [
+        "Übe für deine Prüfung",
+        "Quiz, Übungen und Argumentprüfer"
+      ]
+    },
+    "it": {
+      "1_table": [
+        "Tavole di verità passo dopo passo",
+        "Scrivi l'espressione e capisci ogni risultato"
+      ],
+      "2_circuit": [
+        "La tua espressione diventa un circuito",
+        "Porte standard, solo NAND o solo NOR"
+      ],
+      "3_simulator": [
+        "Costruisci e prova i tuoi circuiti",
+        "Simulatore gratuito con interruttori, porte e LED"
+      ],
+      "4_karnaugh": [
+        "Mappe di Karnaugh risolte",
+        "Fino a 5 variabili, con i gruppi evidenziati"
+      ],
+      "5_simplify": [
+        "Semplifica con ogni legge spiegata",
+        "Dall'espressione alla forma minima, passo dopo passo"
+      ],
+      "6_table_to_expression": [
+        "Dalla tabella all'espressione minima",
+        "Segna 1, 0 o X e ottieni SOP o POS"
+      ],
+      "7_number_systems": [
+        "Binario, ottale, decimale ed esadecimale",
+        "Con tutti i passaggi in vista"
+      ],
+      "8_quiz": [
+        "Preparati per l'esame",
+        "Quiz, esercizi e validatore di argomenti"
+      ]
+    },
+    "ru": {
+      "1_table": [
+        "Таблицы истинности по шагам",
+        "Введите выражение и поймите каждый результат"
+      ],
+      "2_circuit": [
+        "Ваше выражение в виде схемы",
+        "Стандартные вентили, только И-НЕ или только ИЛИ-НЕ"
+      ],
+      "3_simulator": [
+        "Собирайте и проверяйте свои схемы",
+        "Бесплатный симулятор: переключатели, вентили и светодиоды"
+      ],
+      "4_karnaugh": [
+        "Карты Карно с решением",
+        "До 5 переменных, группы выделены"
+      ],
+      "5_simplify": [
+        "Упрощение с объяснением законов",
+        "От выражения к минимальной форме, шаг за шагом"
+      ],
+      "6_table_to_expression": [
+        "От таблицы к минимальному выражению",
+        "Отметьте 1, 0 или X и получите SOP или POS"
+      ],
+      "7_number_systems": [
+        "Системы счисления с решением",
+        "Двоичная, восьмеричная, десятичная и hex"
+      ],
+      "8_quiz": [
+        "Готовьтесь к экзамену",
+        "Тесты, упражнения и проверка рассуждений"
+      ]
+    },
+    "zh": {
+      "1_table": [
+        "逐步生成|真值表",
+        "输入表达式，|理解每一个结果"
+      ],
+      "2_circuit": [
+        "把表达式|变成逻辑电路",
+        "标准门电路、|仅与非门或仅或非门"
+      ],
+      "3_simulator": [
+        "搭建并测试|你的电路",
+        "免费模拟器：|开关、逻辑门和 LED"
+      ],
+      "4_karnaugh": [
+        "卡诺图|自动求解",
+        "最多 5 个变量，|自动圈出分组"
+      ],
+      "5_simplify": [
+        "化简过程，|每条定律都有说明",
+        "从表达式到最简形式，|一步一步"
+      ],
+      "6_table_to_expression": [
+        "从真值表到|最简表达式",
+        "标记 1、0 或 X，|得到 SOP 或 POS"
+      ],
+      "7_number_systems": [
+        "二、八、十、|十六进制转换",
+        "完整显示|换算过程"
+      ],
+      "8_quiz": [
+        "为考试|做练习",
+        "测验、练习和|论证有效性检验"
+      ]
+    },
+    "ja": {
+      "1_table": [
+        "真理値表を|ステップごとに",
+        "式を入力して、|結果を一つずつ理解"
+      ],
+      "2_circuit": [
+        "式を|論理回路に変換",
+        "標準ゲート、|NANDのみ、NORのみ"
+      ],
+      "3_simulator": [
+        "自分の回路を|作ってテスト",
+        "スイッチ・ゲート・LEDの|無料シミュレーター"
+      ],
+      "4_karnaugh": [
+        "カルノー図を|自動で解く",
+        "最大5変数、|グループも表示"
+      ],
+      "5_simplify": [
+        "法則つきで|式を簡単化",
+        "最小形まで|一歩ずつ"
+      ],
+      "6_table_to_expression": [
+        "真理値表から|最簡式へ",
+        "1・0・Xを選んで|SOPかPOSを取得"
+      ],
+      "7_number_systems": [
+        "2進・8進・|10進・16進",
+        "計算過程も|すべて表示"
+      ],
+      "8_quiz": [
+        "試験に向けて|練習",
+        "クイズ、演習、|論証の妥当性チェック"
+      ]
+    },
+    "hi": {
+      "1_table": [
+        "सत्य सारणी, चरण दर चरण",
+        "व्यंजक लिखें और हर परिणाम समझें"
+      ],
+      "2_circuit": [
+        "आपका व्यंजक, परिपथ के रूप में",
+        "सामान्य गेट, केवल NAND या केवल NOR"
+      ],
+      "3_simulator": [
+        "अपने परिपथ बनाएँ और जाँचें",
+        "स्विच, गेट और LED वाला मुफ़्त सिम्युलेटर"
+      ],
+      "4_karnaugh": [
+        "कार्नो मैप, हल के साथ",
+        "5 चर तक, समूह चिह्नित"
+      ],
+      "5_simplify": [
+        "हर नियम की व्याख्या के साथ सरलीकरण",
+        "व्यंजक से न्यूनतम रूप तक, चरण दर चरण"
+      ],
+      "6_table_to_expression": [
+        "सारणी से न्यूनतम व्यंजक तक",
+        "1, 0 या X चुनें और SOP या POS पाएँ"
+      ],
+      "7_number_systems": [
+        "बाइनरी, ऑक्टल, डेसिमल और हेक्स",
+        "पूरी गणना के साथ"
+      ],
+      "8_quiz": [
+        "परीक्षा की तैयारी करें",
+        "क्विज़, अभ्यास और तर्क जाँचक"
+      ]
+    },
+    "cs": {
+      "1_table": [
+        "Pravdivostní tabulky krok za krokem",
+        "Zadejte výraz a pochopte každý výsledek"
+      ],
+      "2_circuit": [
+        "Váš výraz jako logický obvod",
+        "Standardní hradla, jen NAND nebo jen NOR"
+      ],
+      "3_simulator": [
+        "Postavte a vyzkoušejte si obvody",
+        "Simulátor zdarma s přepínači, hradly a LED"
+      ],
+      "4_karnaugh": [
+        "Karnaughovy mapy vyřešené",
+        "Až 5 proměnných s vyznačenými skupinami"
+      ],
+      "5_simplify": [
+        "Zjednodušení s vysvětlením zákonů",
+        "Od výrazu k minimálnímu tvaru, krok za krokem"
+      ],
+      "6_table_to_expression": [
+        "Z tabulky na minimální výraz",
+        "Označte 1, 0 nebo X a získejte SOP nebo POS"
+      ],
+      "7_number_systems": [
+        "Dvojková, osmičková, desítková i hex",
+        "S celým postupem výpočtu"
+      ],
+      "8_quiz": [
+        "Připravte se na zkoušku",
+        "Kvízy, cvičení a ověření úsudků"
+      ]
+    },
+    "da": {
+      "1_table": [
+        "Sandhedstabeller trin for trin",
+        "Skriv dit udtryk og forstå hvert resultat"
+      ],
+      "2_circuit": [
+        "Dit udtryk som kredsløb",
+        "Standardgates, kun NAND eller kun NOR"
+      ],
+      "3_simulator": [
+        "Byg og test dine egne kredsløb",
+        "Gratis simulator med kontakter, gates og LED'er"
+      ],
+      "4_karnaugh": [
+        "Karnaugh-kort, løst",
+        "Op til 5 variable med grupperne tegnet ind"
+      ],
+      "5_simplify": [
+        "Forenkling med hver lov forklaret",
+        "Fra udtryk til minimal form, trin for trin"
+      ],
+      "6_table_to_expression": [
+        "Fra tabel til minimalt udtryk",
+        "Markér 1, 0 eller X og få SOP eller POS"
+      ],
+      "7_number_systems": [
+        "Binær, oktal, decimal og hex",
+        "Med hele udregningen"
+      ],
+      "8_quiz": [
+        "Øv dig til eksamen",
+        "Quizzer, opgaver og argumenttjek"
+      ]
+    },
+    "fi": {
+      "1_table": [
+        "Totuustaulut vaihe vaiheelta",
+        "Kirjoita lauseke ja ymmärrä jokainen tulos"
+      ],
+      "2_circuit": [
+        "Lausekkeesi logiikkapiirinä",
+        "Tavalliset portit, pelkkä NAND tai pelkkä NOR"
+      ],
+      "3_simulator": [
+        "Rakenna ja testaa omia piirejä",
+        "Ilmainen simulaattori: kytkimet, portit ja LEDit"
+      ],
+      "4_karnaugh": [
+        "Karnaugh'n kartat ratkaistuina",
+        "Enintään 5 muuttujaa, ryhmät piirrettyinä"
+      ],
+      "5_simplify": [
+        "Sievennys, jokainen laki selitettynä",
+        "Lausekkeesta minimimuotoon vaihe vaiheelta"
+      ],
+      "6_table_to_expression": [
+        "Taulusta minimaaliseen lausekkeeseen",
+        "Merkitse 1, 0 tai X ja saat SOP- tai POS-muodon"
+      ],
+      "7_number_systems": [
+        "Binääri, oktaali, desimaali ja heksa",
+        "Koko laskutoimitus näkyvissä"
+      ],
+      "8_quiz": [
+        "Harjoittele tenttiin",
+        "Visat, tehtävät ja päättelyn tarkistus"
+      ]
+    },
+    "he": {
+      "1_table": [
+        "טבלאות אמת שלב אחר שלב",
+        "הקלידו ביטוי והבינו כל תוצאה"
+      ],
+      "2_circuit": [
+        "הביטוי שלכם כמעגל לוגי",
+        "שערים רגילים, NAND בלבד או NOR בלבד"
+      ],
+      "3_simulator": [
+        "בנו ובדקו מעגלים משלכם",
+        "סימולטור חינמי עם מתגים, שערים ונוריות LED"
+      ],
+      "4_karnaugh": [
+        "מפות קרנו פתורות",
+        "עד 5 משתנים, עם הקבוצות מסומנות"
+      ],
+      "5_simplify": [
+        "פישוט עם הסבר לכל חוק",
+        "מהביטוי לצורה המינימלית, שלב אחר שלב"
+      ],
+      "6_table_to_expression": [
+        "מטבלה לביטוי מינימלי",
+        "סמנו 1, 0 או X וקבלו SOP או POS"
+      ],
+      "7_number_systems": [
+        "בינארי, אוקטלי, עשרוני והקסדצימלי",
+        "עם כל שלבי החישוב"
+      ],
+      "8_quiz": [
+        "תרגלו לקראת המבחן",
+        "חידונים, תרגילים ובדיקת טיעונים"
+      ]
+    },
+    "ko": {
+      "1_table": [
+        "단계별로 풀어 주는 진리표",
+        "식을 입력하고 모든 결과를 이해하세요"
+      ],
+      "2_circuit": [
+        "논리식을 회로로 바로 보기",
+        "일반 게이트, NAND만, NOR만"
+      ],
+      "3_simulator": [
+        "나만의 회로를 만들고 테스트",
+        "스위치, 게이트, LED가 있는 무료 시뮬레이터"
+      ],
+      "4_karnaugh": [
+        "카르노 맵 자동 풀이",
+        "최대 5변수, 묶음까지 표시"
+      ],
+      "5_simplify": [
+        "법칙 설명과 함께 간소화",
+        "논리식에서 최소형까지 단계별로"
+      ],
+      "6_table_to_expression": [
+        "진리표에서 최소 논리식으로",
+        "1, 0, X를 표시하고 SOP 또는 POS 얻기"
+      ],
+      "7_number_systems": [
+        "2진수, 8진수, 10진수, 16진수",
+        "계산 과정까지 모두 표시"
+      ],
+      "8_quiz": [
+        "시험 대비 연습",
+        "퀴즈, 연습 문제, 논증 검사"
+      ]
+    },
+    "sk": {
+      "1_table": [
+        "Pravdivostné tabuľky krok za krokom",
+        "Zadajte výraz a pochopte každý výsledok"
+      ],
+      "2_circuit": [
+        "Váš výraz ako logický obvod",
+        "Štandardné hradlá, len NAND alebo len NOR"
+      ],
+      "3_simulator": [
+        "Postavte a vyskúšajte si obvody",
+        "Simulátor zadarmo s prepínačmi, hradlami a LED"
+      ],
+      "4_karnaugh": [
+        "Karnaughove mapy vyriešené",
+        "Až 5 premenných s vyznačenými skupinami"
+      ],
+      "5_simplify": [
+        "Zjednodušenie s vysvetlením zákonov",
+        "Od výrazu k minimálnemu tvaru, krok za krokom"
+      ],
+      "6_table_to_expression": [
+        "Z tabuľky na minimálny výraz",
+        "Označte 1, 0 alebo X a získajte SOP alebo POS"
+      ],
+      "7_number_systems": [
+        "Dvojková, osmičková, desiatková aj hex",
+        "S celým postupom výpočtu"
+      ],
+      "8_quiz": [
+        "Pripravte sa na skúšku",
+        "Kvízy, cvičenia a overenie úsudkov"
+      ]
+    }
+  }
+}

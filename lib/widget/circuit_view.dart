@@ -498,7 +498,13 @@ class CircuitPainter extends CustomPainter {
     final painter = TextPainter(
       text: TextSpan(
         text: text,
-        style: TextStyle(fontSize: size, fontWeight: weight, color: color),
+        // The app's font, not the platform default, like the rest of the UI.
+        style: TextStyle(
+          fontSize: size,
+          fontWeight: weight,
+          color: color,
+          fontFamily: 'NotoSans',
+        ),
       ),
       textDirection: TextDirection.ltr,
     )..layout();

@@ -52,3 +52,6 @@ fastlane/test_output
 *play*key*.json
 *service-account*.json
 fastlane/play_current/
+
+# Store screenshots: rebuilt by tool/store_screenshots/build.sh
+fastlane/metadata/android/*/images/

@@ -38,6 +38,17 @@ platform :android do
     )
   end
 
+  desc "Upload phone screenshots + feature graphic (run tool/store_screenshots/build.sh first)"
+  lane :screenshots do
+    upload_to_play_store(
+      skip_upload_apk: true,
+      skip_upload_aab: true,
+      skip_upload_metadata: true,
+      skip_upload_changelogs: true,
+      sync_image_upload: true # only images whose checksum changed
+    )
+  end
+
   desc "Upload the release bundle + release notes to the internal testing track"
   lane :internal do
     upload_to_play_store(
