@@ -470,5 +470,43 @@
   "circuitGateInputs": "Entradas de compuertas",
   "circuitOutput": "Salida",
   "circuitSwitches": "Interruptores",
-  "circuitAdGate": "Mira un breve video para desbloquear el circuito lógico de esta expresión."
+  "circuitAdGate": "Mira un breve video para desbloquear el circuito lógico de esta expresión.",
+  "simTitle": "Simulador de circuitos",
+  "simPartSwitch": "Interruptor",
+  "simPartLed": "LED",
+  "simPartConstant": "Constante",
+  "simPartGate": "Compuerta {name}",
+  "@simPartGate": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "simAddPart": "Agregar {name}",
+  "@simAddPart": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "simEmpty": "Agrega interruptores, compuertas y un LED desde la barra inferior para empezar.",
+  "simWireHint": "Toca la entrada a la que quieres conectar el cable.",
+  "simHowTo": "Cómo usarlo",
+  "simHowToTitle": "Cómo usar el simulador",
+  "simHowToBody": "• Agrega piezas desde la barra inferior.\n• Arrastra una pieza para moverla.\n• Toca la salida de una pieza (derecha) y luego una entrada (izquierda) para conectarlas.\n• Toca una entrada conectada para soltar su cable.\n• Toca un interruptor para cambiar su valor.\n• Mantén presionada una pieza para cambiar sus entradas o eliminarla.\n• Pellizca para hacer zoom y arrastra el fondo para moverte.\n\nEl tablero se guarda automáticamente.",
+  "simGotIt": "Entendido",
+  "simClearBoard": "Vaciar tablero",
+  "simClearTitle": "¿Vaciar el tablero?",
+  "simClearBody": "Se quitarán todas las piezas.",
+  "simClear": "Vaciar",
+  "simInputs": "Entradas",
+  "simRemoveConnections": "Quitar sus conexiones",
+  "simDeletePart": "Eliminar pieza",
+  "simReplaceTitle": "¿Reemplazar el tablero?",
+  "simReplaceBody": "El simulador tiene un circuito guardado. Si cargas el nuevo, se perderá.",
+  "simKeep": "Conservar",
+  "simReplace": "Reemplazar",
+  "simOpenInSimulator": "Abrir en el simulador"
 }

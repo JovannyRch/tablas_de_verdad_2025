@@ -3,6 +3,8 @@ import 'package:tablas_de_verdad_2025/class/circuit.dart';
 import 'package:tablas_de_verdad_2025/class/truth_table.dart';
 import 'package:tablas_de_verdad_2025/const/colors.dart';
 import 'package:tablas_de_verdad_2025/l10n/app_localizations.dart';
+import 'package:tablas_de_verdad_2025/screens/simulator_screen.dart';
+import 'package:tablas_de_verdad_2025/utils/analytics.dart';
 import 'package:tablas_de_verdad_2025/widget/circuit_view.dart';
 
 /// Logic circuit of an evaluated expression: standard, NAND-only or
@@ -183,6 +185,23 @@ class _CircuitPanelState extends State<CircuitPanel> {
               on: output,
             ),
           ],
+        ),
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
+          onPressed: () {
+            Analytics.instance.logEvent('simulator_open_from_circuit');
+            Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder:
+                    (_) => SimulatorScreen(
+                      circuit: circuit,
+                      positions: _layout.gatePositions,
+                    ),
+              ),
+            );
+          },
+          icon: const Icon(Icons.developer_board_outlined),
+          label: Text(t.simOpenInSimulator),
         ),
         if (_sources.variables.isNotEmpty) ...[
           const SizedBox(height: 20),

@@ -949,4 +949,81 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get circuitAdGate => '短い動画を見ると、この式の論理回路のロックが解除されます。';
+
+  @override
+  String get simTitle => '回路シミュレーター';
+
+  @override
+  String get simPartSwitch => 'スイッチ';
+
+  @override
+  String get simPartLed => 'LED';
+
+  @override
+  String get simPartConstant => '定数';
+
+  @override
+  String simPartGate(String name) {
+    return '$name ゲート';
+  }
+
+  @override
+  String simAddPart(String name) {
+    return '$name を追加';
+  }
+
+  @override
+  String get simEmpty => '下のバーからスイッチ、ゲート、LED を追加して始めましょう。';
+
+  @override
+  String get simWireHint => 'ケーブルをつなぎたい入力をタップしてください。';
+
+  @override
+  String get simHowTo => '使い方';
+
+  @override
+  String get simHowToTitle => 'シミュレーターの使い方';
+
+  @override
+  String get simHowToBody =>
+      '• 下のバーから部品を追加します。\n• 部品をドラッグして移動します。\n• 部品の出力（右）をタップしてから入力（左）をタップすると接続されます。\n• 接続済みの入力をタップするとケーブルが外れます。\n• スイッチをタップすると値が切り替わります。\n• 部品を長押しすると入力数の変更や削除ができます。\n• ピンチで拡大・縮小、背景をドラッグして移動します。\n\nボードは自動で保存されます。';
+
+  @override
+  String get simGotIt => 'わかりました';
+
+  @override
+  String get simClearBoard => 'ボードを空にする';
+
+  @override
+  String get simClearTitle => 'ボードを空にしますか？';
+
+  @override
+  String get simClearBody => 'すべての部品が削除されます。';
+
+  @override
+  String get simClear => '空にする';
+
+  @override
+  String get simInputs => '入力';
+
+  @override
+  String get simRemoveConnections => '接続を外す';
+
+  @override
+  String get simDeletePart => '部品を削除';
+
+  @override
+  String get simReplaceTitle => 'ボードを置き換えますか？';
+
+  @override
+  String get simReplaceBody => 'シミュレーターには保存済みの回路があります。新しい回路を読み込むと失われます。';
+
+  @override
+  String get simKeep => '残す';
+
+  @override
+  String get simReplace => '置き換える';
+
+  @override
+  String get simOpenInSimulator => 'シミュレーターで開く';
 }

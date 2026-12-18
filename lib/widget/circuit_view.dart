@@ -46,15 +46,15 @@ class CircuitPalette {
   final Color onLabel;
 }
 
-/// Posición de un nodo del dibujo: una compuerta real o un punto de paso que
-/// reserva un corredor horizontal para un cable que salta columnas.
+/// A node of the drawing: a real gate, or a waypoint that reserves a
+/// horizontal lane for a wire that skips columns.
 class _Node {
   _Node.gate(this.gate, this.column) : source = gate!.id;
   _Node.waypoint(this.source, this.column) : gate = null;
 
   final Gate? gate;
 
-  /// Compuerta cuya señal transporta este nodo.
+  /// Gate whose signal this node carries.
   final int source;
   final int column;
   double y = 0;
@@ -65,14 +65,14 @@ class _Node {
   bool get isWaypoint => gate == null;
 }
 
-/// Un tramo de cable entre dos columnas consecutivas.
+/// A wire segment between two consecutive columns.
 class _Hop {
   _Hop(this.from, this.to, this.pin);
 
   final _Node from;
   final _Node to;
 
-  /// Índice de la entrada de destino, o -1 si llega a un punto de paso.
+  /// Target input index, or -1 when it ends at a waypoint.
   final int pin;
   double trackX = 0;
 }
@@ -121,7 +121,7 @@ class CircuitLayout {
       if (gate.inputs.isEmpty) continue;
       level[gate.id] = 1 + gate.inputs.map((i) => level[i]).reduce(math.max);
     }
-    // La salida siempre ocupa la última columna, a la derecha de todo.
+    // The output always takes the last column, right of everything.
     level[circuit.output.id] = 0;
     level[circuit.output.id] = level.reduce(math.max) + 1;
     final columns = level[circuit.output.id] + 1;
@@ -162,8 +162,8 @@ class CircuitLayout {
       }
     }
 
-    // Columnas: las entradas conservan su orden; el resto se ordena por el
-    // promedio de altura de quien las alimenta para reducir cruces.
+    // Columns: inputs keep their order; the rest sort by the average height
+    // of what feeds them, to reduce crossings.
     final columnNodes = List.generate(
       columns,
       (c) => _nodes.where((n) => n.column == c).toList(),
@@ -188,7 +188,7 @@ class CircuitLayout {
                   n.predecessors.length;
       columnNodes[c].sort((a, b) => center(a).compareTo(center(b)));
       final height = stack(columnNodes[c]);
-      // Acerca la columna a la altura media de sus fuentes.
+      // Pull the column toward the mean height of its sources.
       final wanted =
           columnNodes[c].map(center).fold(0.0, (a, b) => a + b) /
           math.max(1, columnNodes[c].length);
@@ -198,7 +198,7 @@ class CircuitLayout {
       }
     }
 
-    // Pistas verticales: una por cada señal que cruza el canal.
+    // Vertical tracks: one per signal crossing the channel.
     var x = _margin;
     double maxBottom = 0;
     for (var c = 0; c < columns; c++) {
@@ -249,8 +249,8 @@ class CircuitLayout {
     );
   }
 
-  /// Punto donde llega el cable a la entrada [pin] de una compuerta de
-  /// [count] entradas dibujada en [rect].
+  /// Where the wire meets input [pin] of a [count]-input gate drawn in
+  /// [rect].
   static Offset inputPin(GateType type, int count, Rect rect, int pin) {
     final y = rect.top + rect.height * (pin + 1) / (count + 1);
     final inset = switch (type) {
@@ -268,13 +268,13 @@ class CircuitLayout {
     return 10 * math.sin(t * math.pi);
   }
 
-  /// Esquina superior izquierda de cada compuerta en el dibujo, por id.
+  /// Top-left corner of every gate in the drawing, by id.
   Map<int, Offset> get gatePositions => {
     for (final node in _nodes)
       if (!node.isWaypoint) node.gate!.id: _rectOf(node).topLeft,
   };
 
-  /// Rectángulos de los interruptores de entrada, para poder tocarlos.
+  /// Input switch rectangles, so they can be tapped.
   Map<String, Rect> get inputRects => {
     for (final node in _nodes)
       if (node.gate?.type == GateType.input) node.gate!.label: _rectOf(node),
@@ -287,7 +287,7 @@ class CircuitPainter extends CustomPainter {
   final CircuitLayout layout;
   final CircuitPalette palette;
 
-  /// Valor de cada compuerta por id.
+  /// Value of every gate, by id.
   final List<bool> values;
 
   @override
@@ -316,7 +316,7 @@ class CircuitPainter extends CustomPainter {
               .length;
       if (fanOut > 1) junctions[Offset(hop.trackX, end.dy)] = on;
     }
-    // Puntos de unión donde una señal se reparte.
+    // Junction dots where a signal fans out.
     for (final entry in junctions.entries) {
       canvas.drawCircle(
         entry.key,
@@ -346,7 +346,7 @@ class CircuitPainter extends CustomPainter {
     }
   }
 
-  /// Dibuja una compuerta (o entrada, constante o salida) en [rect].
+  /// Draws a gate (or input, constant or output) in [rect].
   static void drawGate(
     Canvas canvas,
     Gate gate,
@@ -513,8 +513,8 @@ class CircuitPainter extends CustomPainter {
       old.layout != layout || old.values != values || old.palette != palette;
 }
 
-/// Lienzo con zoom: muestra el circuito completo al abrirse y deja alternar
-/// entradas tocándolas.
+/// Zoomable canvas: fits the whole circuit on open and toggles inputs when
+/// they are tapped.
 class CircuitCanvas extends StatefulWidget {
   const CircuitCanvas({
     super.key,
@@ -527,7 +527,7 @@ class CircuitCanvas extends StatefulWidget {
   final List<bool> values;
   final ValueChanged<String> onToggle;
 
-  /// Alto del lienzo para que el circuito quepa a lo ancho de [width].
+  /// Canvas height so the circuit fits the given [width].
   static double heightFor(CircuitLayout layout, double width) {
     final scale = math.min(1.0, width / layout.size.width);
     return (layout.size.height * scale).clamp(160.0, 420.0);

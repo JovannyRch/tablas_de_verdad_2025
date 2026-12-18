@@ -982,4 +982,83 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get circuitAdGate =>
       'Assista a um vídeo curto para desbloquear o circuito lógico desta expressão.';
+
+  @override
+  String get simTitle => 'Simulador de circuitos';
+
+  @override
+  String get simPartSwitch => 'Chave';
+
+  @override
+  String get simPartLed => 'LED';
+
+  @override
+  String get simPartConstant => 'Constante';
+
+  @override
+  String simPartGate(String name) {
+    return 'Porta $name';
+  }
+
+  @override
+  String simAddPart(String name) {
+    return 'Adicionar $name';
+  }
+
+  @override
+  String get simEmpty =>
+      'Adicione chaves, portas e um LED pela barra inferior para começar.';
+
+  @override
+  String get simWireHint => 'Toque a entrada à qual deseja conectar o fio.';
+
+  @override
+  String get simHowTo => 'Como usar';
+
+  @override
+  String get simHowToTitle => 'Como usar o simulador';
+
+  @override
+  String get simHowToBody =>
+      '• Adicione peças pela barra inferior.\n• Arraste uma peça para movê-la.\n• Toque a saída de uma peça (direita) e depois uma entrada (esquerda) para conectá-las.\n• Toque uma entrada conectada para soltar seu fio.\n• Toque uma chave para mudar seu valor.\n• Mantenha uma peça pressionada para mudar suas entradas ou excluí-la.\n• Faça pinça para dar zoom e arraste o fundo para se mover.\n\nO quadro é salvo automaticamente.';
+
+  @override
+  String get simGotIt => 'Entendi';
+
+  @override
+  String get simClearBoard => 'Limpar quadro';
+
+  @override
+  String get simClearTitle => 'Limpar o quadro?';
+
+  @override
+  String get simClearBody => 'Todas as peças serão removidas.';
+
+  @override
+  String get simClear => 'Limpar';
+
+  @override
+  String get simInputs => 'Entradas';
+
+  @override
+  String get simRemoveConnections => 'Remover suas conexões';
+
+  @override
+  String get simDeletePart => 'Excluir peça';
+
+  @override
+  String get simReplaceTitle => 'Substituir o quadro?';
+
+  @override
+  String get simReplaceBody =>
+      'O simulador tem um circuito salvo. Se você carregar o novo, ele será perdido.';
+
+  @override
+  String get simKeep => 'Manter';
+
+  @override
+  String get simReplace => 'Substituir';
+
+  @override
+  String get simOpenInSimulator => 'Abrir no simulador';
 }

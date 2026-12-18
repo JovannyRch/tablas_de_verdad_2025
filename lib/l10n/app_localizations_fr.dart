@@ -987,4 +987,84 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get circuitAdGate =>
       'Regarde une courte vidéo pour débloquer le circuit logique de cette expression.';
+
+  @override
+  String get simTitle => 'Simulateur de circuits';
+
+  @override
+  String get simPartSwitch => 'Interrupteur';
+
+  @override
+  String get simPartLed => 'LED';
+
+  @override
+  String get simPartConstant => 'Constante';
+
+  @override
+  String simPartGate(String name) {
+    return 'Porte $name';
+  }
+
+  @override
+  String simAddPart(String name) {
+    return 'Ajouter $name';
+  }
+
+  @override
+  String get simEmpty =>
+      'Ajoute des interrupteurs, des portes et une LED depuis la barre du bas pour commencer.';
+
+  @override
+  String get simWireHint =>
+      'Touche l\'entrée à laquelle tu veux relier le fil.';
+
+  @override
+  String get simHowTo => 'Mode d\'emploi';
+
+  @override
+  String get simHowToTitle => 'Comment utiliser le simulateur';
+
+  @override
+  String get simHowToBody =>
+      '• Ajoute des pièces depuis la barre du bas.\n• Fais glisser une pièce pour la déplacer.\n• Touche la sortie d\'une pièce (à droite) puis une entrée (à gauche) pour les relier.\n• Touche une entrée reliée pour détacher son fil.\n• Touche un interrupteur pour changer sa valeur.\n• Appuie longuement sur une pièce pour changer ses entrées ou la supprimer.\n• Pince pour zoomer et fais glisser le fond pour te déplacer.\n\nLe tableau est enregistré automatiquement.';
+
+  @override
+  String get simGotIt => 'Compris';
+
+  @override
+  String get simClearBoard => 'Vider le tableau';
+
+  @override
+  String get simClearTitle => 'Vider le tableau ?';
+
+  @override
+  String get simClearBody => 'Toutes les pièces seront supprimées.';
+
+  @override
+  String get simClear => 'Vider';
+
+  @override
+  String get simInputs => 'Entrées';
+
+  @override
+  String get simRemoveConnections => 'Retirer ses connexions';
+
+  @override
+  String get simDeletePart => 'Supprimer la pièce';
+
+  @override
+  String get simReplaceTitle => 'Remplacer le tableau ?';
+
+  @override
+  String get simReplaceBody =>
+      'Le simulateur contient un circuit enregistré. Si tu charges le nouveau, il sera perdu.';
+
+  @override
+  String get simKeep => 'Garder';
+
+  @override
+  String get simReplace => 'Remplacer';
+
+  @override
+  String get simOpenInSimulator => 'Ouvrir dans le simulateur';
 }

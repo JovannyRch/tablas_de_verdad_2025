@@ -983,4 +983,83 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get circuitAdGate =>
       'Watch a short video to unlock the logic circuit for this expression.';
+
+  @override
+  String get simTitle => 'Circuit simulator';
+
+  @override
+  String get simPartSwitch => 'Switch';
+
+  @override
+  String get simPartLed => 'LED';
+
+  @override
+  String get simPartConstant => 'Constant';
+
+  @override
+  String simPartGate(String name) {
+    return '$name gate';
+  }
+
+  @override
+  String simAddPart(String name) {
+    return 'Add $name';
+  }
+
+  @override
+  String get simEmpty =>
+      'Add switches, gates and an LED from the bottom bar to get started.';
+
+  @override
+  String get simWireHint => 'Tap the input you want to connect the wire to.';
+
+  @override
+  String get simHowTo => 'How to use it';
+
+  @override
+  String get simHowToTitle => 'How to use the simulator';
+
+  @override
+  String get simHowToBody =>
+      '• Add parts from the bottom bar.\n• Drag a part to move it.\n• Tap a part\'s output (right) and then an input (left) to connect them.\n• Tap a connected input to release its wire.\n• Tap a switch to change its value.\n• Long-press a part to change its inputs or delete it.\n• Pinch to zoom and drag the background to move around.\n\nThe board is saved automatically.';
+
+  @override
+  String get simGotIt => 'Got it';
+
+  @override
+  String get simClearBoard => 'Clear board';
+
+  @override
+  String get simClearTitle => 'Clear the board?';
+
+  @override
+  String get simClearBody => 'All parts will be removed.';
+
+  @override
+  String get simClear => 'Clear';
+
+  @override
+  String get simInputs => 'Inputs';
+
+  @override
+  String get simRemoveConnections => 'Remove its connections';
+
+  @override
+  String get simDeletePart => 'Delete part';
+
+  @override
+  String get simReplaceTitle => 'Replace the board?';
+
+  @override
+  String get simReplaceBody =>
+      'The simulator has a saved circuit. Loading the new one will replace it.';
+
+  @override
+  String get simKeep => 'Keep';
+
+  @override
+  String get simReplace => 'Replace';
+
+  @override
+  String get simOpenInSimulator => 'Open in the simulator';
 }

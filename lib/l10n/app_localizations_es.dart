@@ -984,4 +984,84 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get circuitAdGate =>
       'Mira un breve video para desbloquear el circuito lógico de esta expresión.';
+
+  @override
+  String get simTitle => 'Simulador de circuitos';
+
+  @override
+  String get simPartSwitch => 'Interruptor';
+
+  @override
+  String get simPartLed => 'LED';
+
+  @override
+  String get simPartConstant => 'Constante';
+
+  @override
+  String simPartGate(String name) {
+    return 'Compuerta $name';
+  }
+
+  @override
+  String simAddPart(String name) {
+    return 'Agregar $name';
+  }
+
+  @override
+  String get simEmpty =>
+      'Agrega interruptores, compuertas y un LED desde la barra inferior para empezar.';
+
+  @override
+  String get simWireHint =>
+      'Toca la entrada a la que quieres conectar el cable.';
+
+  @override
+  String get simHowTo => 'Cómo usarlo';
+
+  @override
+  String get simHowToTitle => 'Cómo usar el simulador';
+
+  @override
+  String get simHowToBody =>
+      '• Agrega piezas desde la barra inferior.\n• Arrastra una pieza para moverla.\n• Toca la salida de una pieza (derecha) y luego una entrada (izquierda) para conectarlas.\n• Toca una entrada conectada para soltar su cable.\n• Toca un interruptor para cambiar su valor.\n• Mantén presionada una pieza para cambiar sus entradas o eliminarla.\n• Pellizca para hacer zoom y arrastra el fondo para moverte.\n\nEl tablero se guarda automáticamente.';
+
+  @override
+  String get simGotIt => 'Entendido';
+
+  @override
+  String get simClearBoard => 'Vaciar tablero';
+
+  @override
+  String get simClearTitle => '¿Vaciar el tablero?';
+
+  @override
+  String get simClearBody => 'Se quitarán todas las piezas.';
+
+  @override
+  String get simClear => 'Vaciar';
+
+  @override
+  String get simInputs => 'Entradas';
+
+  @override
+  String get simRemoveConnections => 'Quitar sus conexiones';
+
+  @override
+  String get simDeletePart => 'Eliminar pieza';
+
+  @override
+  String get simReplaceTitle => '¿Reemplazar el tablero?';
+
+  @override
+  String get simReplaceBody =>
+      'El simulador tiene un circuito guardado. Si cargas el nuevo, se perderá.';
+
+  @override
+  String get simKeep => 'Conservar';
+
+  @override
+  String get simReplace => 'Reemplazar';
+
+  @override
+  String get simOpenInSimulator => 'Abrir en el simulador';
 }

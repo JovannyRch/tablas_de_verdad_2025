@@ -985,4 +985,84 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get circuitAdGate =>
       'Посмотрите короткое видео, чтобы открыть логическую схему этого выражения.';
+
+  @override
+  String get simTitle => 'Симулятор схем';
+
+  @override
+  String get simPartSwitch => 'Переключатель';
+
+  @override
+  String get simPartLed => 'Светодиод';
+
+  @override
+  String get simPartConstant => 'Константа';
+
+  @override
+  String simPartGate(String name) {
+    return 'Элемент $name';
+  }
+
+  @override
+  String simAddPart(String name) {
+    return 'Добавить $name';
+  }
+
+  @override
+  String get simEmpty =>
+      'Добавьте переключатели, логические элементы и светодиод с нижней панели, чтобы начать.';
+
+  @override
+  String get simWireHint =>
+      'Нажмите на вход, к которому нужно подключить провод.';
+
+  @override
+  String get simHowTo => 'Как пользоваться';
+
+  @override
+  String get simHowToTitle => 'Как пользоваться симулятором';
+
+  @override
+  String get simHowToBody =>
+      '• Добавляйте детали с нижней панели.\n• Перетащите деталь, чтобы переместить её.\n• Нажмите на выход детали (справа), затем на вход (слева), чтобы соединить их.\n• Нажмите на подключённый вход, чтобы отсоединить провод.\n• Нажмите на переключатель, чтобы изменить его значение.\n• Удерживайте деталь, чтобы изменить число входов или удалить её.\n• Сведите пальцы для масштаба и перетаскивайте фон для перемещения.\n\nДоска сохраняется автоматически.';
+
+  @override
+  String get simGotIt => 'Понятно';
+
+  @override
+  String get simClearBoard => 'Очистить доску';
+
+  @override
+  String get simClearTitle => 'Очистить доску?';
+
+  @override
+  String get simClearBody => 'Все детали будут удалены.';
+
+  @override
+  String get simClear => 'Очистить';
+
+  @override
+  String get simInputs => 'Входы';
+
+  @override
+  String get simRemoveConnections => 'Убрать соединения';
+
+  @override
+  String get simDeletePart => 'Удалить деталь';
+
+  @override
+  String get simReplaceTitle => 'Заменить доску?';
+
+  @override
+  String get simReplaceBody =>
+      'В симуляторе есть сохранённая схема. Если загрузить новую, она будет потеряна.';
+
+  @override
+  String get simKeep => 'Оставить';
+
+  @override
+  String get simReplace => 'Заменить';
+
+  @override
+  String get simOpenInSimulator => 'Открыть в симуляторе';
 }

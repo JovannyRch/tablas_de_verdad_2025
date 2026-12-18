@@ -129,6 +129,15 @@ class AppDrawer extends StatelessWidget {
                   },
                 ),
                 _DrawerTile(
+                  icon: Icons.developer_board_outlined,
+                  title: t.simTitle,
+                  onTap: () {
+                    Analytics.instance.logEvent('simulator_open');
+                    Navigator.pop(context);
+                    Navigator.pushNamed(context, Routes.simulator);
+                  },
+                ),
+                _DrawerTile(
                   icon: FontAwesomeIcons.youtube,
                   title: t.youtubeChannel,
                   iconColor: Theme.of(context).colorScheme.error,

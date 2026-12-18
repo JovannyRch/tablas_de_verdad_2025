@@ -1882,6 +1882,150 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Mira un breve video para desbloquear el circuito lógico de esta expresión.'**
   String get circuitAdGate;
+
+  /// No description provided for @simTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Simulador de circuitos'**
+  String get simTitle;
+
+  /// No description provided for @simPartSwitch.
+  ///
+  /// In es, this message translates to:
+  /// **'Interruptor'**
+  String get simPartSwitch;
+
+  /// No description provided for @simPartLed.
+  ///
+  /// In es, this message translates to:
+  /// **'LED'**
+  String get simPartLed;
+
+  /// No description provided for @simPartConstant.
+  ///
+  /// In es, this message translates to:
+  /// **'Constante'**
+  String get simPartConstant;
+
+  /// No description provided for @simPartGate.
+  ///
+  /// In es, this message translates to:
+  /// **'Compuerta {name}'**
+  String simPartGate(String name);
+
+  /// No description provided for @simAddPart.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar {name}'**
+  String simAddPart(String name);
+
+  /// No description provided for @simEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Agrega interruptores, compuertas y un LED desde la barra inferior para empezar.'**
+  String get simEmpty;
+
+  /// No description provided for @simWireHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca la entrada a la que quieres conectar el cable.'**
+  String get simWireHint;
+
+  /// No description provided for @simHowTo.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo usarlo'**
+  String get simHowTo;
+
+  /// No description provided for @simHowToTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo usar el simulador'**
+  String get simHowToTitle;
+
+  /// No description provided for @simHowToBody.
+  ///
+  /// In es, this message translates to:
+  /// **'• Agrega piezas desde la barra inferior.\n• Arrastra una pieza para moverla.\n• Toca la salida de una pieza (derecha) y luego una entrada (izquierda) para conectarlas.\n• Toca una entrada conectada para soltar su cable.\n• Toca un interruptor para cambiar su valor.\n• Mantén presionada una pieza para cambiar sus entradas o eliminarla.\n• Pellizca para hacer zoom y arrastra el fondo para moverte.\n\nEl tablero se guarda automáticamente.'**
+  String get simHowToBody;
+
+  /// No description provided for @simGotIt.
+  ///
+  /// In es, this message translates to:
+  /// **'Entendido'**
+  String get simGotIt;
+
+  /// No description provided for @simClearBoard.
+  ///
+  /// In es, this message translates to:
+  /// **'Vaciar tablero'**
+  String get simClearBoard;
+
+  /// No description provided for @simClearTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Vaciar el tablero?'**
+  String get simClearTitle;
+
+  /// No description provided for @simClearBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Se quitarán todas las piezas.'**
+  String get simClearBody;
+
+  /// No description provided for @simClear.
+  ///
+  /// In es, this message translates to:
+  /// **'Vaciar'**
+  String get simClear;
+
+  /// No description provided for @simInputs.
+  ///
+  /// In es, this message translates to:
+  /// **'Entradas'**
+  String get simInputs;
+
+  /// No description provided for @simRemoveConnections.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar sus conexiones'**
+  String get simRemoveConnections;
+
+  /// No description provided for @simDeletePart.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar pieza'**
+  String get simDeletePart;
+
+  /// No description provided for @simReplaceTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Reemplazar el tablero?'**
+  String get simReplaceTitle;
+
+  /// No description provided for @simReplaceBody.
+  ///
+  /// In es, this message translates to:
+  /// **'El simulador tiene un circuito guardado. Si cargas el nuevo, se perderá.'**
+  String get simReplaceBody;
+
+  /// No description provided for @simKeep.
+  ///
+  /// In es, this message translates to:
+  /// **'Conservar'**
+  String get simKeep;
+
+  /// No description provided for @simReplace.
+  ///
+  /// In es, this message translates to:
+  /// **'Reemplazar'**
+  String get simReplace;
+
+  /// No description provided for @simOpenInSimulator.
+  ///
+  /// In es, this message translates to:
+  /// **'Abrir en el simulador'**
+  String get simOpenInSimulator;
 }
 
 class _AppLocalizationsDelegate

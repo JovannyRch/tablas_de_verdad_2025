@@ -943,4 +943,81 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get circuitAdGate => '观看一段短视频即可解锁此表达式的逻辑电路。';
+
+  @override
+  String get simTitle => '电路模拟器';
+
+  @override
+  String get simPartSwitch => '开关';
+
+  @override
+  String get simPartLed => 'LED';
+
+  @override
+  String get simPartConstant => '常量';
+
+  @override
+  String simPartGate(String name) {
+    return '$name 门';
+  }
+
+  @override
+  String simAddPart(String name) {
+    return '添加 $name';
+  }
+
+  @override
+  String get simEmpty => '从底部栏添加开关、逻辑门和一个 LED 即可开始。';
+
+  @override
+  String get simWireHint => '点按你要连接导线的输入端。';
+
+  @override
+  String get simHowTo => '使用方法';
+
+  @override
+  String get simHowToTitle => '如何使用模拟器';
+
+  @override
+  String get simHowToBody =>
+      '• 从底部栏添加元件。\n• 拖动元件即可移动。\n• 先点按一个元件的输出端（右侧），再点按一个输入端（左侧）即可连接。\n• 点按已连接的输入端可断开导线。\n• 点按开关可切换其值。\n• 长按元件可更改输入数量或删除它。\n• 双指缩放，拖动背景可移动视图。\n\n电路板会自动保存。';
+
+  @override
+  String get simGotIt => '知道了';
+
+  @override
+  String get simClearBoard => '清空电路板';
+
+  @override
+  String get simClearTitle => '清空电路板？';
+
+  @override
+  String get simClearBody => '所有元件都会被移除。';
+
+  @override
+  String get simClear => '清空';
+
+  @override
+  String get simInputs => '输入';
+
+  @override
+  String get simRemoveConnections => '移除其连接';
+
+  @override
+  String get simDeletePart => '删除元件';
+
+  @override
+  String get simReplaceTitle => '替换电路板？';
+
+  @override
+  String get simReplaceBody => '模拟器中已有保存的电路。加载新电路会覆盖它。';
+
+  @override
+  String get simKeep => '保留';
+
+  @override
+  String get simReplace => '替换';
+
+  @override
+  String get simOpenInSimulator => '在模拟器中打开';
 }

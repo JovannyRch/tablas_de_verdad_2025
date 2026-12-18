@@ -985,4 +985,83 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get circuitAdGate =>
       'Guarda un breve video per sbloccare il circuito logico di questa espressione.';
+
+  @override
+  String get simTitle => 'Simulatore di circuiti';
+
+  @override
+  String get simPartSwitch => 'Interruttore';
+
+  @override
+  String get simPartLed => 'LED';
+
+  @override
+  String get simPartConstant => 'Costante';
+
+  @override
+  String simPartGate(String name) {
+    return 'Porta $name';
+  }
+
+  @override
+  String simAddPart(String name) {
+    return 'Aggiungi $name';
+  }
+
+  @override
+  String get simEmpty =>
+      'Aggiungi interruttori, porte e un LED dalla barra in basso per iniziare.';
+
+  @override
+  String get simWireHint => 'Tocca l\'ingresso a cui vuoi collegare il filo.';
+
+  @override
+  String get simHowTo => 'Come si usa';
+
+  @override
+  String get simHowToTitle => 'Come usare il simulatore';
+
+  @override
+  String get simHowToBody =>
+      '• Aggiungi pezzi dalla barra in basso.\n• Trascina un pezzo per spostarlo.\n• Tocca l\'uscita di un pezzo (a destra) e poi un ingresso (a sinistra) per collegarli.\n• Tocca un ingresso collegato per staccarne il filo.\n• Tocca un interruttore per cambiarne il valore.\n• Tieni premuto un pezzo per cambiarne gli ingressi o eliminarlo.\n• Pizzica per lo zoom e trascina lo sfondo per spostarti.\n\nLa lavagna viene salvata automaticamente.';
+
+  @override
+  String get simGotIt => 'Capito';
+
+  @override
+  String get simClearBoard => 'Svuota lavagna';
+
+  @override
+  String get simClearTitle => 'Svuotare la lavagna?';
+
+  @override
+  String get simClearBody => 'Verranno rimossi tutti i pezzi.';
+
+  @override
+  String get simClear => 'Svuota';
+
+  @override
+  String get simInputs => 'Ingressi';
+
+  @override
+  String get simRemoveConnections => 'Rimuovi i collegamenti';
+
+  @override
+  String get simDeletePart => 'Elimina pezzo';
+
+  @override
+  String get simReplaceTitle => 'Sostituire la lavagna?';
+
+  @override
+  String get simReplaceBody =>
+      'Il simulatore ha un circuito salvato. Se carichi quello nuovo, andrà perso.';
+
+  @override
+  String get simKeep => 'Mantieni';
+
+  @override
+  String get simReplace => 'Sostituisci';
+
+  @override
+  String get simOpenInSimulator => 'Apri nel simulatore';
 }

@@ -130,6 +130,11 @@ Future<void> showAppMoreSheet(BuildContext context) {
               title: Text(t.numberSystems),
               onTap: () => _open(sheetContext, context, Routes.numberSystems),
             ),
+            ListTile(
+              leading: const Icon(Icons.developer_board_outlined),
+              title: Text(t.simTitle),
+              onTap: () => _open(sheetContext, context, Routes.simulator),
+            ),
             const Divider(),
             ListTile(
               leading: const Icon(Icons.settings_outlined),

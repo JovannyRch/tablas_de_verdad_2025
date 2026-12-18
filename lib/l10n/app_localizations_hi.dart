@@ -981,4 +981,84 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get circuitAdGate =>
       'इस व्यंजक का लॉजिक सर्किट अनलॉक करने के लिए एक छोटा वीडियो देखें।';
+
+  @override
+  String get simTitle => 'सर्किट सिम्युलेटर';
+
+  @override
+  String get simPartSwitch => 'स्विच';
+
+  @override
+  String get simPartLed => 'LED';
+
+  @override
+  String get simPartConstant => 'स्थिरांक';
+
+  @override
+  String simPartGate(String name) {
+    return '$name गेट';
+  }
+
+  @override
+  String simAddPart(String name) {
+    return '$name जोड़ें';
+  }
+
+  @override
+  String get simEmpty =>
+      'शुरू करने के लिए नीचे की पट्टी से स्विच, गेट और एक LED जोड़ें।';
+
+  @override
+  String get simWireHint =>
+      'उस इनपुट पर टैप करें जिससे आप तार जोड़ना चाहते हैं।';
+
+  @override
+  String get simHowTo => 'कैसे उपयोग करें';
+
+  @override
+  String get simHowToTitle => 'सिम्युलेटर का उपयोग कैसे करें';
+
+  @override
+  String get simHowToBody =>
+      '• नीचे की पट्टी से पुर्ज़े जोड़ें।\n• किसी पुर्ज़े को खिसकाने के लिए उसे खींचें।\n• जोड़ने के लिए किसी पुर्ज़े के आउटपुट (दाएँ) पर और फिर किसी इनपुट (बाएँ) पर टैप करें।\n• जुड़े हुए इनपुट पर टैप करके उसका तार हटाएँ।\n• स्विच का मान बदलने के लिए उस पर टैप करें।\n• इनपुट बदलने या हटाने के लिए पुर्ज़े को देर तक दबाएँ।\n• ज़ूम के लिए पिंच करें और घूमने के लिए पृष्ठभूमि खींचें।\n\nबोर्ड अपने आप सहेजा जाता है।';
+
+  @override
+  String get simGotIt => 'समझ गया';
+
+  @override
+  String get simClearBoard => 'बोर्ड खाली करें';
+
+  @override
+  String get simClearTitle => 'बोर्ड खाली करें?';
+
+  @override
+  String get simClearBody => 'सभी पुर्ज़े हटा दिए जाएँगे।';
+
+  @override
+  String get simClear => 'खाली करें';
+
+  @override
+  String get simInputs => 'इनपुट';
+
+  @override
+  String get simRemoveConnections => 'इसके कनेक्शन हटाएँ';
+
+  @override
+  String get simDeletePart => 'पुर्ज़ा हटाएँ';
+
+  @override
+  String get simReplaceTitle => 'बोर्ड बदलें?';
+
+  @override
+  String get simReplaceBody =>
+      'सिम्युलेटर में एक सहेजा हुआ सर्किट है। नया लोड करने पर वह खो जाएगा।';
+
+  @override
+  String get simKeep => 'रखें';
+
+  @override
+  String get simReplace => 'बदलें';
+
+  @override
+  String get simOpenInSimulator => 'सिम्युलेटर में खोलें';
 }

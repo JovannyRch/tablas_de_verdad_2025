@@ -987,4 +987,84 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get circuitAdGate =>
       'Sieh dir ein kurzes Video an, um die Logikschaltung dieses Ausdrucks freizuschalten.';
+
+  @override
+  String get simTitle => 'Schaltungssimulator';
+
+  @override
+  String get simPartSwitch => 'Schalter';
+
+  @override
+  String get simPartLed => 'LED';
+
+  @override
+  String get simPartConstant => 'Konstante';
+
+  @override
+  String simPartGate(String name) {
+    return '$name-Gatter';
+  }
+
+  @override
+  String simAddPart(String name) {
+    return '$name hinzufügen';
+  }
+
+  @override
+  String get simEmpty =>
+      'Füge über die untere Leiste Schalter, Gatter und eine LED hinzu, um zu beginnen.';
+
+  @override
+  String get simWireHint =>
+      'Tippe auf den Eingang, mit dem du das Kabel verbinden willst.';
+
+  @override
+  String get simHowTo => 'So funktioniert\'s';
+
+  @override
+  String get simHowToTitle => 'So benutzt du den Simulator';
+
+  @override
+  String get simHowToBody =>
+      '• Füge Bauteile über die untere Leiste hinzu.\n• Ziehe ein Bauteil, um es zu verschieben.\n• Tippe auf den Ausgang eines Bauteils (rechts) und dann auf einen Eingang (links), um sie zu verbinden.\n• Tippe auf einen verbundenen Eingang, um sein Kabel zu lösen.\n• Tippe auf einen Schalter, um seinen Wert zu ändern.\n• Halte ein Bauteil gedrückt, um seine Eingänge zu ändern oder es zu löschen.\n• Zum Zoomen zwei Finger spreizen; ziehe den Hintergrund, um dich zu bewegen.\n\nDas Board wird automatisch gespeichert.';
+
+  @override
+  String get simGotIt => 'Verstanden';
+
+  @override
+  String get simClearBoard => 'Board leeren';
+
+  @override
+  String get simClearTitle => 'Board leeren?';
+
+  @override
+  String get simClearBody => 'Alle Bauteile werden entfernt.';
+
+  @override
+  String get simClear => 'Leeren';
+
+  @override
+  String get simInputs => 'Eingänge';
+
+  @override
+  String get simRemoveConnections => 'Verbindungen entfernen';
+
+  @override
+  String get simDeletePart => 'Bauteil löschen';
+
+  @override
+  String get simReplaceTitle => 'Board ersetzen?';
+
+  @override
+  String get simReplaceBody =>
+      'Im Simulator ist eine Schaltung gespeichert. Wenn du die neue lädst, geht sie verloren.';
+
+  @override
+  String get simKeep => 'Behalten';
+
+  @override
+  String get simReplace => 'Ersetzen';
+
+  @override
+  String get simOpenInSimulator => 'Im Simulator öffnen';
 }
