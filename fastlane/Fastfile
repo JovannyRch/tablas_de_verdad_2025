@@ -1,0 +1,63 @@
+# Store listing + release automation for Google Play.
+# Text lives in fastlane/metadata/android/<locale>/ (one folder per language).
+# Release notes: changelogs/<versionCode>.txt, versionCode from pubspec.yaml.
+
+default_platform(:android)
+
+AAB = "../build/app/outputs/bundle/release/app-release.aab"
+
+platform :android do
+  desc "Download what Play has now into fastlane/play_current/ (git-ignored) to compare; never touches metadata/"
+  lane :pull_listing do
+    sh("cd .. && rm -rf fastlane/play_current && fastlane supply init --metadata_path fastlane/play_current --skip_download_images true")
+  end
+
+  desc "Check the key and the listing without changing anything on Play"
+  lane :check do
+    validate_play_store_json_key
+    upload_to_play_store(
+      validate_only: true,
+      skip_upload_apk: true,
+      skip_upload_aab: true,
+      skip_upload_changelogs: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+
+  desc "Upload title, short and full description in every language"
+  lane :listing do
+    upload_to_play_store(
+      skip_upload_apk: true,
+      skip_upload_aab: true,
+      skip_upload_changelogs: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+
+  desc "Upload the release bundle + release notes to the internal testing track"
+  lane :internal do
+    upload_to_play_store(
+      track: "internal",
+      aab: AAB,
+      skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+
+  desc "Promote internal → production (staged rollout, default 20%)"
+  lane :promote do |options|
+    upload_to_play_store(
+      track: "internal",
+      track_promote_to: "production",
+      rollout: (options[:rollout] || "0.2").to_s,
+      skip_upload_apk: true,
+      skip_upload_aab: true,
+      skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+end

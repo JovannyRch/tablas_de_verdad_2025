@@ -1,0 +1,8 @@
+What's new in 4.2:
+• Circuit tab: see your expression as logic gates (standard, NAND-only or NOR-only)
+• Free circuit simulator: build and test your own circuits
+• Number systems calculator: binary, octal, decimal and hex
+• Karnaugh maps: don't-care cells (X), 5 variables and multiple outputs
+• Share circuits and maps as images
+• Logic gates in the operator theory cards
+• Improvements and fixes

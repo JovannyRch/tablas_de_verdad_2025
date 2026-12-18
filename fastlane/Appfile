@@ -1,0 +1,4 @@
+# Google Play service-account key. Lives OUTSIDE the repo; never commit it.
+# Override with: PLAY_JSON_KEY=/path/to/key.json fastlane <lane>
+json_key_file(ENV["PLAY_JSON_KEY"] || File.expand_path("~/.config/play/tablas.json"))
+package_name("com.jovannyrch.tablasdeverdad")

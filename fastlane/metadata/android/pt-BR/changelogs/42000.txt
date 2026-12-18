@@ -1,0 +1,8 @@
+Novidades da 4.2:
+• Aba Circuito: veja sua expressão como portas lógicas (padrão, só NAND ou só NOR)
+• Simulador de circuitos grátis: monte e teste seus próprios circuitos
+• Calculadora de sistemas numéricos: binário, octal, decimal e hexadecimal
+• Mapas de Karnaugh: células «tanto faz» (X), 5 variáveis e várias saídas
+• Compartilhe circuitos e mapas como imagem
+• Portas lógicas na teoria de cada operador
+• Melhorias e correções

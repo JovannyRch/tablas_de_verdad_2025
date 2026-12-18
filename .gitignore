@@ -43,3 +43,12 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# fastlane: run artifacts and any Play service-account key
+fastlane/report.xml
+fastlane/README.md
+fastlane/Preview.html
+fastlane/test_output
+*play*key*.json
+*service-account*.json
+fastlane/play_current/

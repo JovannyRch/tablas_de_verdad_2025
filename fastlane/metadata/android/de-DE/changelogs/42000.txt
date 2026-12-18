@@ -1,0 +1,8 @@
+Neu in 4.2:
+• Tab „Schaltung“: dein Ausdruck als Logikgatter (Standard, nur NAND oder nur NOR)
+• Kostenloser Schaltungssimulator: baue und teste eigene Schaltungen
+• Zahlensystem-Rechner: binär, oktal, dezimal und hexadezimal
+• Karnaugh-Diagramme: „Egal“-Zellen (X), 5 Variablen und mehrere Ausgänge
+• Schaltungen und Diagramme als Bild teilen
+• Logikgatter in der Theorie zu jedem Operator
+• Verbesserungen und Fehlerbehebungen

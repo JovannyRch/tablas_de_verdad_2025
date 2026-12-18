@@ -1,0 +1,8 @@
+Novità della 4.2:
+• Scheda Circuito: la tua espressione come porte logiche (standard, solo NAND o solo NOR)
+• Simulatore di circuiti gratuito: costruisci e prova i tuoi circuiti
+• Calcolatrice di sistemi numerici: binario, ottale, decimale ed esadecimale
+• Mappe di Karnaugh: celle «indifferenti» (X), 5 variabili e più uscite
+• Condividi circuiti e mappe come immagine
+• Porte logiche nella teoria di ogni operatore
+• Miglioramenti e correzioni

@@ -1,0 +1,1 @@
+Tabelas-verdade passo a passo, simplificação, Karnaugh e circuitos lógicos.

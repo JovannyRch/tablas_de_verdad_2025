@@ -1,0 +1,51 @@
+Tu étudies la logique, les mathématiques discrètes ou l'informatique ? Tables de Vérité résout tes expressions logiques pas à pas et t'aide à comprendre chaque résultat, pas seulement à le recopier.
+
+📊 TABLES DE VÉRITÉ PAS À PAS
+• Saisis n'importe quelle expression avec des variables (A-Z, a-z) ou en notation booléenne (A·B + C')
+• Table complète et résolution pas à pas de chaque opération
+• Découvre s'il s'agit d'une Tautologie ✅, d'une Contradiction ❌ ou d'une Contingence ⚠️
+• Format V/F ou 1/0 et ordre des mintermes au choix
+
+⚡ PLUS DE 15 OPÉRATEURS
+Négation, conjonction, disjonction, implication, équivalence, XOR, NAND, NOR et leurs négations. Appuie longuement sur une touche pour voir sa définition, sa table et sa porte logique.
+
+🧮 ANALYSE AVANCÉE
+• Simplification algébrique avec le nom de chaque loi appliquée
+• Formes normales conjonctive et disjonctive (FNC / FND)
+• Tableaux de Karnaugh de 2 à 5 variables, SOP et POS, avec les groupes dessinés
+
+🔌 CIRCUITS LOGIQUES (NOUVEAU)
+• Vois ton expression sous forme de circuit : standard, NAND seul ou NOR seul
+• Touche les entrées et regarde la sortie s'allumer
+• Simulateur libre : construis tes propres circuits avec interrupteurs, portes et LED
+
+🔁 DE LA TABLE À L'EXPRESSION (NOUVEAU)
+Marque les lignes qui valent 1, 0 ou « indifférent » (X) et obtiens l'expression minimale. Jusqu'à 5 variables et plusieurs sorties à la fois.
+
+🔢 SYSTÈMES DE NUMÉRATION (NOUVEAU)
+Convertis entre binaire, octal, décimal et hexadécimal avec la démarche complète, le complément à deux et les opérations bit à bit.
+
+🎯 S'ENTRAÎNER ET APPRENDRE
+• Mode entraînement et quiz
+• Complète la table : exercices à remplir
+• Vérificateur d'équivalence entre deux expressions
+• Validateur d'arguments (prémisses et conclusion)
+• Bibliothèque de plus de 100 expressions d'exemple
+
+📱 CONÇUE POUR ÉTUDIER
+• Historique et favoris
+• Export PDF et partage des circuits et tableaux en image
+• Mode clair et sombre
+• 10 langues : Español, English, Português, Français, Deutsch, Italiano, Русский, 中文, 日本語, हिन्दी
+
+💎 VERSION PRO (achat unique)
+• Sans publicité
+• Opérateurs premium sans limite quotidienne
+• Simplification, formes normales, Karnaugh et circuits sans publicité
+• Bibliothèque complète
+• PDF avec formes normales, Karnaugh et simplification
+
+🎓 IDÉALE POUR
+Logique propositionnelle, mathématiques discrètes, électronique numérique, informatique, ingénierie et préparation aux examens.
+
+Questions ou suggestions ? Écris à jovannyrch@gmail.com

@@ -1,0 +1,51 @@
+Du lernst Logik, diskrete Mathematik oder Informatik? Wahrheitstabellen löst deine logischen Ausdrücke Schritt für Schritt und hilft dir, jedes Ergebnis zu verstehen, statt es nur abzuschreiben.
+
+📊 WAHRHEITSTABELLEN SCHRITT FÜR SCHRITT
+• Gib jeden Ausdruck mit Variablen (A-Z, a-z) oder in boolescher Schreibweise (A·B + C') ein
+• Vollständige Tabelle und jede Operation Schritt für Schritt
+• Erkenne, ob es eine Tautologie ✅, ein Widerspruch ❌ oder eine Kontingenz ⚠️ ist
+• Format W/F oder 1/0 und Reihenfolge der Minterme nach Wunsch
+
+⚡ ÜBER 15 OPERATOREN
+Negation, Konjunktion, Disjunktion, Implikation, Äquivalenz, XOR, NAND, NOR und ihre Negationen. Halte eine Taste gedrückt, um Definition, Tabelle und Logikgatter zu sehen.
+
+🧮 ERWEITERTE ANALYSE
+• Algebraische Vereinfachung mit dem Namen jedes angewandten Gesetzes
+• Konjunktive und disjunktive Normalform (KNF / DNF)
+• Karnaugh-Diagramme mit 2 bis 5 Variablen, SOP und POS, mit eingezeichneten Gruppen
+
+🔌 LOGISCHE SCHALTUNGEN (NEU)
+• Sieh deinen Ausdruck als Schaltung: Standard, nur NAND oder nur NOR
+• Tippe auf die Eingänge und sieh, wie der Ausgang aufleuchtet
+• Freier Simulator: baue eigene Schaltungen mit Schaltern, Gattern und LEDs
+
+🔁 VON DER TABELLE ZUM AUSDRUCK (NEU)
+Markiere die Zeilen mit 1, 0 oder „egal“ (X) und erhalte den minimalen Ausdruck. Bis zu 5 Variablen und mehrere Ausgänge gleichzeitig.
+
+🔢 ZAHLENSYSTEME (NEU)
+Rechne zwischen Binär-, Oktal-, Dezimal- und Hexadezimalsystem um – mit vollständigem Rechenweg, Zweierkomplement und bitweisen Operationen.
+
+🎯 ÜBEN UND LERNEN
+• Übungsmodus und Quiz
+• Tabelle ausfüllen: Übungen zum Ergänzen
+• Äquivalenzprüfung zweier Ausdrücke
+• Prüfung von Argumenten (Prämissen und Schluss)
+• Bibliothek mit über 100 Beispielausdrücken
+
+📱 GEMACHT ZUM LERNEN
+• Verlauf und Favoriten
+• PDF-Export und Teilen von Schaltungen und Diagrammen als Bild
+• Heller und dunkler Modus
+• 10 Sprachen: Español, English, Português, Français, Deutsch, Italiano, Русский, 中文, 日本語, हिन्दी
+
+💎 PRO-VERSION (Einmalkauf)
+• Keine Werbung
+• Premium-Operatoren ohne Tageslimit
+• Vereinfachung, Normalformen, Karnaugh und Schaltungen ohne Werbung
+• Vollständige Bibliothek
+• PDF mit Normalformen, Karnaugh und Vereinfachung
+
+🎓 IDEAL FÜR
+Aussagenlogik, diskrete Mathematik, Digitaltechnik, Informatik, Ingenieurwesen und Prüfungsvorbereitung.
+
+Fragen oder Vorschläge? Schreib an jovannyrch@gmail.com

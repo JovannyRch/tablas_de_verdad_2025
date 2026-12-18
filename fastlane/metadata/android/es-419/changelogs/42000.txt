@@ -1,0 +1,8 @@
+Novedades de la 4.2:
+• Pestaña Circuito: mira tu expresión como compuertas lógicas (estándar, solo NAND o solo NOR)
+• Simulador de circuitos gratis: arma y prueba tus propios circuitos
+• Calculadora de sistemas numéricos: binario, octal, decimal y hexadecimal
+• Mapas de Karnaugh: celdas «no importa» (X), 5 variables y varias salidas
+• Comparte circuitos y mapas como imagen
+• Compuertas lógicas en la teoría de cada operador
+• Mejoras y correcciones
