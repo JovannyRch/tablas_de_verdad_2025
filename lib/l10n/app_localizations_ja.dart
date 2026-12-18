@@ -1044,4 +1044,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get ttxAllOutputs => 'すべての出力';
+
+  @override
+  String get shareImage => '画像を共有';
+
+  @override
+  String get shareImageError => '画像を共有できませんでした。';
+
+  @override
+  String get theoryLogicGate => '論理ゲート';
 }

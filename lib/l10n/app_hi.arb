@@ -329,5 +329,8 @@
   "ttxOutputs": "आउटपुट",
   "ttxAddOutput": "आउटपुट जोड़ें",
   "ttxRemoveOutput": "आउटपुट {name} हटाएँ",
-  "ttxAllOutputs": "सभी आउटपुट"
+  "ttxAllOutputs": "सभी आउटपुट",
+  "shareImage": "छवि साझा करें",
+  "shareImageError": "छवि साझा नहीं की जा सकी।",
+  "theoryLogicGate": "लॉजिक गेट"
 }

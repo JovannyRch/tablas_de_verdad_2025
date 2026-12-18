@@ -329,5 +329,8 @@
   "ttxOutputs": "输出",
   "ttxAddOutput": "添加输出",
   "ttxRemoveOutput": "移除输出 {name}",
-  "ttxAllOutputs": "所有输出"
+  "ttxAllOutputs": "所有输出",
+  "shareImage": "分享图片",
+  "shareImageError": "无法分享图片。",
+  "theoryLogicGate": "逻辑门"
 }

@@ -329,5 +329,8 @@
   "ttxOutputs": "出力",
   "ttxAddOutput": "出力を追加",
   "ttxRemoveOutput": "出力 {name} を削除",
-  "ttxAllOutputs": "すべての出力"
+  "ttxAllOutputs": "すべての出力",
+  "shareImage": "画像を共有",
+  "shareImageError": "画像を共有できませんでした。",
+  "theoryLogicGate": "論理ゲート"
 }

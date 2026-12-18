@@ -329,5 +329,8 @@
   "ttxOutputs": "Sorties",
   "ttxAddOutput": "Ajouter une sortie",
   "ttxRemoveOutput": "Retirer la sortie {name}",
-  "ttxAllOutputs": "Toutes les sorties"
+  "ttxAllOutputs": "Toutes les sorties",
+  "shareImage": "Partager l'image",
+  "shareImageError": "Impossible de partager l'image.",
+  "theoryLogicGate": "Porte logique"
 }

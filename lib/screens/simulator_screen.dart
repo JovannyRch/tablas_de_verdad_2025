@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tablas_de_verdad_2025/class/circuit.dart';
 import 'package:tablas_de_verdad_2025/class/simulator.dart';
 import 'package:tablas_de_verdad_2025/l10n/app_localizations.dart';
+import 'package:tablas_de_verdad_2025/utils/share_image.dart';
 import 'package:tablas_de_verdad_2025/widget/circuit_view.dart';
 
 /// Localized name of a part.
@@ -311,6 +312,40 @@ class _SimulatorScreenState extends State<SimulatorScreen> {
     _changed();
   }
 
+  /// The board cropped to the area its parts use.
+  Future<void> _share(AppLocalizations l, Map<int, bool> values) {
+    final cs = Theme.of(context).colorScheme;
+    var bounds = rectOf(_board.parts.first);
+    for (final part in _board.parts) {
+      bounds = bounds.expandToInclude(rectOf(part).inflate(10));
+    }
+    bounds = bounds.inflate(16);
+    return ImageSharing.share(
+      context,
+      what: 'simulator',
+      fileName: 'simulator.png',
+      image:
+          () => renderCard(
+            colors: CardColors.of(cs),
+            lines: [CardLine(l.simTitle, size: 13, muted: true)],
+            contentSize: bounds.size,
+            content:
+                (canvas, size) => _BoardPainter(
+                  board: _board,
+                  values: values,
+                  offset: -bounds.topLeft,
+                  scale: 1,
+                  pending: null,
+                  palette: CircuitPalette.of(cs),
+                  background: cs.surfaceContainerLow,
+                  grid: cs.outlineVariant,
+                  accent: cs.primary,
+                ).paint(canvas, size),
+            footer: l.appName,
+          ),
+    );
+  }
+
   Future<void> _clear() async {
     final confirmed = await showDialog<bool>(
       context: context,
@@ -347,6 +382,11 @@ class _SimulatorScreenState extends State<SimulatorScreen> {
       appBar: AppBar(
         title: Text(l.simTitle),
         actions: [
+          IconButton(
+            tooltip: l.shareImage,
+            icon: const Icon(Icons.share_rounded),
+            onPressed: _board.parts.isEmpty ? null : () => _share(l, values),
+          ),
           IconButton(
             tooltip: l.simHowTo,
             icon: const Icon(Icons.help_outline_rounded),

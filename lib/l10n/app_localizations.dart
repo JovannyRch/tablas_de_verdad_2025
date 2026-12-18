@@ -2056,6 +2056,24 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Todas las salidas'**
   String get ttxAllOutputs;
+
+  /// No description provided for @shareImage.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir imagen'**
+  String get shareImage;
+
+  /// No description provided for @shareImageError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo compartir la imagen.'**
+  String get shareImageError;
+
+  /// No description provided for @theoryLogicGate.
+  ///
+  /// In es, this message translates to:
+  /// **'Compuerta lógica'**
+  String get theoryLogicGate;
 }
 
 class _AppLocalizationsDelegate

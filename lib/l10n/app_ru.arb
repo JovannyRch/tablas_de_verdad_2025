@@ -329,5 +329,8 @@
   "ttxOutputs": "Выходы",
   "ttxAddOutput": "Добавить выход",
   "ttxRemoveOutput": "Удалить выход {name}",
-  "ttxAllOutputs": "Все выходы"
+  "ttxAllOutputs": "Все выходы",
+  "shareImage": "Поделиться изображением",
+  "shareImageError": "Не удалось поделиться изображением.",
+  "theoryLogicGate": "Логический элемент"
 }

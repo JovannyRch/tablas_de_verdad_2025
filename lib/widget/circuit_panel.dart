@@ -5,6 +5,7 @@ import 'package:tablas_de_verdad_2025/const/colors.dart';
 import 'package:tablas_de_verdad_2025/l10n/app_localizations.dart';
 import 'package:tablas_de_verdad_2025/screens/simulator_screen.dart';
 import 'package:tablas_de_verdad_2025/utils/analytics.dart';
+import 'package:tablas_de_verdad_2025/utils/share_image.dart';
 import 'package:tablas_de_verdad_2025/widget/circuit_view.dart';
 
 /// Logic circuit of an evaluated expression: standard, NAND-only or
@@ -59,6 +60,37 @@ class _CircuitPanelState extends State<CircuitPanel> {
     CircuitKind.norOnly =>
       _sources.hasMinimal ? t.circuitNorDesc : t.circuitNorOriginalDesc,
   };
+
+  /// The circuit as drawn now (inputs included) with its expression.
+  Future<void> _share(
+    AppLocalizations t,
+    ColorScheme cs,
+    String expression,
+    List<bool> values,
+  ) {
+    final layout = _layout;
+    final palette = CircuitPalette.of(cs);
+    return ImageSharing.share(
+      context,
+      what: 'circuit',
+      fileName: 'circuit.png',
+      text: expression,
+      image:
+          () => renderCard(
+            colors: CardColors.of(cs),
+            lines: [
+              CardLine(t.circuitTitle, size: 13, muted: true),
+              CardLine(expression, size: 18, bold: true),
+              CardLine(_description(t), size: 13, muted: true),
+            ],
+            contentSize: layout.size,
+            content:
+                (canvas, size) =>
+                    CircuitPainter(layout, values, palette).paint(canvas, size),
+            footer: t.appName,
+          ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -187,6 +219,12 @@ class _CircuitPanelState extends State<CircuitPanel> {
           ],
         ),
         const SizedBox(height: 12),
+        OutlinedButton.icon(
+          onPressed: () => _share(t, cs, 'f = ${showGateExpr(source)}', values),
+          icon: const Icon(Icons.image_outlined),
+          label: Text(t.shareImage),
+        ),
+        const SizedBox(height: 8),
         OutlinedButton.icon(
           onPressed: () {
             Analytics.instance.logEvent('simulator_open_from_circuit');

@@ -7,6 +7,7 @@ import 'package:tablas_de_verdad_2025/model/settings_model.dart';
 import 'package:tablas_de_verdad_2025/utils/analytics.dart';
 import 'package:tablas_de_verdad_2025/utils/go_to_solution.dart';
 import 'package:tablas_de_verdad_2025/utils/minterm_input.dart';
+import 'package:tablas_de_verdad_2025/utils/share_image.dart';
 import 'package:tablas_de_verdad_2025/widget/karnaugh_map_view.dart';
 
 /// One output column of the table: the rows where it is 1 and the rows
@@ -67,6 +68,7 @@ class _TableToExpressionScreenState extends State<TableToExpressionScreen> {
   int _selected = 0;
   KarnaughForm _form = KarnaughForm.sop;
 
+  final _shareKey = GlobalKey();
   final _mintermController = TextEditingController();
   final _dontCareController = TextEditingController();
 
@@ -453,37 +455,64 @@ class _TableToExpressionScreenState extends State<TableToExpressionScreen> {
           style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant),
         ),
         const SizedBox(height: 12),
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: cs.primaryContainer.withValues(alpha: isDark ? 0.25 : 0.5),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                '${t.karnaughMinimizedExpression} · ${_current.name}',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: cs.onSurfaceVariant,
+        // Expression + map, captured together for sharing.
+        RepaintBoundary(
+          key: _shareKey,
+          child: ColoredBox(
+            color: cs.surface,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: cs.primaryContainer.withValues(
+                      alpha: isDark ? 0.25 : 0.5,
+                    ),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '${t.karnaughMinimizedExpression} · ${_current.name}',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: cs.onSurfaceVariant,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      SelectableText(
+                        result.expression,
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: 6),
-              SelectableText(
-                result.expression,
-                style: const TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ],
+                const SizedBox(height: 16),
+                KarnaughMapView(result: result, isDark: isDark),
+              ],
+            ),
           ),
         ),
-        const SizedBox(height: 16),
-        KarnaughMapView(result: result, isDark: isDark),
-        const SizedBox(height: 20),
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
+          onPressed:
+              () => ImageSharing.share(
+                context,
+                what: 'table_to_expression',
+                fileName: 'karnaugh.png',
+                text: '${_current.name} = ${result.expression}',
+                image: () => captureBoundary(_shareKey),
+              ),
+          icon: const Icon(Icons.image_outlined),
+          label: Text(t.shareImage),
+        ),
+        const SizedBox(height: 12),
         FilledButton.icon(
           onPressed:
               result.isConstant

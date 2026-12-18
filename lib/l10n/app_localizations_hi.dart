@@ -1079,4 +1079,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get ttxAllOutputs => 'सभी आउटपुट';
+
+  @override
+  String get shareImage => 'छवि साझा करें';
+
+  @override
+  String get shareImageError => 'छवि साझा नहीं की जा सकी।';
+
+  @override
+  String get theoryLogicGate => 'लॉजिक गेट';
 }

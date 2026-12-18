@@ -13,6 +13,7 @@ import 'package:tablas_de_verdad_2025/model/settings_model.dart';
 import 'package:tablas_de_verdad_2025/screens/ad_mob_service.dart';
 import 'package:tablas_de_verdad_2025/screens/truth_table_pdf_viewer.dart';
 import 'package:tablas_de_verdad_2025/utils/analytics.dart';
+import 'package:tablas_de_verdad_2025/utils/share_image.dart';
 import 'package:tablas_de_verdad_2025/utils/rating_helper.dart';
 import 'package:tablas_de_verdad_2025/utils/show_rating_dialog.dart';
 import 'package:tablas_de_verdad_2025/utils/get_cell_value.dart';
@@ -1557,6 +1558,7 @@ class _KarnaughTab extends StatefulWidget {
 }
 
 class _KarnaughTabState extends State<_KarnaughTab> {
+  final _shareKey = GlobalKey();
   KarnaughForm _form = KarnaughForm.sop;
   KarnaughResult? _sop;
   KarnaughResult? _pos;
@@ -1667,48 +1669,73 @@ class _KarnaughTabState extends State<_KarnaughTab> {
         ),
         const SizedBox(height: 16),
 
-        // ─ The map ─
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.surfaceContainerLow,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: Theme.of(context).colorScheme.outlineVariant,
-            ),
-          ),
-          child: KarnaughMapView(result: result, isDark: isDark),
-        ),
-        const SizedBox(height: 16),
-
-        // ─ Minimized expression ─
-        Container(
-          width: double.infinity,
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.surfaceContainerLow,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: Theme.of(
-                context,
-              ).colorScheme.primary.withValues(alpha: 0.2),
-            ),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                t.karnaughMinimizedExpression,
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+        // ─ Map + expression, captured together for sharing ─
+        RepaintBoundary(
+          key: _shareKey,
+          child: ColoredBox(
+            color: Theme.of(context).colorScheme.surface,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // ─ The map ─
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.surfaceContainerLow,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: Theme.of(context).colorScheme.outlineVariant,
+                    ),
+                  ),
+                  child: KarnaughMapView(result: result, isDark: isDark),
                 ),
-              ),
-              const SizedBox(height: 6),
-              _buildExpression(result, isDark),
-            ],
+                const SizedBox(height: 16),
+
+                // ─ Minimized expression ─
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.surfaceContainerLow,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: Theme.of(
+                        context,
+                      ).colorScheme.primary.withValues(alpha: 0.2),
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        t.karnaughMinimizedExpression,
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      _buildExpression(result, isDark),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
+        ),
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
+          onPressed:
+              () => ImageSharing.share(
+                context,
+                what: 'karnaugh',
+                fileName: 'karnaugh.png',
+                text: result.expression,
+                image: () => captureBoundary(_shareKey),
+              ),
+          icon: const Icon(Icons.image_outlined),
+          label: Text(t.shareImage),
         ),
 
         // ─ Group legend ─

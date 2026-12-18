@@ -1083,4 +1083,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get ttxAllOutputs => 'Все выходы';
+
+  @override
+  String get shareImage => 'Поделиться изображением';
+
+  @override
+  String get shareImageError => 'Не удалось поделиться изображением.';
+
+  @override
+  String get theoryLogicGate => 'Логический элемент';
 }

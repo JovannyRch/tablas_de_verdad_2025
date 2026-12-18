@@ -349,5 +349,8 @@
   "ttxOutputs": "Outputs",
   "ttxAddOutput": "Add output",
   "ttxRemoveOutput": "Remove output {name}",
-  "ttxAllOutputs": "All outputs"
+  "ttxAllOutputs": "All outputs",
+  "shareImage": "Share image",
+  "shareImageError": "Couldn't share the image.",
+  "theoryLogicGate": "Logic gate"
 }

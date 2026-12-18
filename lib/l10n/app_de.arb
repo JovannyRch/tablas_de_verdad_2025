@@ -329,5 +329,8 @@
   "ttxOutputs": "Ausgänge",
   "ttxAddOutput": "Ausgang hinzufügen",
   "ttxRemoveOutput": "Ausgang {name} entfernen",
-  "ttxAllOutputs": "Alle Ausgänge"
+  "ttxAllOutputs": "Alle Ausgänge",
+  "shareImage": "Bild teilen",
+  "shareImageError": "Das Bild konnte nicht geteilt werden.",
+  "theoryLogicGate": "Logikgatter"
 }

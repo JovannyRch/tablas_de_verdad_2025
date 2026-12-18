@@ -238,6 +238,16 @@ class Circuit {
     return result;
   }
 
+  /// A single gate wired to its inputs, to show its symbol.
+  static Circuit single(GateType type) {
+    final names = type == GateType.not ? ['p'] : ['p', 'q'];
+    final builder = _Builder(names);
+    builder.finish(
+      builder._add(type, [for (var i = 0; i < names.length; i++) i]),
+    );
+    return Circuit._(builder.gates);
+  }
+
   /// AND/OR/NOT/XOR circuit following the structure of [expression];
   /// repeated subexpressions share a gate.
   static Circuit common(GateExpr expression, List<String> variables) {

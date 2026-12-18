@@ -520,5 +520,8 @@
       }
     }
   },
-  "ttxAllOutputs": "Todas las salidas"
+  "ttxAllOutputs": "Todas las salidas",
+  "shareImage": "Compartir imagen",
+  "shareImageError": "No se pudo compartir la imagen.",
+  "theoryLogicGate": "Compuerta lógica"
 }

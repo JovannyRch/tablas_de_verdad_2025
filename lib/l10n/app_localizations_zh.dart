@@ -1037,4 +1037,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ttxAllOutputs => '所有输出';
+
+  @override
+  String get shareImage => '分享图片';
+
+  @override
+  String get shareImageError => '无法分享图片。';
+
+  @override
+  String get theoryLogicGate => '逻辑门';
 }

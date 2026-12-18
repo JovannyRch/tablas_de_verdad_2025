@@ -1,11 +1,27 @@
 import 'package:flutter/material.dart';
+import 'package:tablas_de_verdad_2025/class/circuit.dart';
 import 'package:tablas_de_verdad_2025/const/colors.dart';
 import 'package:tablas_de_verdad_2025/l10n/app_localizations.dart';
 import 'package:tablas_de_verdad_2025/model/operator_theory.dart';
+import 'package:tablas_de_verdad_2025/widget/circuit_view.dart';
+
+/// Logic gate that implements an operator, when there is one. `⇔` is XNOR
+/// and `⇎` is XOR; implications have no single gate.
+GateType? gateForOperator(String symbol) => switch (symbol) {
+  '~' || '¬' || '!' => GateType.not,
+  '∧' || '&' => GateType.and,
+  '∨' || '|' => GateType.or,
+  '⊕' || '⊻' || '⇎' => GateType.xor,
+  '⊼' => GateType.nand,
+  '↓' => GateType.nor,
+  '⇔' => GateType.xnor,
+  _ => null,
+};
 
 /// A compact, expandable theory card that explains a logical operator.
 ///
-/// Shows the operator definition, its mini truth-table, and an example.
+/// Shows the operator definition, its mini truth-table, an example and, when
+/// the operator is a logic gate, the gate's symbol.
 class TheoryCard extends StatelessWidget {
   final OperatorTheory theory;
   final String operatorName;
@@ -117,8 +133,71 @@ class TheoryCard extends StatelessWidget {
               ),
             ],
           ),
+          if (gateForOperator(theory.symbol) case final gate?) ...[
+            const SizedBox(height: 12),
+            _GateSymbol(type: gate),
+          ],
         ],
       ),
+    );
+  }
+}
+
+/// The gate's symbol, drawn like the circuit tab, with its name.
+class _GateSymbol extends StatelessWidget {
+  const _GateSymbol({required this.type});
+
+  final GateType type;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final circuit = Circuit.single(type);
+    final layout = CircuitLayout(circuit);
+    return Row(
+      children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              (AppLocalizations.of(context)?.theoryLogicGate ?? 'Logic gate')
+                  .toUpperCase(),
+              style: TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.w700,
+                color: cs.onSurfaceVariant,
+                letterSpacing: 0.8,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              type.name.toUpperCase(),
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+                color: cs.onSurface,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(width: 16),
+        Expanded(
+          child: SizedBox(
+            height: 64,
+            child: FittedBox(
+              alignment: Alignment.centerLeft,
+              child: CustomPaint(
+                size: layout.size,
+                painter: CircuitPainter(
+                  layout,
+                  circuit.simulate(const {}),
+                  CircuitPalette.of(cs),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

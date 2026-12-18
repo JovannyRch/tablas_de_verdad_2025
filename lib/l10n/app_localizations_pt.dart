@@ -1079,4 +1079,13 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get ttxAllOutputs => 'Todas as saídas';
+
+  @override
+  String get shareImage => 'Compartilhar imagem';
+
+  @override
+  String get shareImageError => 'Não foi possível compartilhar a imagem.';
+
+  @override
+  String get theoryLogicGate => 'Porta lógica';
 }
