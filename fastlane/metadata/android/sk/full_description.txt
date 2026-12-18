@@ -1,0 +1,51 @@
+Študujete logiku, diskrétnu matematiku alebo informatiku? Pravdivostné tabuľky vyriešia vaše logické výrazy krok za krokom a pomôžu vám každému výsledku porozumieť, nielen ho odpísať.
+
+📊 PRAVDIVOSTNÉ TABUĽKY KROK ZA KROKOM
+• Zadajte ľubovoľný výraz s premennými (A-Z, a-z) alebo v zápise Booleovej algebry (A·B + C')
+• Celá tabuľka a rozpis každej operácie krok za krokom
+• Zistite, či ide o tautológiu ✅, kontradikciu ❌ alebo kontingenciu ⚠️
+• Formát T/F alebo 1/0 a poradie mintermov podľa vás
+
+⚡ VIAC AKO 15 OPERÁTOROV
+Negácia, konjunkcia, disjunkcia, implikácia, ekvivalencia, XOR, NAND, NOR a ich negácie. Dlhým stlačením klávesu uvidíte jej definíciu, tabuľku a logické hradlo.
+
+🧮 POKROČILÁ ANALÝZA
+• Algebraické zjednodušenie s názvom každého použitého zákona
+• Konjunktívna a disjunktívna normálna forma (KNF / DNF)
+• Karnaughove mapy pre 2 až 5 premenných, SOP aj POS, s vyznačenými skupinami
+
+🔌 LOGICKÉ OBVODY (NOVÉ)
+• Zobrazte výraz ako obvod: štandardný, len NAND alebo len NOR
+• Ťuknite na vstupy a sledujte, ako sa rozsvieti výstup
+• Simulátor zadarmo: zostavte si vlastné obvody s prepínačmi, hradlami a LED
+
+🔁 Z TABUĽKY NA VÝRAZ (NOVÉ)
+Označte riadky s hodnotou 1, 0 alebo „na tom nezáleží“ (X) a získajte minimálny výraz. Až 5 premenných a niekoľko výstupov naraz.
+
+🔢 ČÍSELNÉ SÚSTAVY (NOVÉ)
+Prevody medzi dvojkovou, osmičkovou, desiatkovou a šestnástkovou sústavou s celým postupom, dvojkový doplnok a bitové operácie.
+
+🎯 PRECVIČUJTE A UČTE SA
+• Režim precvičovania a kvízy
+• Cvičenia na doplnenie tabuľky
+• Overenie ekvivalencie dvoch výrazov
+• Overenie platnosti úsudku (premisy a záver)
+• Knižnica s viac ako 100 ukážkovými výrazmi
+
+📱 VYTVORENÉ NA ŠTÚDIUM
+• História a obľúbené
+• Export do PDF a zdieľanie obvodov a máp ako obrázkov
+• Svetlý a tmavý režim
+• Aplikácia v 10 jazykoch: Español, English, Português, Français, Deutsch, Italiano, Русский, 中文, 日本語, हिन्दी
+
+💎 VERZIA PRO (jednorazový nákup)
+• Bez reklám
+• Prémiové operátory bez denného limitu
+• Zjednodušenie, normálne formy, Karnaugh a obvody bez reklám
+• Celá knižnica
+• PDF s normálnymi formami, Karnaughom a zjednodušením
+
+🎓 IDEÁLNE PRE
+Výrokovú logiku, diskrétnu matematiku, číslicovú techniku, informatiku, inžinierstvo a prípravu na skúšky.
+
+Otázky alebo návrhy? Píšte na jovannyrch@gmail.com

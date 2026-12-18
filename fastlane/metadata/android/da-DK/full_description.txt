@@ -1,0 +1,51 @@
+Læser du logik, diskret matematik eller datalogi? Sandhedstabeller løser dine logiske udtryk trin for trin og hjælper dig med at forstå hvert resultat – ikke bare skrive det af.
+
+📊 SANDHEDSTABELLER TRIN FOR TRIN
+• Skriv et vilkårligt udtryk med variable (A-Z, a-z) eller i boolsk algebra-notation (A·B + C')
+• Hele tabellen og en trinvis gennemgang af hver operation
+• Se om det er en tautologi ✅, kontradiktion ❌ eller kontingens ⚠️
+• Format S/F eller 1/0 og mintermrækkefølge efter eget valg
+
+⚡ OVER 15 OPERATORER
+Negation, konjunktion, disjunktion, implikation, biimplikation, XOR, NAND, NOR og deres negationer. Tryk længe på en tast for at se definitionen, tabellen og logikgaten.
+
+🧮 AVANCERET ANALYSE
+• Algebraisk forenkling med navnet på hver anvendt lov
+• Konjunktiv og disjunktiv normalform (KNF / DNF)
+• Karnaugh-kort med 2 til 5 variable, SOP og POS, med grupperne tegnet ind
+
+🔌 LOGISKE KREDSLØB (NYT)
+• Se dit udtryk som et kredsløb: standard, kun NAND eller kun NOR
+• Tryk på indgangene og se udgangen lyse op
+• Gratis simulator: byg dine egne kredsløb med kontakter, gates og LED'er
+
+🔁 FRA TABEL TIL UDTRYK (NYT)
+Markér de rækker, der er 1, 0 eller ligegyldige (X), og få det minimale udtryk. Op til 5 variable og flere udgange på én gang.
+
+🔢 TALSYSTEMER (NYT)
+Omregn mellem binær, oktal, decimal og hexadecimal med hele udregningen, toerkomplement og bitvise operationer.
+
+🎯 ØV DIG OG LÆR
+• Øvelsestilstand og quizzer
+• Udfyld tabellen-opgaver
+• Tjek om to udtryk er ækvivalente
+• Validering af argumenter (præmisser og konklusion)
+• Bibliotek med over 100 eksempeludtryk
+
+📱 LAVET TIL AT STUDERE
+• Historik og favoritter
+• Eksport til PDF og deling af kredsløb og kort som billeder
+• Lyst og mørkt tema
+• Appen findes på 10 sprog: Español, English, Português, Français, Deutsch, Italiano, Русский, 中文, 日本語, हिन्दी
+
+💎 PRO-VERSION (engangskøb)
+• Ingen reklamer
+• Premium-operatorer uden daglig grænse
+• Forenkling, normalformer, Karnaugh og kredsløb uden reklamer
+• Hele biblioteket
+• PDF med normalformer, Karnaugh og forenkling
+
+🎓 PERFEKT TIL
+Udsagnslogik, diskret matematik, digital elektronik, datalogi, ingeniørstudier og eksamensforberedelse.
+
+Spørgsmål eller forslag? Skriv til jovannyrch@gmail.com

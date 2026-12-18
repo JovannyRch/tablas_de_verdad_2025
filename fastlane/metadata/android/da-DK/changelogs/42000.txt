@@ -1,0 +1,8 @@
+Nyt i 4.2:
+• Fanen Kredsløb: se dit udtryk som logiske gates (standard, kun NAND eller kun NOR)
+• Gratis kredsløbssimulator: byg og test dine egne kredsløb
+• Talsystem-lommeregner: binær, oktal, decimal og hex
+• Karnaugh-kort: ligegyldige celler (X), 5 variable og flere udgange
+• Del kredsløb og kort som billeder
+• Logiske gates i operatorernes teori
+• Forbedringer og rettelser

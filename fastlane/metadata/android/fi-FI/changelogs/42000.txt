@@ -1,0 +1,8 @@
+Uutta versiossa 4.2:
+• Piiri-välilehti: näe lausekkeesi logiikkaportteina (tavallinen, pelkkä NAND tai pelkkä NOR)
+• Ilmainen piirisimulaattori: rakenna ja testaa omia piirejä
+• Lukujärjestelmälaskin: binääri, oktaali, desimaali ja heksa
+• Karnaugh'n kartat: yhdentekevät solut (X), 5 muuttujaa ja useita lähtöjä
+• Jaa piirejä ja karttoja kuvina
+• Logiikkaportit operaattorien teoriassa
+• Parannuksia ja korjauksia

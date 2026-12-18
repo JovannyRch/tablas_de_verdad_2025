@@ -1,0 +1,8 @@
+Novinky vo verzii 4.2:
+• Karta Obvod: výraz ako logické hradlá (štandardný, len NAND alebo len NOR)
+• Simulátor obvodov zadarmo: zostavte a vyskúšajte vlastné obvody
+• Kalkulačka číselných sústav: dvojková, osmičková, desiatková a šestnástková
+• Karnaughove mapy: bunky „na tom nezáleží“ (X), 5 premenných a viac výstupov
+• Zdieľanie obvodov a máp ako obrázkov
+• Logické hradlá v teórii operátorov
+• Vylepšenia a opravy

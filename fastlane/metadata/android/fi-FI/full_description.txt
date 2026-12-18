@@ -1,0 +1,51 @@
+Opiskeletko logiikkaa, diskreettiä matematiikkaa tai tietojenkäsittelytiedettä? Totuustaulut ratkaisee loogiset lausekkeesi vaihe vaiheelta ja auttaa ymmärtämään jokaisen tuloksen – ei vain kopioimaan sitä.
+
+📊 TOTUUSTAULUT VAIHE VAIHEELTA
+• Kirjoita mikä tahansa lauseke muuttujilla (A-Z, a-z) tai Boolen algebran merkinnöin (A·B + C')
+• Koko taulu ja jokaisen operaation erittely vaihe vaiheelta
+• Näe, onko kyseessä tautologia ✅, ristiriita ❌ vai kontingenssi ⚠️
+• Muoto T/E tai 1/0 ja mintermien järjestys valintasi mukaan
+
+⚡ YLI 15 OPERAATTORIA
+Negaatio, konjunktio, disjunktio, implikaatio, ekvivalenssi, XOR, NAND, NOR ja niiden negaatiot. Pidä näppäintä painettuna nähdäksesi sen määritelmän, taulun ja logiikkaportin.
+
+🧮 EDISTYNYT ANALYYSI
+• Algebrallinen sievennys, jossa jokainen käytetty laki nimetään
+• Konjunktiivinen ja disjunktiivinen normaalimuoto (KNM / DNM)
+• Karnaugh'n kartat 2–5 muuttujalle, SOP ja POS, ryhmät piirrettyinä
+
+🔌 LOGIIKKAPIIRIT (UUTTA)
+• Näe lausekkeesi piirinä: tavallinen, pelkkä NAND tai pelkkä NOR
+• Napauta tuloja ja katso, kun lähtö syttyy
+• Ilmainen simulaattori: rakenna omia piirejä kytkimillä, porteilla ja LEDeillä
+
+🔁 TAULUSTA LAUSEKKEEKSI (UUTTA)
+Merkitse rivit, joiden arvo on 1, 0 tai yhdentekevä (X), ja saat minimaalisen lausekkeen. Enintään 5 muuttujaa ja useita lähtöjä kerralla.
+
+🔢 LUKUJÄRJESTELMÄT (UUTTA)
+Muunna binääri-, oktaali-, desimaali- ja heksadesimaalilukujen välillä koko laskutoimituksen kanssa, kahden komplementti ja bittioperaatiot.
+
+🎯 HARJOITTELE JA OPI
+• Harjoitustila ja visat
+• Täydennä taulu -tehtävät
+• Kahden lausekkeen ekvivalenssin tarkistus
+• Päättelyn pätevyyden tarkistus (premissit ja johtopäätös)
+• Kirjasto, jossa yli 100 esimerkkilauseketta
+
+📱 TEHTY OPISKELUUN
+• Historia ja suosikit
+• Vienti PDF:ksi sekä piirien ja karttojen jakaminen kuvina
+• Vaalea ja tumma teema
+• Sovellus 10 kielellä: Español, English, Português, Français, Deutsch, Italiano, Русский, 中文, 日本語, हिन्दी
+
+💎 PRO-VERSIO (kertaostos)
+• Ei mainoksia
+• Premium-operaattorit ilman päivittäistä rajaa
+• Sievennys, normaalimuodot, Karnaugh ja piirit ilman mainoksia
+• Koko kirjasto
+• PDF normaalimuodoilla, Karnaugh'lla ja sievennyksellä
+
+🎓 SOPII
+Propositiologiikkaan, diskreettiin matematiikkaan, digitaalielektroniikkaan, tietojenkäsittelyyn, insinööriopintoihin ja tenttiin valmistautumiseen.
+
+Kysyttävää tai ehdotuksia? Kirjoita osoitteeseen jovannyrch@gmail.com

@@ -1,0 +1,51 @@
+Studujete logiku, diskrétní matematiku nebo informatiku? Pravdivostní tabulky vyřeší vaše logické výrazy krok za krokem a pomohou vám každému výsledku porozumět, ne ho jen opsat.
+
+📊 PRAVDIVOSTNÍ TABULKY KROK ZA KROKEM
+• Zadejte libovolný výraz s proměnnými (A-Z, a-z) nebo v zápisu Booleovy algebry (A·B + C')
+• Celá tabulka a rozpis každé operace krok za krokem
+• Zjistěte, zda jde o tautologii ✅, kontradikci ❌ nebo kontingenci ⚠️
+• Formát T/F nebo 1/0 a pořadí mintermů podle vás
+
+⚡ VÍCE NEŽ 15 OPERÁTORŮ
+Negace, konjunkce, disjunkce, implikace, ekvivalence, XOR, NAND, NOR a jejich negace. Dlouhým stiskem klávesy uvidíte její definici, tabulku a logické hradlo.
+
+🧮 POKROČILÁ ANALÝZA
+• Algebraické zjednodušení s názvem každého použitého zákona
+• Konjunktivní a disjunktivní normální forma (KNF / DNF)
+• Karnaughovy mapy pro 2 až 5 proměnných, SOP i POS, s vyznačenými skupinami
+
+🔌 LOGICKÉ OBVODY (NOVÉ)
+• Zobrazte výraz jako obvod: standardní, jen NAND nebo jen NOR
+• Klepejte na vstupy a sledujte, jak se rozsvítí výstup
+• Simulátor zdarma: sestavte si vlastní obvody s přepínači, hradly a LED
+
+🔁 Z TABULKY NA VÝRAZ (NOVÉ)
+Označte řádky s hodnotou 1, 0 nebo „na tom nezáleží“ (X) a získejte minimální výraz. Až 5 proměnných a několik výstupů najednou.
+
+🔢 ČÍSELNÉ SOUSTAVY (NOVÉ)
+Převody mezi dvojkovou, osmičkovou, desítkovou a šestnáctkovou soustavou s celým postupem, dvojkový doplněk a bitové operace.
+
+🎯 PROCVIČUJTE A UČTE SE
+• Režim procvičování a kvízy
+• Cvičení na doplnění tabulky
+• Ověření ekvivalence dvou výrazů
+• Ověření platnosti úsudku (premisy a závěr)
+• Knihovna s více než 100 ukázkovými výrazy
+
+📱 VYTVOŘENO PRO STUDIUM
+• Historie a oblíbené
+• Export do PDF a sdílení obvodů a map jako obrázků
+• Světlý a tmavý režim
+• Aplikace v 10 jazycích: Español, English, Português, Français, Deutsch, Italiano, Русский, 中文, 日本語, हिन्दी
+
+💎 VERZE PRO (jednorázový nákup)
+• Bez reklam
+• Prémiové operátory bez denního limitu
+• Zjednodušení, normální formy, Karnaugh a obvody bez reklam
+• Celá knihovna
+• PDF s normálními formami, Karnaughem a zjednodušením
+
+🎓 IDEÁLNÍ PRO
+Výrokovou logiku, diskrétní matematiku, číslicovou techniku, informatiku, inženýrství a přípravu na zkoušky.
+
+Dotazy nebo návrhy? Pište na jovannyrch@gmail.com
