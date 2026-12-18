@@ -73,6 +73,10 @@ class TruthKeypad extends StatefulWidget {
   State<TruthKeypad> createState() => _TruthKeypadState();
 }
 
+/// Height below which the keypad is hidden instead of overflowing: padding,
+/// the variables row, its gap, one 44dp operator row and bottom padding.
+const double _minKeypadHeight = 10 + 64 + 8 + 44 + 8;
+
 class _TruthKeypadState extends State<TruthKeypad> {
   _KeypadSegment _segment = _KeypadSegment.variables;
 
@@ -281,104 +285,115 @@ class _TruthKeypadState extends State<TruthKeypad> {
             )
             .toList();
 
-    return Column(
-      children: [
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
-            child: Row(
+    final keys = Padding(
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
               children: [
-                Expanded(
-                  child: Column(
-                    children: [
-                      SizedBox(
-                        height: 64,
-                        child: LayoutBuilder(
-                          builder: (context, constraints) {
-                            // Show 4½ keys: a half key at the edge reads as
-                            // "this row scrolls", a thin sliver reads as a bug.
-                            final width = ((constraints.maxWidth - 4 * 8) / 4.5)
-                                .clamp(48.0, 96.0);
-                            final variables = variablesSized(width);
-                            return ListView.separated(
-                              scrollDirection: Axis.horizontal,
-                              itemCount: variables.length,
-                              separatorBuilder:
-                                  (context, index) => const SizedBox(width: 8),
-                              itemBuilder: (context, index) => variables[index],
-                            );
-                          },
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Expanded(
-                        child: LayoutBuilder(
-                          builder: (context, constraints) {
-                            // All three rows must be visible: a row hidden under
-                            // the Calculate button looks broken. 44dp keeps
-                            // the minimum touch target.
-                            final fittedHeight =
-                                (constraints.maxHeight - 16) / 3;
-                            final extent = fittedHeight.clamp(44.0, 144.0);
-                            return GridView.count(
-                              crossAxisCount: 3,
-                              mainAxisSpacing: 8,
-                              crossAxisSpacing: 8,
-                              mainAxisExtent: extent,
-                              physics:
-                                  fittedHeight >= 44
-                                      ? const NeverScrollableScrollPhysics()
-                                      : const ClampingScrollPhysics(),
-                              children: operators,
-                            );
-                          },
-                        ),
-                      ),
-                    ],
+                SizedBox(
+                  height: 64,
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      // Show 4½ keys: a half key at the edge reads as
+                      // "this row scrolls", a thin sliver reads as a bug.
+                      final width = ((constraints.maxWidth - 4 * 8) / 4.5)
+                          .clamp(48.0, 96.0);
+                      final variables = variablesSized(width);
+                      return ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: variables.length,
+                        separatorBuilder:
+                            (context, index) => const SizedBox(width: 8),
+                        itemBuilder: (context, index) => variables[index],
+                      );
+                    },
                   ),
                 ),
-                const SizedBox(width: 8),
-                SizedBox(
-                  width: 64,
-                  child: Column(
-                    children: [
-                      Expanded(
-                        child: _Key(
-                          label: 'Aa',
-                          icon: Icons.text_fields_rounded,
-                          kind: KeyKind.action,
-                          onTap: widget.onToggleAa,
-                          semanticLabel: t?.a11yToggleCase,
-                          hapticsEnabled: settings.hapticsEnabled,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Expanded(
-                        child: _Key(
-                          label: '',
-                          icon: Icons.backspace_outlined,
-                          kind: KeyKind.action,
-                          onTap: widget.onBackspace,
-                          semanticLabel: t?.a11yBackspace,
-                          hapticsEnabled: settings.hapticsEnabled,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Expanded(
-                        child: _Key(
-                          label: '',
-                          icon: Icons.delete_outline_rounded,
-                          kind: KeyKind.action,
-                          onTap: widget.onClear,
-                          semanticLabel: t?.clear_all,
-                          hapticsEnabled: settings.hapticsEnabled,
-                        ),
-                      ),
-                    ],
+                const SizedBox(height: 8),
+                Expanded(
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      // All three rows must be visible: a row hidden under
+                      // the Calculate button looks broken. 44dp keeps
+                      // the minimum touch target.
+                      final fittedHeight = (constraints.maxHeight - 16) / 3;
+                      final extent = fittedHeight.clamp(44.0, 144.0);
+                      return GridView.count(
+                        crossAxisCount: 3,
+                        mainAxisSpacing: 8,
+                        crossAxisSpacing: 8,
+                        mainAxisExtent: extent,
+                        physics:
+                            fittedHeight >= 44
+                                ? const NeverScrollableScrollPhysics()
+                                : const ClampingScrollPhysics(),
+                        children: operators,
+                      );
+                    },
                   ),
                 ),
               ],
             ),
+          ),
+          const SizedBox(width: 8),
+          SizedBox(
+            width: 64,
+            child: Column(
+              children: [
+                Expanded(
+                  child: _Key(
+                    label: 'Aa',
+                    icon: Icons.text_fields_rounded,
+                    kind: KeyKind.action,
+                    onTap: widget.onToggleAa,
+                    semanticLabel: t?.a11yToggleCase,
+                    hapticsEnabled: settings.hapticsEnabled,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Expanded(
+                  child: _Key(
+                    label: '',
+                    icon: Icons.backspace_outlined,
+                    kind: KeyKind.action,
+                    onTap: widget.onBackspace,
+                    semanticLabel: t?.a11yBackspace,
+                    hapticsEnabled: settings.hapticsEnabled,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Expanded(
+                  child: _Key(
+                    label: '',
+                    icon: Icons.delete_outline_rounded,
+                    kind: KeyKind.action,
+                    onTap: widget.onClear,
+                    semanticLabel: t?.clear_all,
+                    hapticsEnabled: settings.hapticsEnabled,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+
+    return Column(
+      children: [
+        Expanded(
+          child: LayoutBuilder(
+            builder: (context, box) {
+              // Squeezed (system keyboard sliding up, route transitions):
+              // a clipped keypad flashes overflow stripes, so hide it until
+              // the variables row plus one operator row fit again.
+              if (box.maxHeight < _minKeypadHeight) {
+                return const SizedBox.shrink();
+              }
+              return keys;
+            },
           ),
         ),
         if (!widget.hideActionButtons)
@@ -560,7 +575,11 @@ class _Key extends StatelessWidget {
                                 fontFamily: 'DejaVuSans',
                               ),
                             ),
-                          if (icon != null && label.isNotEmpty) ...[
+                          // Icon + caption needs ~40dp; short keys keep
+                          // only the icon.
+                          if (icon != null &&
+                              label.isNotEmpty &&
+                              keyBox.maxHeight >= 44) ...[
                             const SizedBox(height: 2),
                             Text(
                               label,

@@ -33,7 +33,12 @@ class Settings extends ChangeNotifier {
   String _lastPremiumUsesDate = '';
   static const int maxDailyPremiumUses = 3;
 
-  final PurchaseService _purchaseService = PurchaseService();
+  /// [purchaseService] lets tests avoid the store plugin, which has no
+  /// platform side under `flutter test`.
+  Settings({PurchaseService? purchaseService})
+    : _purchaseService = purchaseService ?? PurchaseService();
+
+  final PurchaseService _purchaseService;
 
   /// Expose purchase service for price display and loading states
   PurchaseService get purchaseService => _purchaseService;
