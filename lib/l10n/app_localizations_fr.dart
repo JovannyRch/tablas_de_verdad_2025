@@ -564,11 +564,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Regroupez les cellules adjacentes en puissances de 2 pour obtenir l\'expression booléenne minimale de la fonction.';
 
   @override
-  String get karnaughUnsupportedVars => 'Disponible pour 2 à 4 variables';
+  String get karnaughUnsupportedVars => 'Disponible pour 2 à 5 variables';
 
   @override
   String get karnaughUnsupportedVarsDesc =>
-      'Le tableau de Karnaugh est affiché pour les expressions de 2, 3 ou 4 variables (sans constantes).';
+      'Le tableau de Karnaugh est affiché pour les expressions de 2 à 5 variables (sans constantes).';
 
   @override
   String get karnaughAdGate =>
@@ -966,7 +966,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get circuitNoMinimal =>
-      'La version simplifiée est disponible de 2 à 4 variables.';
+      'La version simplifiée est disponible de 2 à 5 variables.';
 
   @override
   String get circuitZoomHint =>
@@ -1067,4 +1067,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get simOpenInSimulator => 'Ouvrir dans le simulateur';
+
+  @override
+  String get ttxCycleHint =>
+      'Touche une cellule de sortie pour passer entre 0, 1 et X. X (« indifférent ») n\'est regroupé que s\'il raccourcit l\'expression.';
+
+  @override
+  String get ttxOutputs => 'Sorties';
+
+  @override
+  String get ttxAddOutput => 'Ajouter une sortie';
+
+  @override
+  String ttxRemoveOutput(String name) {
+    return 'Retirer la sortie $name';
+  }
+
+  @override
+  String get ttxAllOutputs => 'Toutes les sorties';
 }

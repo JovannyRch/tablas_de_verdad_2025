@@ -564,11 +564,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Gruppiere benachbarte Zellen in Zweierpotenzen, um den minimalen booleschen Ausdruck der Funktion zu erhalten.';
 
   @override
-  String get karnaughUnsupportedVars => 'Verfügbar für 2 bis 4 Variablen';
+  String get karnaughUnsupportedVars => 'Verfügbar für 2 bis 5 Variablen';
 
   @override
   String get karnaughUnsupportedVarsDesc =>
-      'Das Karnaugh-Diagramm wird für Ausdrücke mit 2, 3 oder 4 Variablen angezeigt (ohne Konstanten).';
+      'Das Karnaugh-Diagramm wird für Ausdrücke mit 2 bis 5 Variablen angezeigt (ohne Konstanten).';
 
   @override
   String get karnaughAdGate =>
@@ -966,7 +966,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get circuitNoMinimal =>
-      'Die vereinfachte Version gibt es für 2 bis 4 Variablen.';
+      'Die vereinfachte Version gibt es für 2 bis 5 Variablen.';
 
   @override
   String get circuitZoomHint =>
@@ -1067,4 +1067,22 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get simOpenInSimulator => 'Im Simulator öffnen';
+
+  @override
+  String get ttxCycleHint =>
+      'Tippe auf eine Ausgabezelle, um zwischen 0, 1 und X zu wechseln. X („egal“) wird nur gruppiert, wenn der Ausdruck dadurch kürzer wird.';
+
+  @override
+  String get ttxOutputs => 'Ausgänge';
+
+  @override
+  String get ttxAddOutput => 'Ausgang hinzufügen';
+
+  @override
+  String ttxRemoveOutput(String name) {
+    return 'Ausgang $name entfernen';
+  }
+
+  @override
+  String get ttxAllOutputs => 'Alle Ausgänge';
 }

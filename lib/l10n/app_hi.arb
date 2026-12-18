@@ -180,8 +180,8 @@
   "karnaughTab": "कार्नो",
   "karnaughTitle": "कार्नो मानचित्र (K-Map)",
   "karnaughDescription": "फ़ंक्शन की न्यूनतम बूलियन अभिव्यक्ति पाने के लिए आसन्न सेलों को 2 की घातों में समूहित करें।",
-  "karnaughUnsupportedVars": "2 से 4 चर के लिए उपलब्ध",
-  "karnaughUnsupportedVarsDesc": "कार्नो मानचित्र 2, 3 या 4 चर वाली अभिव्यक्तियों के लिए दिखाया जाता है (स्थिरांक के बिना)।",
+  "karnaughUnsupportedVars": "2 से 5 चर के लिए उपलब्ध",
+  "karnaughUnsupportedVarsDesc": "कार्नो मानचित्र 2 से 5 चर वाली अभिव्यक्तियों के लिए दिखाया जाता है (स्थिरांक के बिना)।",
   "karnaughAdGate": "इस अभिव्यक्ति का कार्नो मानचित्र अनलॉक करने के लिए एक छोटा वीडियो देखें।",
   "karnaughSopDescription": "SOP: 1 को समूहित करता है (गुणनफलों का योग)",
   "karnaughPosDescription": "POS: 0 को समूहित करता है (योगों का गुणनफल)",
@@ -294,7 +294,7 @@
   "circuitNorDesc": "NOR–NOR रूप: केवल एक प्रकार के गेट से न्यूनतम योगों का गुणनफल।",
   "circuitNandOriginalDesc": "मूल व्यंजक, केवल NAND गेट से बना।",
   "circuitNorOriginalDesc": "मूल व्यंजक, केवल NOR गेट से बना।",
-  "circuitNoMinimal": "सरलीकृत रूप 2 से 4 चरों के लिए उपलब्ध है।",
+  "circuitNoMinimal": "सरलीकृत रूप 2 से 5 चरों के लिए उपलब्ध है।",
   "circuitZoomHint": "ज़ूम के लिए पिंच करें। मान बदलने के लिए किसी इनपुट पर टैप करें।",
   "circuitGates": "गेट",
   "circuitGateInputs": "गेट इनपुट",
@@ -324,5 +324,10 @@
   "simReplaceBody": "सिम्युलेटर में एक सहेजा हुआ सर्किट है। नया लोड करने पर वह खो जाएगा।",
   "simKeep": "रखें",
   "simReplace": "बदलें",
-  "simOpenInSimulator": "सिम्युलेटर में खोलें"
+  "simOpenInSimulator": "सिम्युलेटर में खोलें",
+  "ttxCycleHint": "आउटपुट सेल पर टैप करके 0, 1 और X के बीच बदलें। X (कोई फ़र्क नहीं) को तभी समूह में लिया जाता है जब इससे अभिव्यक्ति छोटी हो।",
+  "ttxOutputs": "आउटपुट",
+  "ttxAddOutput": "आउटपुट जोड़ें",
+  "ttxRemoveOutput": "आउटपुट {name} हटाएँ",
+  "ttxAllOutputs": "सभी आउटपुट"
 }

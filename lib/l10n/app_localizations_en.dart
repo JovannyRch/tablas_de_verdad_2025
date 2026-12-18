@@ -562,11 +562,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Group adjacent cells in powers of 2 to obtain the minimal Boolean expression of the function.';
 
   @override
-  String get karnaughUnsupportedVars => 'Available for 2 to 4 variables';
+  String get karnaughUnsupportedVars => 'Available for 2 to 5 variables';
 
   @override
   String get karnaughUnsupportedVarsDesc =>
-      'The Karnaugh map is shown for expressions with 2, 3 or 4 variables (without constants).';
+      'The Karnaugh map is shown for expressions with 2 to 5 variables (without constants).';
 
   @override
   String get karnaughAdGate =>
@@ -962,7 +962,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get circuitNoMinimal =>
-      'The simplified version is available with 2 to 4 variables.';
+      'The simplified version is available with 2 to 5 variables.';
 
   @override
   String get circuitZoomHint =>
@@ -1062,4 +1062,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get simOpenInSimulator => 'Open in the simulator';
+
+  @override
+  String get ttxCycleHint =>
+      'Tap an output cell to cycle it through 0, 1 and X. X (don\'t care) is grouped only when it makes the expression shorter.';
+
+  @override
+  String get ttxOutputs => 'Outputs';
+
+  @override
+  String get ttxAddOutput => 'Add output';
+
+  @override
+  String ttxRemoveOutput(String name) {
+    return 'Remove output $name';
+  }
+
+  @override
+  String get ttxAllOutputs => 'All outputs';
 }

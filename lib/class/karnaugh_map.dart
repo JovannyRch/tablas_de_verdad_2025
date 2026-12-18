@@ -12,13 +12,20 @@
 ///
 /// Bit convention: `variables[0]` is the most significant bit of a minterm
 /// index, matching how [TruthTable] builds its row combinations.
+///
+/// Don't-care cells (X) may be grouped when that makes the result smaller,
+/// but never have to be covered. Five variables are drawn as two 4x4 maps
+/// side by side, one per value of `variables[0]`.
 library;
 
 enum KarnaughForm { sop, pos }
 
-/// Supported variable counts for the visual map (2x2, 2x4 and 4x4 layouts).
+/// Supported variable counts for the visual map (2x2, 2x4, 4x4 and 2×4x4).
 const int kMinKarnaughVariables = 2;
-const int kMaxKarnaughVariables = 4;
+const int kMaxKarnaughVariables = 5;
+
+/// Value stored in [KarnaughResult.values] for a don't-care cell.
+const int kKarnaughDontCare = -1;
 
 class KarnaughCellRef {
   final int row;
@@ -44,7 +51,8 @@ class KarnaughGroup {
   /// can be typed back into the calculator.
   final String term;
 
-  /// Cells of the map covered by this implicant.
+  /// Cells of the map covered by this implicant, don't cares included, so
+  /// the drawn rectangle is whole.
   final List<KarnaughCellRef> cells;
 
   const KarnaughGroup({
@@ -59,7 +67,17 @@ class KarnaughResult {
   final List<String> variables;
 
   final int rowCount;
+
+  /// Total columns across all maps (8 for 5 variables: two maps of 4).
   final int colCount;
+
+  /// Number of side-by-side maps: 2 for 5 variables, otherwise 1. Map `k`
+  /// owns columns `k * mapColCount` up to `(k + 1) * mapColCount`.
+  final int mapCount;
+
+  /// Variable that selects the map (`variables[0]`) when [mapCount] is 2,
+  /// otherwise empty.
+  final String mapVariable;
 
   /// Variables assigned to rows/columns (e.g. `AB` and `CD` for 4 variables).
   final String rowVariables;
@@ -69,7 +87,8 @@ class KarnaughResult {
   final List<String> rowLabels;
   final List<String> colLabels;
 
-  /// `values[row][col]` is the function output (0 or 1) for that cell.
+  /// `values[row][col]` is the function output (0 or 1) for that cell, or
+  /// [kKarnaughDontCare].
   final List<List<int>> values;
 
   /// `minterms[row][col]` is the minterm index of that cell.
@@ -89,6 +108,8 @@ class KarnaughResult {
     required this.variables,
     required this.rowCount,
     required this.colCount,
+    this.mapCount = 1,
+    this.mapVariable = '',
     required this.rowVariables,
     required this.colVariables,
     required this.rowLabels,
@@ -99,17 +120,56 @@ class KarnaughResult {
     required this.expression,
     required this.isConstant,
   });
+
+  int get mapColCount => colCount ~/ mapCount;
+
+  /// The 4x4 slice for map [k] (only meaningful when [mapCount] is 2).
+  /// Groups keep their position in the list, so their colors match across
+  /// maps; a group absent from this map has no cells.
+  KarnaughResult subMap(int k) {
+    final from = k * mapColCount;
+    final to = from + mapColCount;
+    return KarnaughResult(
+      form: form,
+      variables: variables,
+      rowCount: rowCount,
+      colCount: mapColCount,
+      rowVariables: rowVariables,
+      colVariables: colVariables,
+      rowLabels: rowLabels,
+      colLabels: colLabels.sublist(from, to),
+      values: [for (final row in values) row.sublist(from, to)],
+      minterms: [for (final row in minterms) row.sublist(from, to)],
+      groups: [
+        for (final g in groups)
+          KarnaughGroup(
+            pattern: g.pattern,
+            term: g.term,
+            cells: [
+              for (final c in g.cells)
+                if (c.col >= from && c.col < to)
+                  KarnaughCellRef(c.row, c.col - from),
+            ],
+          ),
+      ],
+      expression: expression,
+      isConstant: isConstant,
+    );
+  }
 }
 
 class KarnaughSolver {
   KarnaughSolver._();
 
   /// Minimize the function defined by [minterms] (indices where f = 1)
-  /// over [variables]. SOP groups the 1s, POS groups the 0s.
+  /// over [variables]. SOP groups the 1s, POS groups the 0s. [dontCares]
+  /// (indices where f doesn't matter) may join groups but never need to be
+  /// covered; an index in both sets counts as a minterm.
   static KarnaughResult solve({
     required List<String> variables,
     required Set<int> minterms,
     required KarnaughForm form,
+    Set<int> dontCares = const {},
   }) {
     final n = variables.length;
     if (n < kMinKarnaughVariables || n > kMaxKarnaughVariables) {
@@ -119,12 +179,18 @@ class KarnaughSolver {
       );
     }
 
-    final colBits = (n + 1) ~/ 2;
-    final rowBits = n - colBits;
+    final dcs = dontCares.difference(minterms);
+    // Five variables: variables[0] picks one of two 4x4 maps.
+    final mapBits = n == 5 ? 1 : 0;
+    final colBits = (n - mapBits + 1) ~/ 2;
+    final rowBits = n - mapBits - colBits;
+    final mapCount = 1 << mapBits;
     final rowLabels = _grayCodes(rowBits);
-    final colLabels = _grayCodes(colBits);
+    final mapColLabels = _grayCodes(colBits);
+    final colLabels = [for (int k = 0; k < mapCount; k++) ...mapColLabels];
     final rowCount = rowLabels.length;
     final colCount = colLabels.length;
+    final mapColCount = mapColLabels.length;
 
     final values = List.generate(rowCount, (_) => List.filled(colCount, 0));
     final cellMinterms = List.generate(
@@ -140,16 +206,23 @@ class KarnaughSolver {
     for (int r = 0; r < rowCount; r++) {
       for (int c = 0; c < colCount; c++) {
         final index =
+            ((c ~/ mapColCount) << (rowBits + colBits)) |
             (int.parse(rowLabels[r], radix: 2) << colBits) |
             int.parse(colLabels[c], radix: 2);
         cellMinterms[r][c] = index;
-        values[r][c] = minterms.contains(index) ? 1 : 0;
+        values[r][c] =
+            minterms.contains(index)
+                ? 1
+                : dcs.contains(index)
+                ? kKarnaughDontCare
+                : 0;
         positionOf[index] = KarnaughCellRef(r, c);
       }
     }
 
-    final rowVariables = variables.sublist(0, rowBits).join();
-    final colVariables = variables.sublist(rowBits).join();
+    final mapVariable = variables.sublist(0, mapBits).join();
+    final rowVariables = variables.sublist(mapBits, mapBits + rowBits).join();
+    final colVariables = variables.sublist(mapBits + rowBits).join();
 
     KarnaughResult buildResult({
       required List<KarnaughGroup> groups,
@@ -161,6 +234,8 @@ class KarnaughSolver {
         variables: variables,
         rowCount: rowCount,
         colCount: colCount,
+        mapCount: mapCount,
+        mapVariable: mapVariable,
         rowVariables: rowVariables,
         colVariables: colVariables,
         rowLabels: rowLabels,
@@ -176,7 +251,12 @@ class KarnaughSolver {
     final targetValue = form == KarnaughForm.sop ? 1 : 0;
     final targets = <int>[
       for (int m = 0; m < (1 << n); m++)
-        if ((minterms.contains(m) ? 1 : 0) == targetValue) m,
+        if (!dcs.contains(m) && (minterms.contains(m) ? 1 : 0) == targetValue)
+          m,
+    ];
+    final available = [
+      for (int m = 0; m < (1 << n); m++)
+        if (dcs.contains(m) || targets.contains(m)) m,
     ];
 
     if (targets.isEmpty) {
@@ -186,7 +266,8 @@ class KarnaughSolver {
         isConstant: true,
       );
     }
-    if (targets.length == (1 << n)) {
+    // Every cell is a target or a don't care: one group covers the map.
+    if (available.length == (1 << n)) {
       return buildResult(
         groups: const [],
         expression: form == KarnaughForm.sop ? '1' : '0',
@@ -194,20 +275,21 @@ class KarnaughSolver {
       );
     }
 
-    final candidates = _solveExactPatterns(n, targets);
+    final candidates = _solveExactPatterns(n, targets, available);
     final best = _pickBestCandidate(
       candidates,
       n,
       targets,
+      available,
       positionOf,
       rowCount,
-      colCount,
+      mapColCount,
     );
 
     final groups = <KarnaughGroup>[];
     for (final pattern in best) {
       final covered =
-          targets.where((m) => _matches(pattern, _toBinary(m, n))).toList()
+          available.where((m) => _matches(pattern, _toBinary(m, n))).toList()
             ..sort();
       groups.add(
         KarnaughGroup(
@@ -260,11 +342,15 @@ class KarnaughSolver {
     return diff == 1 ? result.toString() : null;
   }
 
+  /// Prime implicants built from [available] (targets plus don't cares);
+  /// `covers` lists only the targets. Implicants made only of don't cares
+  /// are dropped: they would never be worth picking.
   static List<({String pattern, List<int> covers})> _primeImplicants(
     int n,
     List<int> targets,
+    List<int> available,
   ) {
-    var current = [for (final m in targets) _toBinary(m, n)];
+    var current = [for (final m in available) _toBinary(m, n)];
     final primes = <String>[];
 
     while (current.isNotEmpty) {
@@ -298,12 +384,20 @@ class KarnaughSolver {
               if (_matches(pattern, targetPatterns[i])) targets[i],
           ],
         ),
-    ];
+    ].where((p) => p.covers.isNotEmpty).toList();
   }
 
+  /// Upper bound on cover-search nodes, so a pathological 5-variable map
+  /// can't freeze the UI. Real maps finish far below it.
+  static const int _searchBudget = 200000;
+
   /// All minimal covers (fewest terms, then fewest literals), deduplicated.
-  static List<List<String>> _solveExactPatterns(int n, List<int> targets) {
-    final implicants = _primeImplicants(n, targets);
+  static List<List<String>> _solveExactPatterns(
+    int n,
+    List<int> targets,
+    List<int> available,
+  ) {
+    final implicants = _primeImplicants(n, targets, available);
 
     // Essential prime implicants: sole cover of some target.
     final essential = <int>{};
@@ -337,11 +431,17 @@ class KarnaughSolver {
     var bestLiterals = 1 << 30;
     final bestSets = <List<String>>[];
 
-    void recurse(int at, List<int> picked, Set<int> pickedCover) {
+    // Petrick-style branch & bound: take the first uncovered target and try
+    // every candidate that covers it. Complete (every minimal cover contains
+    // one of them) and far smaller than include/exclude over all candidates.
+    var nodes = 0;
+    void recurse(List<int> picked, Set<int> pickedCover) {
+      if (++nodes > _searchBudget && bestSets.isNotEmpty) return;
       final totalTerms = essentialPatterns.length + picked.length;
       if (totalTerms > bestTerms) return;
 
-      if (uncovered.every(pickedCover.contains)) {
+      final missing = uncovered.where((t) => !pickedCover.contains(t));
+      if (missing.isEmpty) {
         final patterns = [
           ...essentialPatterns,
           for (final idx in picked) candidates[idx].pattern,
@@ -360,18 +460,19 @@ class KarnaughSolver {
         }
         return;
       }
+      // One more term is needed; it can't beat the best already found.
+      if (totalTerms + 1 > bestTerms) return;
 
-      if (at >= candidates.length) return;
-
-      recurse(at + 1, picked, pickedCover);
-      recurse(
-        at + 1,
-        [...picked, at],
-        {...pickedCover, ...candidates[at].covers},
-      );
+      final target = missing.first;
+      for (int i = 0; i < candidates.length; i++) {
+        if (picked.contains(i) || !candidates[i].covers.contains(target)) {
+          continue;
+        }
+        recurse([...picked, i], {...pickedCover, ...candidates[i].covers});
+      }
     }
 
-    recurse(0, [], {});
+    recurse([], {});
 
     final seen = <String>{};
     final unique = <List<String>>[];
@@ -388,6 +489,7 @@ class KarnaughSolver {
     List<List<String>> candidates,
     int n,
     List<int> targets,
+    List<int> available,
     List<KarnaughCellRef> positionOf,
     int rowCount,
     int colCount,
@@ -397,11 +499,12 @@ class KarnaughSolver {
       int areaScore = 0;
       for (final pattern in patterns) {
         final cells = [
-          for (final m in targets)
+          for (final m in available)
             if (_matches(pattern, _toBinary(m, n))) positionOf[m],
         ];
+        // Wrapping is judged inside each map (columns modulo the map width).
         final rows = {for (final c in cells) c.row};
-        final cols = {for (final c in cells) c.col};
+        final cols = {for (final c in cells) c.col % colCount};
         if (rowCount > 2 &&
             rows.length < rowCount &&
             rows.contains(0) &&

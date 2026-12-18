@@ -541,10 +541,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get karnaughDescription => '将相邻单元格按 2 的幂分组，以获得函数的最简布尔表达式。';
 
   @override
-  String get karnaughUnsupportedVars => '适用于 2 至 4 个变量';
+  String get karnaughUnsupportedVars => '适用于 2 至 5 个变量';
 
   @override
-  String get karnaughUnsupportedVarsDesc => '卡诺图适用于含 2、3 或 4 个变量的表达式（不含常量）。';
+  String get karnaughUnsupportedVarsDesc => '卡诺图适用于含 2 至 5 个变量的表达式（不含常量）。';
 
   @override
   String get karnaughAdGate => '观看一段短视频即可解锁此表达式的卡诺图。';
@@ -924,7 +924,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get circuitNorOriginalDesc => '只用或非门搭建的原表达式。';
 
   @override
-  String get circuitNoMinimal => '化简后的电路适用于 2 到 4 个变量。';
+  String get circuitNoMinimal => '化简后的电路适用于 2 到 5 个变量。';
 
   @override
   String get circuitZoomHint => '双指缩放。点按输入可切换其值。';
@@ -1020,4 +1020,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get simOpenInSimulator => '在模拟器中打开';
+
+  @override
+  String get ttxCycleHint => '点按输出单元格可在 0、1 和 X 之间切换。X（无关项）只在能让表达式更短时才会被分组。';
+
+  @override
+  String get ttxOutputs => '输出';
+
+  @override
+  String get ttxAddOutput => '添加输出';
+
+  @override
+  String ttxRemoveOutput(String name) {
+    return '移除输出 $name';
+  }
+
+  @override
+  String get ttxAllOutputs => '所有输出';
 }

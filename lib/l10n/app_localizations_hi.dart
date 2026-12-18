@@ -562,11 +562,11 @@ class AppLocalizationsHi extends AppLocalizations {
       'फ़ंक्शन की न्यूनतम बूलियन अभिव्यक्ति पाने के लिए आसन्न सेलों को 2 की घातों में समूहित करें।';
 
   @override
-  String get karnaughUnsupportedVars => '2 से 4 चर के लिए उपलब्ध';
+  String get karnaughUnsupportedVars => '2 से 5 चर के लिए उपलब्ध';
 
   @override
   String get karnaughUnsupportedVarsDesc =>
-      'कार्नो मानचित्र 2, 3 या 4 चर वाली अभिव्यक्तियों के लिए दिखाया जाता है (स्थिरांक के बिना)।';
+      'कार्नो मानचित्र 2 से 5 चर वाली अभिव्यक्तियों के लिए दिखाया जाता है (स्थिरांक के बिना)।';
 
   @override
   String get karnaughAdGate =>
@@ -960,7 +960,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get circuitNorOriginalDesc => 'मूल व्यंजक, केवल NOR गेट से बना।';
 
   @override
-  String get circuitNoMinimal => 'सरलीकृत रूप 2 से 4 चरों के लिए उपलब्ध है।';
+  String get circuitNoMinimal => 'सरलीकृत रूप 2 से 5 चरों के लिए उपलब्ध है।';
 
   @override
   String get circuitZoomHint =>
@@ -1061,4 +1061,22 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get simOpenInSimulator => 'सिम्युलेटर में खोलें';
+
+  @override
+  String get ttxCycleHint =>
+      'आउटपुट सेल पर टैप करके 0, 1 और X के बीच बदलें। X (कोई फ़र्क नहीं) को तभी समूह में लिया जाता है जब इससे अभिव्यक्ति छोटी हो।';
+
+  @override
+  String get ttxOutputs => 'आउटपुट';
+
+  @override
+  String get ttxAddOutput => 'आउटपुट जोड़ें';
+
+  @override
+  String ttxRemoveOutput(String name) {
+    return 'आउटपुट $name हटाएँ';
+  }
+
+  @override
+  String get ttxAllOutputs => 'सभी आउटपुट';
 }

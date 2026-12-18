@@ -194,8 +194,8 @@
   "karnaughTab": "Karnaugh",
   "karnaughTitle": "Mapa de Karnaugh",
   "karnaughDescription": "Agrupa celdas adyacentes en potencias de 2 para obtener la expresión booleana mínima de la función.",
-  "karnaughUnsupportedVars": "Disponible para 2 a 4 variables",
-  "karnaughUnsupportedVarsDesc": "El mapa de Karnaugh se muestra para expresiones con 2, 3 o 4 variables (sin constantes).",
+  "karnaughUnsupportedVars": "Disponible para 2 a 5 variables",
+  "karnaughUnsupportedVarsDesc": "El mapa de Karnaugh se muestra para expresiones de 2 a 5 variables (sin constantes).",
   "karnaughAdGate": "Mira un breve video para desbloquear el mapa de Karnaugh de esta expresión.",
   "karnaughSopDescription": "SOP: agrupa los 1 (suma de productos)",
   "karnaughPosDescription": "POS: agrupa los 0 (producto de sumas)",
@@ -464,7 +464,7 @@
   "circuitNorDesc": "Forma NOR–NOR: el producto de sumas mínimo con una sola clase de compuerta.",
   "circuitNandOriginalDesc": "La expresión original construida solo con compuertas NAND.",
   "circuitNorOriginalDesc": "La expresión original construida solo con compuertas NOR.",
-  "circuitNoMinimal": "La versión simplificada está disponible con 2 a 4 variables.",
+  "circuitNoMinimal": "La versión simplificada está disponible con 2 a 5 variables.",
   "circuitZoomHint": "Pellizca para hacer zoom. Toca una entrada para cambiar su valor.",
   "circuitGates": "Compuertas",
   "circuitGateInputs": "Entradas de compuertas",
@@ -508,5 +508,17 @@
   "simReplaceBody": "El simulador tiene un circuito guardado. Si cargas el nuevo, se perderá.",
   "simKeep": "Conservar",
   "simReplace": "Reemplazar",
-  "simOpenInSimulator": "Abrir en el simulador"
+  "simOpenInSimulator": "Abrir en el simulador",
+  "ttxCycleHint": "Toca una celda de salida para cambiarla entre 0, 1 y X. X («no importa») se agrupa solo si acorta la expresión.",
+  "ttxOutputs": "Salidas",
+  "ttxAddOutput": "Agregar salida",
+  "ttxRemoveOutput": "Quitar la salida {name}",
+  "@ttxRemoveOutput": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ttxAllOutputs": "Todas las salidas"
 }

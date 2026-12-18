@@ -20,6 +20,8 @@ Color karnaughGroupColor(int index) =>
 /// Renders a Karnaugh map: gray-coded headers, cell values with minterm
 /// indices, and the minimal-cover groups drawn as colored rounded rectangles.
 /// Groups that wrap around an edge are drawn open-ended on that side.
+/// Five variables are drawn as two 4x4 maps, one per value of the first
+/// variable; a group spanning both shows in each.
 class KarnaughMapView extends StatelessWidget {
   final KarnaughResult result;
   final bool isDark;
@@ -32,6 +34,29 @@ class KarnaughMapView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (result.mapCount > 1) {
+      final labelStyle = TextStyle(
+        fontSize: 13,
+        fontWeight: FontWeight.w700,
+        color: Theme.of(context).colorScheme.onSurfaceVariant,
+      );
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (int k = 0; k < result.mapCount; k++) ...[
+            if (k > 0) const SizedBox(height: 16),
+            Text(
+              '${result.mapVariable} = $k',
+              textAlign: TextAlign.center,
+              style: labelStyle,
+            ),
+            const SizedBox(height: 6),
+            KarnaughMapView(result: result.subMap(k), isDark: isDark),
+          ],
+        ],
+      );
+    }
+
     const labelSize = 36.0;
     final targetValue = result.form == KarnaughForm.sop ? 1 : 0;
     final t = AppLocalizations.of(context);
@@ -44,9 +69,10 @@ class KarnaughMapView extends StatelessWidget {
       if (result.groups.isEmpty) {
         groupsSemantics = t.karnaughConstant;
       } else {
-        final parts = <String>[t.a11yKarnaughMap(result.groups.length)];
-        for (int i = 0; i < result.groups.length; i++) {
-          final g = result.groups[i];
+        final shown = result.groups.where((g) => g.cells.isNotEmpty).toList();
+        final parts = <String>[t.a11yKarnaughMap(shown.length)];
+        for (int i = 0; i < shown.length; i++) {
+          final g = shown[i];
           parts.add(t.a11yKarnaughGroup(i + 1, g.term, g.cells.length));
         }
         groupsSemantics = parts.join('. ');
@@ -191,11 +217,19 @@ class _KarnaughCell extends StatelessWidget {
           ),
           Center(
             child: Text(
-              '$value',
+              value == kKarnaughDontCare ? 'X' : '$value',
               style: TextStyle(
                 fontSize: 18,
-                fontWeight: isTarget ? FontWeight.w800 : FontWeight.w400,
-                color: isTarget ? baseColor : baseColor.withValues(alpha: 0.3),
+                fontWeight:
+                    isTarget || value == kKarnaughDontCare
+                        ? FontWeight.w800
+                        : FontWeight.w400,
+                color:
+                    isTarget
+                        ? baseColor
+                        : value == kKarnaughDontCare
+                        ? Theme.of(context).colorScheme.onSurfaceVariant
+                        : baseColor.withValues(alpha: 0.3),
               ),
             ),
           ),
@@ -232,6 +266,8 @@ class _GroupPainter extends CustomPainter {
 
     for (int i = 0; i < result.groups.length; i++) {
       final group = result.groups[i];
+      // A 5-variable group may live only in the other map.
+      if (group.cells.isEmpty) continue;
       final color = karnaughGroupColor(i);
       final inset = (3.0 + i * 3.0).clamp(3.0, cellSize / 2 - 6);
 

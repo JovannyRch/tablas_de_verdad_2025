@@ -103,11 +103,12 @@ void main() {
     );
   });
 
-  test('minimal forms exist for 2–4 variables only', () {
+  test('minimal forms exist for 2–5 variables only', () {
     expect(_prepare('p∧q').$2.hasMinimal, isTrue);
     expect(_prepare('p∧q∧r∧s').$2.hasMinimal, isTrue);
+    expect(_prepare('p∧q∧r∧s∧t').$2.hasMinimal, isTrue);
     expect(_prepare('¬p').$2.hasMinimal, isFalse);
-    expect(_prepare('p∧q∧r∧s∧t').$2.hasMinimal, isFalse);
+    expect(_prepare('p∧q∧r∧s∧t∧u').$2.hasMinimal, isFalse);
   });
 
   test('the simplified circuit is the minimal SOP', () {

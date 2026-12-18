@@ -563,11 +563,11 @@ class AppLocalizationsRu extends AppLocalizations {
       'Группируйте соседние ячейки по степеням двойки, чтобы получить минимальное булево выражение функции.';
 
   @override
-  String get karnaughUnsupportedVars => 'Доступно для 2–4 переменных';
+  String get karnaughUnsupportedVars => 'Доступно для 2–5 переменных';
 
   @override
   String get karnaughUnsupportedVarsDesc =>
-      'Карта Карно отображается для выражений с 2, 3 или 4 переменными (без констант).';
+      'Карта Карно отображается для выражений с 2–5 переменными (без констант).';
 
   @override
   String get karnaughAdGate =>
@@ -964,7 +964,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get circuitNoMinimal =>
-      'Упрощённая схема доступна для 2–4 переменных.';
+      'Упрощённая схема доступна для 2–5 переменных.';
 
   @override
   String get circuitZoomHint =>
@@ -1065,4 +1065,22 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get simOpenInSimulator => 'Открыть в симуляторе';
+
+  @override
+  String get ttxCycleHint =>
+      'Нажмите на ячейку выхода, чтобы переключать 0, 1 и X. X («безразлично») входит в группу, только если это сокращает выражение.';
+
+  @override
+  String get ttxOutputs => 'Выходы';
+
+  @override
+  String get ttxAddOutput => 'Добавить выход';
+
+  @override
+  String ttxRemoveOutput(String name) {
+    return 'Удалить выход $name';
+  }
+
+  @override
+  String get ttxAllOutputs => 'Все выходы';
 }

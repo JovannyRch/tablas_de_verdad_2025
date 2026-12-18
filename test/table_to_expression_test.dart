@@ -175,7 +175,8 @@ void main() {
       expect(find.text('A'), findsOneWidget);
       expect(find.text('C'), findsOneWidget);
       expect(find.text('D'), findsNothing);
-      expect(find.text('F'), findsOneWidget);
+      // F: the output chip and the table header.
+      expect(find.text('F'), findsNWidgets(2));
 
       // Nothing marked yet → the function is constant 0.
       expect(find.text('Open in calculator'), findsOneWidget);
@@ -188,7 +189,7 @@ void main() {
     ) async {
       await pumpScreen(tester);
 
-      await tester.enterText(find.byType(TextField), '0,1,4,5');
+      await tester.enterText(find.byKey(const Key('ttx-minterms')), '0,1,4,5');
       await tester.pumpAndSettle();
 
       // Rows 0,1,4,5 over A,B,C is exactly ¬B.
@@ -202,7 +203,7 @@ void main() {
     ) async {
       await pumpScreen(tester);
 
-      await tester.enterText(find.byType(TextField), '0,2,5,7');
+      await tester.enterText(find.byKey(const Key('ttx-minterms')), '0,2,5,7');
       await tester.pumpAndSettle();
 
       // 3 vars → 2 vars: rows 4..7 no longer exist. Target the segmented
@@ -216,9 +217,110 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        tester.widget<TextField>(find.byType(TextField)).controller!.text,
+        tester
+            .widget<TextField>(find.byKey(const Key('ttx-minterms')))
+            .controller!
+            .text,
         '0, 2',
       );
+    });
+
+    testWidgets("don't cares shorten the expression", (tester) async {
+      await pumpScreen(tester);
+      // Σm(7) alone is A∧B∧C; with d(3,5,6) it collapses further.
+      await tester.enterText(find.byKey(const Key('ttx-minterms')), '7');
+      await tester.pumpAndSettle();
+      expect(find.text('(A ∧ B ∧ C)'), findsOneWidget);
+
+      await tester.enterText(find.byKey(const Key('ttx-dontcares')), '3,5,6');
+      await tester.pumpAndSettle();
+      // 7 pairs up with one of 3/5/6: two literals instead of three.
+      final card = tester.widget<SelectableText>(
+        find.byType(SelectableText).first,
+      );
+      expect(['(B ∧ C)', '(A ∧ C)', '(A ∧ B)'], contains(card.data));
+      expect(find.text('X'), findsWidgets);
+    });
+
+    testWidgets('tapping a row cycles 0 → 1 → X → 0', (tester) async {
+      await pumpScreen(tester);
+      final field = find.byKey(const Key('ttx-minterms'));
+      final dcField = find.byKey(const Key('ttx-dontcares'));
+      String text(Finder f) => tester.widget<TextField>(f).controller!.text;
+
+      final row0 = find.byKey(const Key('ttx-row-0'));
+      await tester.tap(row0);
+      await tester.pumpAndSettle();
+      expect(text(field), '0');
+      expect(text(dcField), '');
+
+      await tester.tap(row0);
+      await tester.pumpAndSettle();
+      expect(text(field), '');
+      expect(text(dcField), '0');
+
+      await tester.tap(row0);
+      await tester.pumpAndSettle();
+      expect(text(field), '');
+      expect(text(dcField), '');
+    });
+
+    testWidgets('several outputs are minimized separately', (tester) async {
+      await pumpScreen(tester);
+      await tester.enterText(find.byKey(const Key('ttx-minterms')), '0,1,4,5');
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byTooltip('Add output'));
+      await tester.pumpAndSettle();
+      // G is selected and starts empty.
+      expect(
+        tester
+            .widget<TextField>(find.byKey(const Key('ttx-minterms')))
+            .controller!
+            .text,
+        '',
+      );
+      await tester.enterText(find.byKey(const Key('ttx-minterms')), '1,3,5,7');
+      await tester.pumpAndSettle();
+
+      expect(find.text('All outputs'), findsOneWidget);
+      expect(find.text('F = ¬B'), findsOneWidget);
+      expect(find.text('G = C'), findsOneWidget);
+
+      // Back to F: its list comes back into the field.
+      await tester.tap(find.widgetWithText(InputChip, 'F'));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<TextField>(find.byKey(const Key('ttx-minterms')))
+            .controller!
+            .text,
+        '0, 1, 4, 5',
+      );
+
+      // Removing G leaves a single output again.
+      await tester.tap(find.byTooltip('Remove output G'));
+      await tester.pumpAndSettle();
+      expect(find.text('All outputs'), findsNothing);
+    });
+
+    testWidgets('5 variables draw two maps', (tester) async {
+      await pumpScreen(tester);
+      await tester.tap(
+        find.descendant(
+          of: find.byType(SegmentedButton<int>),
+          matching: find.text('5'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('ttx-minterms')), '0,16');
+      await tester.pumpAndSettle();
+
+      expect(find.text('E'), findsOneWidget);
+      expect(find.text('A = 0'), findsOneWidget);
+      expect(find.text('A = 1'), findsOneWidget);
+      expect(find.text('(¬B ∧ ¬C ∧ ¬D ∧ ¬E)'), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
   });
 }

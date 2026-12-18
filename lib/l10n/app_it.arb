@@ -180,8 +180,8 @@
   "karnaughTab": "Karnaugh",
   "karnaughTitle": "Mappa di Karnaugh",
   "karnaughDescription": "Raggruppa le celle adiacenti in potenze di 2 per ottenere l'espressione booleana minima della funzione.",
-  "karnaughUnsupportedVars": "Disponibile per 2-4 variabili",
-  "karnaughUnsupportedVarsDesc": "La mappa di Karnaugh è mostrata per espressioni con 2, 3 o 4 variabili (senza costanti).",
+  "karnaughUnsupportedVars": "Disponibile per 2-5 variabili",
+  "karnaughUnsupportedVarsDesc": "La mappa di Karnaugh è mostrata per espressioni da 2 a 5 variabili (senza costanti).",
   "karnaughAdGate": "Guarda un breve video per sbloccare la mappa di Karnaugh di questa espressione.",
   "karnaughSopDescription": "SOP: raggruppa gli 1 (somma di prodotti)",
   "karnaughPosDescription": "POS: raggruppa gli 0 (prodotto di somme)",
@@ -294,7 +294,7 @@
   "circuitNorDesc": "Forma NOR–NOR: il prodotto di somme minimo con un solo tipo di porta.",
   "circuitNandOriginalDesc": "L'espressione originale costruita solo con porte NAND.",
   "circuitNorOriginalDesc": "L'espressione originale costruita solo con porte NOR.",
-  "circuitNoMinimal": "La versione semplificata è disponibile da 2 a 4 variabili.",
+  "circuitNoMinimal": "La versione semplificata è disponibile da 2 a 5 variabili.",
   "circuitZoomHint": "Pizzica per lo zoom. Tocca un ingresso per cambiarne il valore.",
   "circuitGates": "Porte",
   "circuitGateInputs": "Ingressi delle porte",
@@ -324,5 +324,10 @@
   "simReplaceBody": "Il simulatore ha un circuito salvato. Se carichi quello nuovo, andrà perso.",
   "simKeep": "Mantieni",
   "simReplace": "Sostituisci",
-  "simOpenInSimulator": "Apri nel simulatore"
+  "simOpenInSimulator": "Apri nel simulatore",
+  "ttxCycleHint": "Tocca una cella di uscita per passare tra 0, 1 e X. X («indifferente») viene raggruppata solo se accorcia l'espressione.",
+  "ttxOutputs": "Uscite",
+  "ttxAddOutput": "Aggiungi uscita",
+  "ttxRemoveOutput": "Rimuovi l'uscita {name}",
+  "ttxAllOutputs": "Tutte le uscite"
 }

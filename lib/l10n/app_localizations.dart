@@ -1155,13 +1155,13 @@ abstract class AppLocalizations {
   /// No description provided for @karnaughUnsupportedVars.
   ///
   /// In es, this message translates to:
-  /// **'Disponible para 2 a 4 variables'**
+  /// **'Disponible para 2 a 5 variables'**
   String get karnaughUnsupportedVars;
 
   /// No description provided for @karnaughUnsupportedVarsDesc.
   ///
   /// In es, this message translates to:
-  /// **'El mapa de Karnaugh se muestra para expresiones con 2, 3 o 4 variables (sin constantes).'**
+  /// **'El mapa de Karnaugh se muestra para expresiones de 2 a 5 variables (sin constantes).'**
   String get karnaughUnsupportedVarsDesc;
 
   /// No description provided for @karnaughAdGate.
@@ -1844,7 +1844,7 @@ abstract class AppLocalizations {
   /// No description provided for @circuitNoMinimal.
   ///
   /// In es, this message translates to:
-  /// **'La versión simplificada está disponible con 2 a 4 variables.'**
+  /// **'La versión simplificada está disponible con 2 a 5 variables.'**
   String get circuitNoMinimal;
 
   /// No description provided for @circuitZoomHint.
@@ -2026,6 +2026,36 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Abrir en el simulador'**
   String get simOpenInSimulator;
+
+  /// No description provided for @ttxCycleHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca una celda de salida para cambiarla entre 0, 1 y X. X («no importa») se agrupa solo si acorta la expresión.'**
+  String get ttxCycleHint;
+
+  /// No description provided for @ttxOutputs.
+  ///
+  /// In es, this message translates to:
+  /// **'Salidas'**
+  String get ttxOutputs;
+
+  /// No description provided for @ttxAddOutput.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar salida'**
+  String get ttxAddOutput;
+
+  /// No description provided for @ttxRemoveOutput.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar la salida {name}'**
+  String ttxRemoveOutput(String name);
+
+  /// No description provided for @ttxAllOutputs.
+  ///
+  /// In es, this message translates to:
+  /// **'Todas las salidas'**
+  String get ttxAllOutputs;
 }
 
 class _AppLocalizationsDelegate

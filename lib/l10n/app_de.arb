@@ -180,8 +180,8 @@
   "karnaughTab": "Karnaugh",
   "karnaughTitle": "Karnaugh-Diagramm",
   "karnaughDescription": "Gruppiere benachbarte Zellen in Zweierpotenzen, um den minimalen booleschen Ausdruck der Funktion zu erhalten.",
-  "karnaughUnsupportedVars": "Verfügbar für 2 bis 4 Variablen",
-  "karnaughUnsupportedVarsDesc": "Das Karnaugh-Diagramm wird für Ausdrücke mit 2, 3 oder 4 Variablen angezeigt (ohne Konstanten).",
+  "karnaughUnsupportedVars": "Verfügbar für 2 bis 5 Variablen",
+  "karnaughUnsupportedVarsDesc": "Das Karnaugh-Diagramm wird für Ausdrücke mit 2 bis 5 Variablen angezeigt (ohne Konstanten).",
   "karnaughAdGate": "Sieh dir ein kurzes Video an, um das Karnaugh-Diagramm dieses Ausdrucks freizuschalten.",
   "karnaughSopDescription": "SOP: gruppiert die 1en (Summe von Produkten)",
   "karnaughPosDescription": "POS: gruppiert die 0en (Produkt von Summen)",
@@ -294,7 +294,7 @@
   "circuitNorDesc": "NOR–NOR-Form: die minimale konjunktive Form mit nur einer Gatterart.",
   "circuitNandOriginalDesc": "Der ursprüngliche Ausdruck, nur aus NAND-Gattern aufgebaut.",
   "circuitNorOriginalDesc": "Der ursprüngliche Ausdruck, nur aus NOR-Gattern aufgebaut.",
-  "circuitNoMinimal": "Die vereinfachte Version gibt es für 2 bis 4 Variablen.",
+  "circuitNoMinimal": "Die vereinfachte Version gibt es für 2 bis 5 Variablen.",
   "circuitZoomHint": "Zum Zoomen zwei Finger spreizen. Tippe auf einen Eingang, um seinen Wert zu ändern.",
   "circuitGates": "Gatter",
   "circuitGateInputs": "Gattereingänge",
@@ -324,5 +324,10 @@
   "simReplaceBody": "Im Simulator ist eine Schaltung gespeichert. Wenn du die neue lädst, geht sie verloren.",
   "simKeep": "Behalten",
   "simReplace": "Ersetzen",
-  "simOpenInSimulator": "Im Simulator öffnen"
+  "simOpenInSimulator": "Im Simulator öffnen",
+  "ttxCycleHint": "Tippe auf eine Ausgabezelle, um zwischen 0, 1 und X zu wechseln. X („egal“) wird nur gruppiert, wenn der Ausdruck dadurch kürzer wird.",
+  "ttxOutputs": "Ausgänge",
+  "ttxAddOutput": "Ausgang hinzufügen",
+  "ttxRemoveOutput": "Ausgang {name} entfernen",
+  "ttxAllOutputs": "Alle Ausgänge"
 }

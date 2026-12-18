@@ -562,11 +562,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Raggruppa le celle adiacenti in potenze di 2 per ottenere l\'espressione booleana minima della funzione.';
 
   @override
-  String get karnaughUnsupportedVars => 'Disponibile per 2-4 variabili';
+  String get karnaughUnsupportedVars => 'Disponibile per 2-5 variabili';
 
   @override
   String get karnaughUnsupportedVarsDesc =>
-      'La mappa di Karnaugh è mostrata per espressioni con 2, 3 o 4 variabili (senza costanti).';
+      'La mappa di Karnaugh è mostrata per espressioni da 2 a 5 variabili (senza costanti).';
 
   @override
   String get karnaughAdGate =>
@@ -964,7 +964,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get circuitNoMinimal =>
-      'La versione semplificata è disponibile da 2 a 4 variabili.';
+      'La versione semplificata è disponibile da 2 a 5 variabili.';
 
   @override
   String get circuitZoomHint =>
@@ -1064,4 +1064,22 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get simOpenInSimulator => 'Apri nel simulatore';
+
+  @override
+  String get ttxCycleHint =>
+      'Tocca una cella di uscita per passare tra 0, 1 e X. X («indifferente») viene raggruppata solo se accorcia l\'espressione.';
+
+  @override
+  String get ttxOutputs => 'Uscite';
+
+  @override
+  String get ttxAddOutput => 'Aggiungi uscita';
+
+  @override
+  String ttxRemoveOutput(String name) {
+    return 'Rimuovi l\'uscita $name';
+  }
+
+  @override
+  String get ttxAllOutputs => 'Tutte le uscite';
 }

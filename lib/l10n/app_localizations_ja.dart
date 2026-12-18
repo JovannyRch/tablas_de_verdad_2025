@@ -546,10 +546,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get karnaughDescription => '隣接するセルを2のべき乗でグループ化し、関数の最簡ブール式を求めます。';
 
   @override
-  String get karnaughUnsupportedVars => '2〜4変数で利用可能';
+  String get karnaughUnsupportedVars => '2〜5変数で利用可能';
 
   @override
-  String get karnaughUnsupportedVarsDesc => 'カルノー図は2、3、4変数の式（定数なし）で表示されます。';
+  String get karnaughUnsupportedVarsDesc => 'カルノー図は2〜5変数の式（定数なし）で表示されます。';
 
   @override
   String get karnaughAdGate => '短い動画を見ると、この式のカルノー図のロックを解除できます。';
@@ -930,7 +930,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get circuitNorOriginalDesc => '元の式を NOR ゲートだけで組み立てた回路です。';
 
   @override
-  String get circuitNoMinimal => '簡略化した回路は変数が 2〜4 個のときに使えます。';
+  String get circuitNoMinimal => '簡略化した回路は変数が 2〜5 個のときに使えます。';
 
   @override
   String get circuitZoomHint => 'ピンチで拡大・縮小。入力をタップすると値が切り替わります。';
@@ -1026,4 +1026,22 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get simOpenInSimulator => 'シミュレーターで開く';
+
+  @override
+  String get ttxCycleHint =>
+      '出力セルをタップすると 0、1、X が切り替わります。X（ドントケア）は式が短くなる場合だけグループに含まれます。';
+
+  @override
+  String get ttxOutputs => '出力';
+
+  @override
+  String get ttxAddOutput => '出力を追加';
+
+  @override
+  String ttxRemoveOutput(String name) {
+    return '出力 $name を削除';
+  }
+
+  @override
+  String get ttxAllOutputs => 'すべての出力';
 }

@@ -180,8 +180,8 @@
   "karnaughTab": "カルノー図",
   "karnaughTitle": "カルノー図",
   "karnaughDescription": "隣接するセルを2のべき乗でグループ化し、関数の最簡ブール式を求めます。",
-  "karnaughUnsupportedVars": "2〜4変数で利用可能",
-  "karnaughUnsupportedVarsDesc": "カルノー図は2、3、4変数の式（定数なし）で表示されます。",
+  "karnaughUnsupportedVars": "2〜5変数で利用可能",
+  "karnaughUnsupportedVarsDesc": "カルノー図は2〜5変数の式（定数なし）で表示されます。",
   "karnaughAdGate": "短い動画を見ると、この式のカルノー図のロックを解除できます。",
   "karnaughSopDescription": "SOP：1をグループ化（積和形）",
   "karnaughPosDescription": "POS：0をグループ化（和積形）",
@@ -294,7 +294,7 @@
   "circuitNorDesc": "NOR–NOR 形：最小和積形を 1 種類のゲートだけで作ります。",
   "circuitNandOriginalDesc": "元の式を NAND ゲートだけで組み立てた回路です。",
   "circuitNorOriginalDesc": "元の式を NOR ゲートだけで組み立てた回路です。",
-  "circuitNoMinimal": "簡略化した回路は変数が 2〜4 個のときに使えます。",
+  "circuitNoMinimal": "簡略化した回路は変数が 2〜5 個のときに使えます。",
   "circuitZoomHint": "ピンチで拡大・縮小。入力をタップすると値が切り替わります。",
   "circuitGates": "ゲート数",
   "circuitGateInputs": "ゲート入力数",
@@ -324,5 +324,10 @@
   "simReplaceBody": "シミュレーターには保存済みの回路があります。新しい回路を読み込むと失われます。",
   "simKeep": "残す",
   "simReplace": "置き換える",
-  "simOpenInSimulator": "シミュレーターで開く"
+  "simOpenInSimulator": "シミュレーターで開く",
+  "ttxCycleHint": "出力セルをタップすると 0、1、X が切り替わります。X（ドントケア）は式が短くなる場合だけグループに含まれます。",
+  "ttxOutputs": "出力",
+  "ttxAddOutput": "出力を追加",
+  "ttxRemoveOutput": "出力 {name} を削除",
+  "ttxAllOutputs": "すべての出力"
 }

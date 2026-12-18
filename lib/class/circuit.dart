@@ -386,7 +386,7 @@ class CircuitSources {
   /// The expression as typed, rewritten into circuit gates.
   final GateExpr original;
 
-  /// Minimal sum of products / product of sums, when the function has 2–4
+  /// Minimal sum of products / product of sums, when the function has 2–5
   /// variables (what [KarnaughSolver] minimizes); null otherwise.
   final GateExpr? sop;
   final GateExpr? pos;

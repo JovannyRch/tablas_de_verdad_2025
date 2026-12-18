@@ -86,12 +86,12 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('five variables fall back to the original expression', (
+  testWidgets('six variables fall back to the original expression', (
     tester,
   ) async {
-    await _pump(tester, 'p∧q∧r∧s∧t');
+    await _pump(tester, 'p∧q∧r∧s∧t∧u');
     expect(
-      find.text('The simplified version is available with 2 to 4 variables.'),
+      find.text('The simplified version is available with 2 to 5 variables.'),
       findsOneWidget,
     );
     expect(find.text('Simplified'), findsNothing);

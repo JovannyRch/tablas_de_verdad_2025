@@ -180,8 +180,8 @@
   "karnaughTab": "卡诺图",
   "karnaughTitle": "卡诺图",
   "karnaughDescription": "将相邻单元格按 2 的幂分组，以获得函数的最简布尔表达式。",
-  "karnaughUnsupportedVars": "适用于 2 至 4 个变量",
-  "karnaughUnsupportedVarsDesc": "卡诺图适用于含 2、3 或 4 个变量的表达式（不含常量）。",
+  "karnaughUnsupportedVars": "适用于 2 至 5 个变量",
+  "karnaughUnsupportedVarsDesc": "卡诺图适用于含 2 至 5 个变量的表达式（不含常量）。",
   "karnaughAdGate": "观看一段短视频即可解锁此表达式的卡诺图。",
   "karnaughSopDescription": "SOP：对 1 分组（积之和）",
   "karnaughPosDescription": "POS：对 0 分组（和之积）",
@@ -294,7 +294,7 @@
   "circuitNorDesc": "或非–或非形式：只用一种门实现最简或与式。",
   "circuitNandOriginalDesc": "只用与非门搭建的原表达式。",
   "circuitNorOriginalDesc": "只用或非门搭建的原表达式。",
-  "circuitNoMinimal": "化简后的电路适用于 2 到 4 个变量。",
+  "circuitNoMinimal": "化简后的电路适用于 2 到 5 个变量。",
   "circuitZoomHint": "双指缩放。点按输入可切换其值。",
   "circuitGates": "门数",
   "circuitGateInputs": "门输入数",
@@ -324,5 +324,10 @@
   "simReplaceBody": "模拟器中已有保存的电路。加载新电路会覆盖它。",
   "simKeep": "保留",
   "simReplace": "替换",
-  "simOpenInSimulator": "在模拟器中打开"
+  "simOpenInSimulator": "在模拟器中打开",
+  "ttxCycleHint": "点按输出单元格可在 0、1 和 X 之间切换。X（无关项）只在能让表达式更短时才会被分组。",
+  "ttxOutputs": "输出",
+  "ttxAddOutput": "添加输出",
+  "ttxRemoveOutput": "移除输出 {name}",
+  "ttxAllOutputs": "所有输出"
 }

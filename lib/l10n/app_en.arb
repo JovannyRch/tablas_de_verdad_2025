@@ -200,8 +200,8 @@
   "karnaughTab": "Karnaugh",
   "karnaughTitle": "Karnaugh map",
   "karnaughDescription": "Group adjacent cells in powers of 2 to obtain the minimal Boolean expression of the function.",
-  "karnaughUnsupportedVars": "Available for 2 to 4 variables",
-  "karnaughUnsupportedVarsDesc": "The Karnaugh map is shown for expressions with 2, 3 or 4 variables (without constants).",
+  "karnaughUnsupportedVars": "Available for 2 to 5 variables",
+  "karnaughUnsupportedVarsDesc": "The Karnaugh map is shown for expressions with 2 to 5 variables (without constants).",
   "karnaughAdGate": "Watch a short video to unlock the Karnaugh map for this expression.",
   "karnaughSopDescription": "SOP: groups the 1s (sum of products)",
   "karnaughPosDescription": "POS: groups the 0s (product of sums)",
@@ -314,7 +314,7 @@
   "circuitNorDesc": "NOR–NOR form: the minimal product of sums with a single kind of gate.",
   "circuitNandOriginalDesc": "The original expression built with NAND gates only.",
   "circuitNorOriginalDesc": "The original expression built with NOR gates only.",
-  "circuitNoMinimal": "The simplified version is available with 2 to 4 variables.",
+  "circuitNoMinimal": "The simplified version is available with 2 to 5 variables.",
   "circuitZoomHint": "Pinch to zoom. Tap an input to change its value.",
   "circuitGates": "Gates",
   "circuitGateInputs": "Gate inputs",
@@ -344,5 +344,10 @@
   "simReplaceBody": "The simulator has a saved circuit. Loading the new one will replace it.",
   "simKeep": "Keep",
   "simReplace": "Replace",
-  "simOpenInSimulator": "Open in the simulator"
+  "simOpenInSimulator": "Open in the simulator",
+  "ttxCycleHint": "Tap an output cell to cycle it through 0, 1 and X. X (don't care) is grouped only when it makes the expression shorter.",
+  "ttxOutputs": "Outputs",
+  "ttxAddOutput": "Add output",
+  "ttxRemoveOutput": "Remove output {name}",
+  "ttxAllOutputs": "All outputs"
 }

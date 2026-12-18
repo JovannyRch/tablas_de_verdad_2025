@@ -180,8 +180,8 @@
   "karnaughTab": "Karnaugh",
   "karnaughTitle": "Tableau de Karnaugh",
   "karnaughDescription": "Regroupez les cellules adjacentes en puissances de 2 pour obtenir l'expression booléenne minimale de la fonction.",
-  "karnaughUnsupportedVars": "Disponible pour 2 à 4 variables",
-  "karnaughUnsupportedVarsDesc": "Le tableau de Karnaugh est affiché pour les expressions de 2, 3 ou 4 variables (sans constantes).",
+  "karnaughUnsupportedVars": "Disponible pour 2 à 5 variables",
+  "karnaughUnsupportedVarsDesc": "Le tableau de Karnaugh est affiché pour les expressions de 2 à 5 variables (sans constantes).",
   "karnaughAdGate": "Regardez une courte vidéo pour débloquer le tableau de Karnaugh de cette expression.",
   "karnaughSopDescription": "SOP : regroupe les 1 (somme de produits)",
   "karnaughPosDescription": "POS : regroupe les 0 (produit de sommes)",
@@ -294,7 +294,7 @@
   "circuitNorDesc": "Forme NOR–NOR : le produit de sommes minimal avec un seul type de porte.",
   "circuitNandOriginalDesc": "L'expression d'origine construite uniquement avec des portes NAND.",
   "circuitNorOriginalDesc": "L'expression d'origine construite uniquement avec des portes NOR.",
-  "circuitNoMinimal": "La version simplifiée est disponible de 2 à 4 variables.",
+  "circuitNoMinimal": "La version simplifiée est disponible de 2 à 5 variables.",
   "circuitZoomHint": "Pince pour zoomer. Touche une entrée pour changer sa valeur.",
   "circuitGates": "Portes",
   "circuitGateInputs": "Entrées des portes",
@@ -324,5 +324,10 @@
   "simReplaceBody": "Le simulateur contient un circuit enregistré. Si tu charges le nouveau, il sera perdu.",
   "simKeep": "Garder",
   "simReplace": "Remplacer",
-  "simOpenInSimulator": "Ouvrir dans le simulateur"
+  "simOpenInSimulator": "Ouvrir dans le simulateur",
+  "ttxCycleHint": "Touche une cellule de sortie pour passer entre 0, 1 et X. X (« indifférent ») n'est regroupé que s'il raccourcit l'expression.",
+  "ttxOutputs": "Sorties",
+  "ttxAddOutput": "Ajouter une sortie",
+  "ttxRemoveOutput": "Retirer la sortie {name}",
+  "ttxAllOutputs": "Toutes les sorties"
 }

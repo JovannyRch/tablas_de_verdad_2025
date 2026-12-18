@@ -116,4 +116,41 @@ void main() {
 
     handle.dispose();
   });
+
+  testWidgets('shows X for don\'t cares', (tester) async {
+    final result = KarnaughSolver.solve(
+      variables: ['A', 'B'],
+      minterms: {3},
+      dontCares: {1},
+      form: KarnaughForm.sop,
+    );
+    await pumpMap(tester, result);
+    expect(find.text('X'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('5 variables draw two labelled 4x4 maps', (tester) async {
+    final result = KarnaughSolver.solve(
+      variables: ['A', 'B', 'C', 'D', 'E'],
+      minterms: {0, 2, 16, 18, 31},
+      form: KarnaughForm.sop,
+    );
+    // Two stacked maps are taller than the test surface; real screens
+    // scroll.
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: KarnaughMapView(result: result, isDark: false),
+          ),
+        ),
+      ),
+    );
+    expect(find.text('A = 0'), findsOneWidget);
+    expect(find.text('A = 1'), findsOneWidget);
+    // Every minterm index shows once across both maps.
+    expect(find.text('31'), findsOneWidget);
+    expect(find.text('16'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }
