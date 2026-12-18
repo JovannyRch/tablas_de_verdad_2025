@@ -1,1 +1,1 @@
-Calculatrice table de vérité
+Calculateur de table de vérité

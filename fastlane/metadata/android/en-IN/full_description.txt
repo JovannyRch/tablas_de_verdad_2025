@@ -1,0 +1,51 @@
+Studying logic, discrete math or computer science? Truth Tables solves your logical expressions step by step and helps you understand every result, not just copy it.
+
+📊 STEP-BY-STEP TRUTH TABLES
+• Type any expression with variables (A-Z, a-z) or in Boolean algebra notation (A·B + C')
+• Full table and a step-by-step breakdown of every operation
+• Find out whether it is a Tautology ✅, Contradiction ❌ or Contingency ⚠️
+• T/F or 1/0 format and minterm order of your choice
+
+⚡ 15+ OPERATORS
+Negation, conjunction, disjunction, conditional, biconditional, XOR, NAND, NOR and their negations. Long-press a key to see its definition, its table and its logic gate.
+
+🧮 ADVANCED ANALYSIS
+• Algebraic simplification naming every law applied
+• Conjunctive and disjunctive normal forms (CNF / DNF)
+• Karnaugh maps from 2 to 5 variables, SOP and POS, with the groups drawn
+
+🔌 LOGIC CIRCUITS (NEW)
+• See your expression as a circuit: standard, NAND-only or NOR-only
+• Tap the inputs and watch the output light up
+• Free simulator: build your own circuits with switches, gates and LEDs
+
+🔁 TABLE TO EXPRESSION (NEW)
+Mark the rows that are 1, 0 or don't care (X) and get the minimal expression. Up to 5 variables and several outputs at once.
+
+🔢 NUMBER SYSTEMS (NEW)
+Convert between binary, octal, decimal and hexadecimal with the full working, two's complement and bitwise operations.
+
+🎯 PRACTICE AND LEARN
+• Practice mode and quizzes
+• Fill in the table exercises
+• Equivalence checker for two expressions
+• Argument validator (premises and conclusion)
+• Library with 100+ example expressions
+
+📱 MADE FOR STUDYING
+• History and favorites
+• Export to PDF and share circuits and maps as images
+• Light and dark mode
+• 10 languages: Español, English, Português, Français, Deutsch, Italiano, Русский, 中文, 日本語, हिन्दी
+
+💎 PRO VERSION (one-time purchase)
+• No ads
+• Premium operators with no daily limit
+• Simplification, normal forms, Karnaugh and circuits without ads
+• Full library
+• PDF with normal forms, Karnaugh and simplification
+
+🎓 GREAT FOR
+Propositional logic, discrete math, digital electronics, computer science, engineering and exam prep.
+
+Questions or suggestions? Write to jovannyrch@gmail.com

@@ -1,0 +1,51 @@
+Estuda lógica, matemática discreta ou ciência da computação? Tabelas Verdade resolve suas expressões lógicas passo a passo e ajuda você a entender cada resultado, não só a copiá-lo.
+
+📊 TABELAS-VERDADE PASSO A PASSO
+• Digite qualquer expressão com variáveis (A-Z, a-z) ou em notação de álgebra booleana (A·B + C')
+• Tabela completa e resolução passo a passo de cada operação
+• Descubra se é Tautologia ✅, Contradição ❌ ou Contingência ⚠️
+• Formato V/F ou 1/0 e ordem dos mintermos como preferir
+
+⚡ MAIS DE 15 OPERADORES
+Negação, conjunção, disjunção, condicional, bicondicional, XOR, NAND, NOR e suas negações. Mantenha uma tecla pressionada para ver sua definição, sua tabela e sua porta lógica.
+
+🧮 ANÁLISE AVANÇADA
+• Simplificação algébrica com o nome de cada lei aplicada
+• Formas normais conjuntiva e disjuntiva (FNC / FND)
+• Mapas de Karnaugh de 2 a 5 variáveis, SOP e POS, com os grupos desenhados
+
+🔌 CIRCUITOS LÓGICOS (NOVO)
+• Veja sua expressão como circuito: padrão, só NAND ou só NOR
+• Toque as entradas e veja a saída acender
+• Simulador livre: monte seus próprios circuitos com chaves, portas e LED
+
+🔁 DA TABELA À EXPRESSÃO (NOVO)
+Marque as linhas que valem 1, 0 ou «tanto faz» (X) e obtenha a expressão mínima. Até 5 variáveis e várias saídas ao mesmo tempo.
+
+🔢 SISTEMAS NUMÉRICOS (NOVO)
+Converta entre binário, octal, decimal e hexadecimal com o procedimento completo, complemento de dois e operações bit a bit.
+
+🎯 PRATIQUE E APRENDA
+• Modo prática e questionários
+• Complete a tabela: exercícios para preencher
+• Verificador de equivalência entre duas expressões
+• Validador de argumentos (premissas e conclusão)
+• Biblioteca com mais de 100 expressões de exemplo
+
+📱 FEITO PARA ESTUDAR
+• Histórico e favoritos
+• Exporte para PDF e compartilhe circuitos e mapas como imagem
+• Modo claro e escuro
+• 10 idiomas: Español, English, Português, Français, Deutsch, Italiano, Русский, 中文, 日本語, हिन्दी
+
+💎 VERSÃO PRO (pagamento único)
+• Sem anúncios
+• Operadores premium sem limite diário
+• Simplificação, formas normais, Karnaugh e circuitos sem anúncios
+• Biblioteca completa
+• PDF com formas normais, Karnaugh e simplificação
+
+🎓 IDEAL PARA
+Lógica proposicional, matemática discreta, eletrônica digital, ciência da computação, engenharia e preparação para provas.
+
+Dúvidas ou sugestões? Escreva para jovannyrch@gmail.com

@@ -9,7 +9,9 @@ AAB = "../build/app/outputs/bundle/release/app-release.aab"
 platform :android do
   desc "Download what Play has now into fastlane/play_current/ (git-ignored) to compare; never touches metadata/"
   lane :pull_listing do
-    sh("cd .. && rm -rf fastlane/play_current && fastlane supply init --metadata_path fastlane/play_current --skip_download_images true")
+    dest = File.expand_path("play_current", Dir.pwd) # lanes run inside fastlane/
+    sh("rm -rf '#{dest}'")
+    download_from_play_store(metadata_path: dest)
   end
 
   desc "Check the key and the listing without changing anything on Play"

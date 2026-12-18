@@ -1,0 +1,51 @@
+¿Estudias lógica, matemáticas discretas o ciencias de la computación? Tablas de Verdad resuelve tus expresiones lógicas paso a paso y te ayuda a entender cada resultado, no solo a copiarlo.
+
+📊 TABLAS DE VERDAD PASO A PASO
+• Escribe cualquier expresión con variables (A-Z, a-z) o en notación de álgebra booleana (A·B + C')
+• Tabla completa y resolución paso a paso de cada operación
+• Identifica si es Tautología ✅, Contradicción ❌ o Contingencia ⚠️
+• Formato V/F o 1/0 y orden de minterms a tu gusto
+
+⚡ MÁS DE 15 OPERADORES
+Negación, conjunción, disyunción, condicional, bicondicional, XOR, NAND, NOR y sus negaciones. Mantén presionada una tecla para ver su definición, su tabla y su compuerta lógica.
+
+🧮 ANÁLISIS AVANZADO
+• Simplificación algebraica con el nombre de cada ley aplicada
+• Formas normales conjuntiva y disyuntiva (FNC / FND)
+• Mapas de Karnaugh de 2 a 5 variables, SOP y POS, con los grupos dibujados
+
+🔌 CIRCUITOS LÓGICOS (NUEVO)
+• Mira tu expresión como circuito: estándar, solo NAND o solo NOR
+• Toca las entradas y observa cómo se enciende la salida
+• Simulador libre: arma tus propios circuitos con interruptores, compuertas y LED
+
+🔁 DE TABLA A EXPRESIÓN (NUEVO)
+Marca las filas que valen 1, 0 o «no importa» (X) y obtén la expresión mínima. Hasta 5 variables y varias salidas a la vez.
+
+🔢 SISTEMAS NUMÉRICOS (NUEVO)
+Convierte entre binario, octal, decimal y hexadecimal con el procedimiento completo, complemento a dos y operaciones bit a bit.
+
+🎯 PRACTICA Y APRENDE
+• Modo práctica y cuestionarios
+• Completa la tabla: ejercicios para rellenar
+• Comprobador de equivalencias entre dos expresiones
+• Validador de argumentos (premisas y conclusión)
+• Biblioteca con más de 100 expresiones de ejemplo
+
+📱 PRÁCTICA PARA ESTUDIAR
+• Historial y favoritos
+• Exporta a PDF y comparte circuitos y mapas como imagen
+• Modo claro y oscuro
+• 10 idiomas: Español, English, Português, Français, Deutsch, Italiano, Русский, 中文, 日本語, हिन्दी
+
+💎 VERSIÓN PRO (pago único)
+• Sin anuncios
+• Operadores premium sin límite diario
+• Simplificación, formas normales, Karnaugh y circuitos sin ver anuncios
+• Biblioteca completa
+• PDF con formas normales, Karnaugh y simplificación
+
+🎓 IDEAL PARA
+Lógica proposicional, matemáticas discretas, electrónica digital, ciencias de la computación, ingeniería y preparación de exámenes.
+
+¿Preguntas o sugerencias? Escríbenos a jovannyrch@gmail.com

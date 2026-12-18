@@ -1,0 +1,8 @@
+Nouveautés de la 4.2 :
+• Onglet Circuit : ton expression en portes logiques (standard, NAND seul ou NOR seul)
+• Simulateur de circuits gratuit : construis et teste tes propres circuits
+• Calculatrice de bases : binaire, octal, décimal et hexadécimal
+• Tableaux de Karnaugh : cases « indifférent » (X), 5 variables et plusieurs sorties
+• Partage tes circuits et tableaux en image
+• Portes logiques dans la théorie de chaque opérateur
+• Améliorations et corrections
